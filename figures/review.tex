@@ -1,0 +1,342 @@
+% Axes, hatching, and signs for the review diagrams.
+\newcommand{\rvSign}[3]{%
+  \node[circle,draw=teal,fill=paper,inner sep=0pt,minimum size=.48cm] at (#1,#2) {$#3$};
+}
+\newcommand{\rvMember}[2]{%
+  \draw[solidpart] (0,-.32) rectangle (4.44,.32);
+  \draw[solidpart] (4.44,-#1) rectangle (8.88,#1);
+  \draw[guide] (-.46,0)--(9.34,0);
+  \draw[guide] (0,-.38)--(0,-1.39) (4.44,{-#1-.07})--(4.44,-1.39) (8.88,{-#1-.07})--(8.88,-1.39);
+  \dimension{0}{4.44}{-1.22}{$#2$}
+  \dimension{4.44}{8.88}{-1.22}{$#2$}
+}
+\newcommand{\rvJointText}[4]{%
+  \begin{scope}[shift={(8.39,0)}]
+    \node at (0,1.85) {杆 1};
+    \node[text=teal] at (0,1.21) {$\mathbf e_1=(1,0)$};
+    \node at (0,.55) {$\Delta l_1=#1\,\mathrm{mm}$};
+    \draw[mute] (-2.04,0)--(2.04,0);
+    \node at (0,-.55) {杆 2};
+    \node[text=teal] at (0,-1.25) {$\mathbf e_2=(3/5,#2 4/5)$};
+    \node at (0,-1.94) {$\Delta l_2=#3\,\mathrm{mm}$};
+  \end{scope}
+  \begin{scope}[shift={(0,#4)}]
+    \draw[axis] (0,0)--(1.04,0) node[right] {$x$};
+    \draw[axis] (0,0)--(0,1.03) node[above] {$y$};
+  \end{scope}
+}
+
+% @diagram 60-concept | 两段串联杆分别受拉和受压，变形示意中一段伸长、另一段缩短，比较段内应力和全长改变量。
+\rvMember{.52}{L}
+\node[above] at (2.22,.58) {$N_1>0,\ A_1$};
+\node[above] at (6.66,.58) {$N_2<0,\ A_2$};
+\draw[guide] (0,-1.47)--(0,-2.67) (4.44,-1.47)--(4.44,-2.67) (8.88,-1.47)--(8.88,-2.67);
+\draw[rod,teal] (0,-2.57)--(5.71,-2.57);
+\draw[rod,warm] (5.71,-2.57)--(9.33,-2.57);
+\draw[reaction] (4.44,-2.11)--(5.71,-2.11);
+\draw[force] (10.15,-2.11)--(9.33,-2.11);
+\draw[guide] (10.15,-2.11)--(10.15,-2.57)--(9.33,-2.57);
+\draw[guide] (5.71,-2.11)--(5.71,-2.57) (9.33,-2.11)--(9.33,-2.57);
+\node at (2.24,-2.09) {左端对齐};
+\node[text=teal] at (2.86,-3.18) {第一段伸长};
+\node[text=warm] at (7.52,-3.18) {第二段缩短};
+\node[text=mute] at (4.44,-3.93) {变形放大，长度变化按代数值相加};
+
+% @diagram 60-example | 两段等截面等长杆的分段轴力图，第一段受拉8千牛，第二段受压4千牛，各长500毫米。
+\rvMember{.32}{500\,\mathrm{mm}}
+\node at (4.44,1.05) {$A=100\,\mathrm{mm^2}\qquad E=200\,\mathrm{GPa}$};
+\draw[axis] (-.32,-3.36)--(9.61,-3.36) node[right] {$x$};
+\draw[guide] (0,-1.48)--(0,-2.02) (4.44,-1.48)--(4.44,-2.02) (8.88,-1.48)--(8.88,-3.32);
+\foreach \n in {1,...,15}{
+  \draw[teal,thin] ({.2775*\n},-3.36)--++(0,1.28);
+  \draw[teal,thin] ({4.44+.2775*\n},-3.36)--++(0,-.64);
+}
+\draw[rod,teal] (0,-3.36)--(0,-2.08)--(4.44,-2.08)--(4.44,-4)--(8.88,-4)--(8.88,-3.36);
+\rvSign{2.22}{-2.72}{+}
+\rvSign{6.66}{-3.68}{-}
+\node[left] at (0,-2.08) {$8$};
+\node[right] at (8.88,-4) {$4$};
+\node[right] at (7.16,-2.52) {$N\ (\mathrm{kN})$};
+
+% @diagram 60-drill | 两段同材受拉杆各长1米，截面积分别为100和200平方毫米，轴向拉力均为12千牛。
+\rvMember{.52}{1\,\mathrm m}
+\draw[force] (0,0)--(-1.18,0);
+\draw[force] (8.88,0)--(10.06,0);
+\node at (2.22,1.03) {$A_1=100\,\mathrm{mm^2}$};
+\node at (6.66,1.03) {$A_2=200\,\mathrm{mm^2}$};
+\node[text=warm] at (4.44,1.89) {$N_1=N_2=12\,\mathrm{kN}$};
+\node at (4.44,-2.09) {$E=200\,\mathrm{GPa}$};
+
+% @diagram 61-concept | 两端铰接的杆，左图只有沿杆的两个端力，右图中间另受横向载荷，已不满足二力杆条件。
+\foreach \u in {0,6.00}{
+  \begin{scope}[shift={(\u,0)}]
+    \draw[solidpart] (0,-.17) rectangle (3.25,.17);
+    \hinge{0}{0}
+    \hinge{3.25}{0}
+    \node[below] at (0,-.27) {$A$};
+    \node[below] at (3.25,-.27) {$B$};
+  \end{scope}
+}
+\draw[force] (-.11,0)--(-1.03,0) node[above] {$F$};
+\draw[force] (3.36,0)--(4.28,0) node[above] {$F$};
+\draw[force] (7.625,1.61)--(7.625,.2) node[midway,right] {$P$};
+\draw[reaction] (6,.12)--(6,1.15);
+\draw[reaction] (9.25,.12)--(9.25,1.15);
+\node at (1.625,1.39) {仅受两个端力};
+\node[text=teal] at (1.625,-1.38) {二力杆};
+\node[text=warm] at (7.625,-1.38) {另有横向载荷};
+\draw[mute] (5.12,-1.55)--(5.12,1.79);
+
+% @diagram 61-example | 同材实心圆轴甲段直径2d扭矩4T，乙段直径d扭矩T，截面图按直径比绘制。
+\foreach \x/\r/\rvPart/\rvMult/\rvRatio in {0/1.63/甲/4/2,5.82/.815/乙/1/1}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[solidpart] (0,0) circle(\r);
+    \draw[guide] ({-\r-.19},0)--({\r+.19},0) (0,{-\r-.19})--(0,{\r+.19});
+    \fill[ink] (0,0) circle (1.8pt);
+    \draw[force] ({\r+.33},0) arc (0:166:{\r+.33});
+    \node at (0,2.45) {\rvPart 段\quad \ifnum\rvMult=1 $T$\else $4T$\fi};
+    \draw[mute] (-\r,0)--(-\r,-2.42) (\r,0)--(\r,-2.42);
+    \ifnum\rvRatio=1
+      \dimension{-\r}{\r}{-2.27}{$d$}
+    \else
+      \dimension{-\r}{\r}{-2.27}{$2d$}
+    \fi
+  \end{scope}
+}
+
+% @diagram 61-drill | 梁末段无弯矩，入口挠度向上1毫米，入口转角0.002弧度，横向长度0.8米。
+\draw[axis] (-.36,0)--(9.33,0) node[right] {$x$};
+\draw[axis] (0,-.29)--(0,3.08) node[above] {$w$};
+\draw[guide] (0,1.03)--(4.9,1.03) (8.16,0)--(8.16,2.68);
+\draw[rod,teal] (0,1.03)--(8.16,2.678);
+\fill[ink] (0,1.03) circle(1.8pt);
+\fill[ink] (8.16,2.678) circle(1.8pt) node[right] {出口};
+\draw[guide] (-1.03,1.03)--(-.07,1.03) (-1.03,0)--(-.07,0);
+\draw[dim] (-.91,0)--(-.91,1.03);
+\node[left] at (-.98,.52) {$1\,\mathrm{mm}$};
+\draw[axis] (3.56,1.03) arc (0:11.42:3.56);
+\node[fill=paper] at (2.08,2.75) {$\theta_{\rm in}=0.002\,\mathrm{rad}$};
+\draw[axis] (2.12,2.42)--(2.48,1.56);
+\node at (6.35,.74) {$M=0$};
+\draw[guide] (0,-.18)--(0,-.99) (8.16,-.09)--(8.16,-.99);
+\dimension{0}{8.16}{-.83}{$0.8\,\mathrm m$}
+\node[text=mute] at (4.08,-1.58) {挠度与转角放大示意};
+
+% @diagram 62-concept | 轴力、扭矩、剪力和弯矩四种内力图的基线、竖线、正负号和幅值标法示意。
+\foreach \u/\v in {0/2.88,6.35/2.88,0/0,6.35/-1.24}{
+  \draw[axis] ({\u-.24},\v)--({\u+4.63},\v);
+}
+\foreach \n in {1,...,15}{
+  \draw[teal,thin] ({.25*\n},2.88)--++(0,1.14);
+  \draw[teal,thin] ({6.35+.25*\n},2.88)--++(0,-1.14);
+  \draw[teal,thin] ({.25*\n},0)--++(0,{1.14*(1-\n/16)});
+  \draw[teal,thin] ({6.35+.25*\n},-1.24)--++(0,{1.14*(1-(1-\n/16)^2)});
+}
+\draw[rod,teal] (0,2.88)--(0,4.02)--(4,4.02)--(4,2.88);
+\draw[rod,teal] (6.35,2.88)--(6.35,1.74)--(10.35,1.74)--(10.35,2.88);
+\draw[rod,teal] (0,0)--(0,1.14)--(4,0);
+\draw[rod,teal,domain=0:4,samples=48] plot ({6.35+\x},{-1.24+1.14*(1-(1-\x/4)^2)})--(10.35,-1.24);
+\rvSign{2}{3.44}{+}
+\rvSign{8.35}{2.31}{-}
+\rvSign{1}{.42}{+}
+\node at (2,4.57) {$N\ (\mathrm{kN})$};
+\node at (8.35,4.57) {$T\ (\mathrm{kN\cdot m})$};
+\node at (2,1.73) {$V\ (\mathrm{kN})$};
+\node at (8.35,.64) {$M\ (\mathrm{kN\cdot m})$};
+\node[right] at (4.04,4.02) {$N_0$};
+\node[right] at (10.39,1.74) {$T_0$};
+\node[left] at (0,1.14) {$V_0$};
+\node[right] at (10.39,-.1) {$M_0$};
+
+% @diagram 62-example | 三米梁段的剪力图从正6千牛线性降至零，起点弯矩负2千牛米。
+\draw[axis] (-.51,0)--(9.65,0) node[right] {$x$};
+\draw[guide] (0,-.06)--(0,-1.01) (8.45,-.06)--(8.45,-1.01);
+\foreach \n in {1,...,25}
+  \draw[teal,thin] ({.325*\n},0)--++(0,{2.35*(1-\n/26)});
+\draw[rod,teal] (0,0)--(0,2.35)--(8.45,0);
+\rvSign{2.36}{.86}{+}
+\node[left] at (0,2.35) {$6$};
+\node at (8.45,.46) {$0$};
+\node at (5.83,2.44) {$V\ (\mathrm{kN})$};
+\dimension{0}{8.45}{-.84}{$3\,\mathrm m$}
+\node at (4.22,-1.72) {$M(0)=-2\,\mathrm{kN\cdot m}$};
+
+% @diagram 62-drill | 两米梁段的剪力图由正4千牛线性降至负4千牛，起点弯矩为零。
+\draw[axis] (-.52,0)--(9.71,0) node[right] {$x$};
+\foreach \n in {1,...,27}
+  \draw[teal,thin] ({.30*\n},0)--++(0,{1.68*(1-\n/14)});
+\draw[rod,teal] (0,0)--(0,1.68)--(8.4,-1.68)--(8.4,0);
+\rvSign{1.46}{.55}{+}
+\rvSign{6.94}{-.55}{-}
+\node[left] at (0,1.68) {$4$};
+\node[right] at (8.4,-1.68) {$4$};
+\node at (5.60,1.67) {$V\ (\mathrm{kN})$};
+\node at (1.75,-1.18) {$M(0)=0$};
+\draw[guide] (0,-.05)--(0,-2.53) (8.4,-1.76)--(8.4,-2.53);
+\dimension{0}{8.4}{-2.37}{$2\,\mathrm m$}
+
+% @diagram 63-example | 第一杆从左向右，第二杆从左下向右上，正方向均指向同一节点；两杆分别伸长0.20和0.44毫米。
+\draw[rod] (0,1.8)--(5.1,1.8)--(2.4,-1.8);
+\pin{0}{1.8}
+\pin{2.4}{-1.8}
+\hinge{5.1}{1.8}
+\node[right] at (5.22,1.8) {$C$};
+\draw[reaction] (1.23,2.15)--(3.44,2.15) node[midway,above] {$\mathbf e_1$};
+\draw[reaction] (2.49,-1.08)--(3.93,.84) node[midway,above left] {$\mathbf e_2$};
+\rvJointText{+0.20}{}{+0.44}{-2.12}
+
+% @diagram 63-drill | 水平杆从左向右指向节点，缩短0.30毫米；斜杆从左上向右下指向节点，伸长0.22毫米。
+\draw[rod] (0,-1.48)--(5.1,-1.48)--(2.4,2.12);
+\pin{0}{-1.48}
+\begin{scope}[shift={(2.4,2.12)},rotate=180]\pin{0}{0}\end{scope}
+\hinge{5.1}{-1.48}
+\node[right] at (5.22,-1.48) {$C$};
+\draw[reaction] (1.23,-1.89)--(3.44,-1.89) node[midway,below] {$\mathbf e_1$};
+\draw[reaction] (2.50,1.42)--(3.94,-.50) node[midway,below left] {$\mathbf e_2$};
+\rvJointText{-0.30}{-}{+0.22}{.43}
+
+% @diagram 64-concept | 以同一外载P为横轴对齐各项可行区间，交集上界决定整套装置的许可外载。
+\fill[pale] (0,.15) rectangle (4.58,3.91);
+\draw[axis] (0,0)--(8.24,0) node[right] {$P$};
+\draw[guide] (0,0)--(0,4.14) (4.58,0)--(4.58,4.29);
+\foreach \x/\y/\n in {6.88/3.4/1,4.58/2.2/2,5.74/1.0/3}{
+  \draw[rod,teal] (0,\y)--(\x,\y);
+  \fill[teal] (\x,\y) circle(2.1pt) node[right] {$P_{\n}$};
+  \draw[guide] (\x,\y)--(\x,0);
+  \node[left] at (-.12,\y) {条件 $\n$};
+}
+\node at (2.29,4.45) {共同可行范围};
+\node[below] at (0,0) {$0$};
+\node[below,text=teal] at (4.58,0) {$P_{\rm allow}$};
+
+% @diagram 64-example | 两根拉杆分别承受0.6P与0.8P的轴向拉力，允许轴力分别为30和32千牛。
+\foreach \h/\n/\loadfactor/\bound in {1.29/1/0.6/30,-1.29/2/0.8/32}{
+  \draw[solidpart] (0,{\h-.17}) rectangle (4.52,{\h+.17});
+  \draw[force] (0,\h)--(-1.31,\h);
+  \draw[force] (4.52,\h)--(5.83,\h);
+  \node at (2.26,{\h+.67}) {拉杆 $\n$};
+  \node[text=warm] at (2.26,{\h-.73}) {$N_{\n}=\loadfactor P$};
+  \node at (8.14,{\h+.38}) {允许轴力};
+  \node at (8.14,{\h-.37}) {$[N_{\n}]=\bound\,\mathrm{kN}$};
+}
+\draw[mute] (-.79,0)--(9.33,0);
+
+% @diagram 64-drill | 梁上同一外载P对应两种应力增量，分别与各自的许用正应力、许用切应力比较。
+\node at (4.94,4.43) {同一外载增加 $1\,\mathrm{kN}$};
+\draw[axis] (4.94,4.06)--(4.94,3.7)--(2.21,3.7)--(2.21,3.18);
+\draw[axis] (4.94,4.06)--(4.94,3.7)--(7.67,3.7)--(7.67,3.18);
+\foreach \x in {2.21,7.67}{
+  \draw[solidpart,rounded corners=3pt] ({\x-2.15},1.28) rectangle ({\x+2.15},3.10);
+  \draw[axis] (\x,1.18)--(\x,.55);
+}
+\node at (2.21,2.64) {最大正应力增量};
+\node at (7.67,2.64) {最大切应力增量};
+\node[text=teal] at (2.21,1.84) {$6\,\mathrm{MPa}$};
+\node[text=teal] at (7.67,1.84) {$2\,\mathrm{MPa}$};
+\node at (2.21,.04) {$[\sigma]=150\,\mathrm{MPa}$};
+\node at (7.67,.04) {$[\tau]=40\,\mathrm{MPa}$};
+
+% @diagram 65-concept | 斜向测量线段AB定义u方向，垂线定义v方向，两组相互垂直的正应力共同影响线段伸长。
+\begin{scope}[rotate=28]
+  \draw[solidpart] (-2.02,-1.08) rectangle (2.02,1.08);
+  \draw[rod,teal] (-1.51,0)--(1.51,0);
+  \fill[ink] (-1.51,0) circle(1.8pt) node[above] {$A$};
+  \fill[ink] (1.51,0) circle(1.8pt) node[above] {$B$};
+  \node[below] at (0,0) {$l$};
+  \foreach \s in {-1,1}{
+    \draw[force] ({\s*2.02},0)--({\s*2.96},0);
+    \draw[force] (0,{\s*1.08})--(0,{\s*2.14});
+  }
+  \node[right] at (3.01,0) {$\sigma_u$};
+  \node[above] at (0,2.16) {$\sigma_v$};
+\end{scope}
+\begin{scope}[shift={(5.52,-.72)},rotate=28]
+  \draw[axis] (0,0)--(1.87,0) node[right] {$u$};
+  \draw[axis] (0,0)--(0,1.87) node[above] {$v$};
+  \draw[mute] (.29,0)--(.29,.29)--(0,.29);
+\end{scope}
+\node at (6.01,-1.84) {$\varepsilon_u=(\sigma_u-\nu\sigma_v)/E$};
+
+% @diagram 65-example | 沿u的测量线段原长100毫米，沿线拉应力60兆帕，垂直方向拉应力20兆帕。
+\draw[solidpart] (0,-1.21) rectangle (4.74,1.21);
+\draw[rod,teal] (.61,0)--(4.13,0);
+\fill[ink] (.61,0) circle(1.8pt) node[above] {$A$};
+\fill[ink] (4.13,0) circle(1.8pt) node[above] {$B$};
+\node at (2.37,-.56) {$100\,\mathrm{mm}$};
+\draw[force] (0,0)--(-1.08,0);
+\draw[force] (4.74,0)--(5.82,0);
+\draw[force] (2.37,1.21)--(2.37,2.21) node[above] {$\sigma_v=20\,\mathrm{MPa}$};
+\draw[force] (2.37,-1.21)--(2.37,-2.21);
+\node[text=warm] at (5.75,.64) {$\sigma_u$};
+\begin{scope}[shift={(8.57,0)}]
+  \draw[axis] (-.69,.64)--(.81,.64) node[right] {$u$};
+  \draw[axis] (-.69,.64)--(-.69,1.79) node[above] {$v$};
+  \node at (0,-.14) {$\sigma_u=60\,\mathrm{MPa}$};
+  \node at (0,-.99) {$E=200\,\mathrm{GPa}$};
+  \node at (0,-1.79) {$\nu=0.3$};
+\end{scope}
+
+% @diagram 65-drill | 跨度L的连续梁在两端简支，跨内x等于a处受集中力偶，无内铰，分成左右两个积分区段。
+\draw[beam] (0,0)--(9.07,0);
+\pin{0}{0}
+\roller{9.07}{0}
+\draw[force] (4.61,.33) arc (24:156:.94) node[midway,above] {$M_0$};
+\fill[ink] (3.75,0) circle(2.1pt);
+\node at (1.56,.64) {$w_1(x)$};
+\node at (6.8,.64) {$w_2(x)$};
+\draw[axis] (9.17,0)--(10.16,0) node[right] {$x$};
+\draw[guide] (0,-.82)--(0,-2.31) (3.75,-.12)--(3.75,-1.35) (9.07,-.84)--(9.07,-2.31);
+\dimension{0}{3.75}{-1.18}{$a$}
+\dimension{0}{9.07}{-2.12}{$L$}
+
+% @diagram 66-concept | 非对称截面的上、下缘到形心轴距离不同。正弯矩使上缘受压、下缘受拉；负弯矩使应力方向反转。
+\foreach \u in {0,5.78}{
+  \draw[rod] (\u,-2.00)--(\u,1.2);
+  \draw[guide] ({\u-1.98},0)--({\u+1.98},0);
+  \fill[ink] (\u,0) circle(1.8pt);
+}
+\node[above right] at (0,0) {$C$};
+\node[above left] at (5.78,0) {$C$};
+\draw[rod,teal] (-1.02,1.2)--(1.7,-2);
+\draw[rod,teal] (6.80,1.2)--(4.08,-2);
+\foreach \v in {-2,-1.6,-1.2,-.8,.8,1.2}{
+  \draw[force] (0,\v)--({-.85*\v},\v);
+  \draw[force] (5.78,\v)--({5.78+.85*\v},\v);
+}
+\node at (0,1.88) {$M>0$};
+\node at (5.78,1.88) {$M<0$};
+\node at (2.89,1.2) {上缘};
+\node at (2.89,0) {形心轴};
+\node at (2.89,-2) {下缘};
+\node[text=mute] at (2.89,-2.88) {单独弯曲，向右为拉，向左为压};
+
+% @diagram 66-example | 仅标上下缘和形心轴的位置，不假设截面轮廓。上下缘截面系数分别为120000和60000立方毫米，两处纯弯矩为正负6千牛米。
+\draw[rod] (0,1.35)--(3.50,1.35) (0,-2.70)--(3.50,-2.70);
+\draw[guide] (-.38,0)--(4.17,0);
+\draw[axis] (1.75,-2.94)--(1.75,1.62);
+\fill[ink] (1.75,0) circle(1.8pt) node[below left] {$C$};
+\draw[mute] (3.56,1.35)--(4.19,1.35) (3.56,-2.70)--(4.19,-2.70);
+\draw[dim] (4.01,0)--(4.01,1.35) node[midway,fill=paper] {$c_t$};
+\draw[dim] (4.01,-2.70)--(4.01,0) node[midway,fill=paper] {$c_b$};
+\node at (.60,1.78) {上缘};
+\node at (.60,-3.14) {下缘};
+\node at (7.82,1.35) {$W_{\rm top}=120000\,\mathrm{mm^3}$};
+\node at (7.82,.37) {$M_1=+6\,\mathrm{kN\cdot m}$};
+\node at (7.82,-.61) {$M_2=-6\,\mathrm{kN\cdot m}$};
+\node at (7.82,-1.59) {纯弯曲};
+\node at (7.82,-2.70) {$W_{\rm bot}=60000\,\mathrm{mm^3}$};
+
+% @diagram 66-drill | 上下缘截面系数100000和50000立方毫米，正负4千牛米的两处截面还受相同的15兆帕均匀压应力。
+\draw[rod] (0,1.35)--(3.50,1.35) (0,-2.70)--(3.50,-2.70);
+\draw[guide] (-.36,0)--(4.08,0);
+\draw[ink] (1.75,-2.7)--(1.75,1.35);
+\fill[ink] (1.75,0) circle(1.8pt) node[below right] {$C$};
+\foreach \v in {-2.38,-1.91,-1.44,-.97,-.5,.45,.92}
+  \draw[force] (1.75,\v)--(.43,\v);
+\node at (1.75,1.82) {上缘};
+\node at (1.75,-3.19) {下缘};
+\node at (7.40,1.35) {$W_{\rm top}=100000\,\mathrm{mm^3}$};
+\node[text=warm] at (7.40,.39) {$N/A=-15\,\mathrm{MPa}$};
+\node at (7.40,-.62) {$M_1=+4\,\mathrm{kN\cdot m}$};
+\node at (7.40,-1.61) {$M_2=-4\,\mathrm{kN\cdot m}$};
+\node at (7.40,-2.70) {$W_{\rm bot}=50000\,\mathrm{mm^3}$};

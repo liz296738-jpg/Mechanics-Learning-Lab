@@ -1,0 +1,130 @@
+.model {
+  margin: 0 0 22px;
+  color: #214654;
+}
+.controls {
+  display: flex;
+  width: fit-content;
+  padding: 3px;
+  background: #edf4f4;
+  border-radius: 10px;
+  gap: 3px;
+}
+.controls button {
+  font-weight: 600;
+  padding: 6px 17px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.controls button[aria-pressed="true"] {
+  color: white;
+  background: #087f73;
+}
+.controls button[aria-pressed="false"]:hover {
+  background: #dcece9;
+}
+.model .board {
+  margin: 12px 0;
+  padding: 10px 12px 20px;
+}
+.views {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  align-items: end;
+  max-width: 750px;
+  margin: auto;
+}
+.views > div {
+  min-width: 0;
+}
+.board .shaft {
+  width: 100%;
+}
+.board .column {
+  width: min(100%, 560px);
+}
+.section {
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+  margin: auto;
+  position: relative;
+}
+.section svg {
+  width: 100%;
+}
+.point {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  background: #e9f3f4;
+  border-radius: 50%;
+  font:
+    italic 600 17px Georgia,
+    serif;
+  width: 30px;
+  height: 30px;
+  box-shadow: 0 0 0 1px #8da8ac;
+}
+.point[data-hot="true"] {
+  background: #ffe3cc;
+  box-shadow: 0 0 0 2px #df7c39;
+}
+.point[aria-pressed="true"],
+.point:hover {
+  color: white;
+  background: #214654;
+}
+.legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #476775;
+  font-size: 13px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend span::before {
+  content: "";
+  height: 3px;
+  width: 18px;
+  background: #df7c39;
+  border-radius: 3px;
+}
+.legend span + span::before {
+  background: #087f73;
+}
+.model figcaption {
+  line-height: 1.85;
+  font-size: 15px;
+}
+.model figcaption div {
+  margin-top: 7px;
+  color: #42606a;
+}
+.model figcaption b {
+  color: var(--deep);
+}
+@media (max-width: 710px) {
+  .views {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    width: min(100%, 214px);
+  }
+  .board .shaft {
+    max-width: 400px;
+  }
+  .model .board {
+    padding: 10px 4px 14px;
+  }
+  .model figcaption {
+    font-size: 14px;
+  }
+  .views > div + div {
+    margin-top: 8px;
+  }
+}

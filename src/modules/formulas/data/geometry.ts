@@ -1,0 +1,58 @@
+import type { FormulaDraft } from "../catalog";
+
+export const geometry: FormulaDraft[] = [
+  {
+    id: "area-moment",
+    pages: "56",
+    title: "截面静矩",
+    prompt: "如何写面积对两条坐标轴的一次矩？",
+    formula: "$$\nS_z=\\int_A y\\,dA,\\qquad S_y=\\int_A z\\,dA\n$$",
+    condition: "y、z 为带符号的垂直距离，面积微元为正。",
+    hint: "静矩单位为长度三次方，对形心轴的总静矩为零。",
+  },
+  {
+    id: "composite-center",
+    pages: "56",
+    title: "组合截面形心",
+    prompt: "如何由各分块形心求组合截面的形心坐标？",
+    formula: "$$\ny_C=\\frac{\\sum A_i y_i}{\\sum A_i},\\qquad z_C=\\frac{\\sum A_i z_i}{\\sum A_i}\n$$",
+    condition: "各分块采用同一坐标系，总有效面积为正。",
+    hint: "挖孔部分按负面积计，重叠区不能重复算。",
+  },
+  {
+    id: "area-inertia",
+    pages: "57",
+    title: "惯性矩与惯性积",
+    prompt: "如何区分截面二次矩与惯性积？",
+    formula: "$$\nI_z=\\int_A y^2\\,dA,\\qquad I_{yz}=\\int_A yz\\,dA\n$$",
+    condition: "采用惯性积取正积分的定义，坐标轴互相垂直。",
+    hint: "惯性矩非负，惯性积可正可负，有一条轴为对称轴时惯性积为零。",
+  },
+  {
+    id: "polar-inertia",
+    pages: "57",
+    title: "极惯性矩",
+    prompt: "截面对原点的极惯性矩与两条轴的惯性矩有什么关系？",
+    formula: "$$\nI_p=\\int_A(y^2+z^2)\\,dA=I_y+I_z\n$$",
+    condition: "两条正交坐标轴相交于所取极点。",
+    hint: "关系对任意平面截面成立，非圆截面受扭不能直接套圆轴公式。",
+  },
+  {
+    id: "parallel-axis",
+    pages: "58",
+    title: "平行移轴定理",
+    prompt: "已知形心轴惯性矩，如何求距它 a 的平行轴惯性矩？",
+    formula: "$$\nI_z=I_{z_C}+Aa^2\n$$",
+    condition: "原轴通过该部分面积的形心，新旧轴平行。",
+    hint: "移轴项用距离的平方，单位为长度四次方。",
+  },
+  {
+    id: "composite-inertia",
+    pages: "58",
+    title: "组合截面惯性矩",
+    prompt: "把 T 形截面拆成矩形后，如何求整体形心轴惯性矩？",
+    formula: "$$\nI_z=\\sum_i\\left(\\frac{b_i h_i^3}{12}+A_i(y_i-y_C)^2\\right)\n$$",
+    condition: "分块不重叠，高度垂直于所求轴，各块形心和总形心用同一基准。",
+    hint: "先算总形心再移轴，孔洞须减去整块的贡献。",
+  },
+];

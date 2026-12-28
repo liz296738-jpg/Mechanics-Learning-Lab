@@ -1,0 +1,313 @@
+.workspace {
+  --side: 222px;
+}
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: var(--side);
+  background: white;
+  border-right: 1px solid var(--line);
+  flex-direction: column;
+  z-index: 20;
+  overflow-y: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 21px;
+  letter-spacing: 0.025em;
+  font-weight: 750;
+  min-height: 81px;
+  padding-left: 25px;
+  white-space: nowrap;
+  color: #132e37;
+}
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 20px;
+  flex: 1;
+}
+.nav-section {
+  color: #809099;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  font-weight: 550;
+  margin: 24px 14px 11px;
+}
+.nav-section:first-of-type {
+  margin-top: 18px;
+}
+.nav-end {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.sidebar nav a,
+.sidebar nav button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 14px;
+  min-height: clamp(38px, 5.2vh, 46px);
+  border-radius: 9px;
+  margin-bottom: 5px;
+  color: #51636e;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sidebar nav a:hover,
+.sidebar nav button:hover {
+  background: var(--paper);
+  color: var(--teal);
+}
+.sidebar nav a[aria-current] {
+  background: #e4f5f1;
+  color: var(--teal);
+  font-weight: 650;
+}
+.sidebar nav small {
+  color: #bb513b;
+  background: #ffece5;
+  font-size: 12px;
+  padding: 0 7px;
+  border-radius: 10px;
+  margin-left: auto;
+}
+.stage {
+  margin-left: var(--side);
+  min-width: 0;
+}
+.topbar {
+  height: 69px;
+  padding: 0 clamp(22px, 3vw, 48px);
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar strong {
+  font-size: 16px;
+}
+.topbar .icon-btn {
+  margin-left: -7px;
+}
+.divider {
+  width: 1px;
+  height: 18px;
+  display: block;
+  background: var(--line);
+}
+.search {
+  border: 1px solid #e4ecee;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px 0 13px;
+  background: #f7f9fa;
+  min-height: 36px;
+  min-width: 245px;
+  border-radius: 9px;
+  color: #75848e;
+  font-size: 13px;
+}
+.search:hover {
+  border-color: #9ad1c4;
+}
+.search kbd {
+  margin-left: auto;
+  font:
+    11px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.03em;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 5px;
+}
+.visitor {
+  font-size: 14px;
+  font-weight: 550;
+}
+.visitor svg:last-child:not(.avatar svg) {
+  color: #66808c;
+}
+main {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px clamp(22px, 3vw, 48px) 40px;
+}
+.mobile-nav,
+.topbar .mobile-button {
+  display: none;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  margin: auto;
+  border: 0;
+  border-radius: 16px;
+  width: min(94vw, 520px);
+  max-height: 85dvh;
+  color: var(--ink);
+  box-shadow: 0 20px 90px #0f3b5033;
+}
+dialog::backdrop,
+.overlay {
+  background: #142b3a55;
+}
+.search-results {
+  max-height: 48dvh;
+  overflow: auto;
+}
+.search-results a,
+.search-results button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 10px;
+  border-radius: 8px;
+}
+.search-results svg {
+  color: var(--teal);
+}
+.search-results a:hover,
+.search-results button:hover {
+  background: var(--pale);
+}
+.prose-note > p {
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+@media (min-width: 961px) {
+  .compact {
+    --side: 78px;
+  }
+  .compact .brand {
+    padding: 0;
+    justify-content: center;
+  }
+  .compact .sidebar span,
+  .compact .sidebar small {
+    display: none;
+  }
+  .compact .nav-section {
+    height: 1px;
+    color: transparent;
+    margin: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .compact .sidebar nav a,
+  .compact .sidebar nav button {
+    padding: 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 1150px) and (min-width: 961px) {
+  .workspace:not(.compact) {
+    --side: 191px;
+  }
+  .brand {
+    padding-left: 18px;
+    font-size: 19px;
+  }
+  .sidebar nav {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 960px) {
+  .sidebar,
+  .topbar .desktop-button {
+    display: none;
+  }
+  .drawer .sidebar,
+  .topbar .mobile-button {
+    display: flex;
+  }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+  }
+  .stage {
+    margin-left: 0;
+  }
+  .mobile-nav {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    gap: 3px;
+    padding: 9px 0 7px;
+    color: var(--muted);
+    width: 20%;
+    position: relative;
+  }
+  .mobile-nav small {
+    display: none;
+  }
+  .mobile-nav a[aria-current] {
+    color: var(--teal);
+    font-weight: 650;
+  }
+  /* 练习时保留顶栏抽屉与返回选题，让出屏幕底部给公式和提交按钮。 */
+  .stage:has(.run-progress) + .mobile-nav {
+    display: none;
+  }
+  main:has(.run-progress) {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  main {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 650px) {
+  .topbar {
+    height: 58px;
+    padding: 0 17px;
+  }
+  .search {
+    min-width: 0;
+    background: none;
+    padding: 0 4px;
+    border: none;
+    color: var(--ink);
+  }
+  .search svg {
+    width: 19px;
+    height: 19px;
+  }
+  .search kbd,
+  .search span,
+  .visitor > span:not(.avatar),
+  .visitor > svg,
+  .topbar .divider {
+    display: none;
+  }
+  .topbar > div {
+    gap: 10px;
+  }
+  .topbar strong {
+    font-size: 15px;
+  }
+  main {
+    padding: 16px 14px calc(86px + env(safe-area-inset-bottom));
+  }
+}

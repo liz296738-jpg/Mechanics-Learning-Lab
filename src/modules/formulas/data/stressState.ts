@@ -1,0 +1,108 @@
+import type { FormulaDraft } from "../catalog";
+
+export const stressState: FormulaDraft[] = [
+  {
+    id: "plane-normal",
+    pages: "44",
+    title: "斜面正应力",
+    prompt: "平面应力下，外法线转过 $\\alpha$ 时如何求斜面正应力？",
+    formula:
+      "$$\n\\begin{gathered}\\sigma_\\alpha=c+d\\cos2\\alpha-\\tau_{xy}\\sin2\\alpha\\\\ c=(\\sigma_x+\\sigma_y)/2,\\quad d=(\\sigma_x-\\sigma_y)/2\\end{gathered}\n$$",
+    condition: "从正 x 轴逆时针量角，正 x 面向下的切应力取正。",
+    hint: "转角为零时应得到原 x 面正应力。",
+  },
+  {
+    id: "plane-shear",
+    pages: "44",
+    title: "斜面切应力",
+    prompt: "平面应力下，斜面的切应力如何随外法线角变化？",
+    formula: "$$\n\\tau_\\alpha=\\frac{\\sigma_x-\\sigma_y}{2}\\sin2\\alpha+\\tau_{xy}\\cos2\\alpha\n$$",
+    condition: "外法线从正 x 轴逆时针转动，切应力使单元体顺时针转为正。",
+    hint: "两相互垂直面上切应力代数值互为相反数。",
+  },
+  {
+    id: "principal-angle",
+    pages: "44",
+    title: "主平面方向",
+    prompt: "使斜面切应力为零的主方向角满足什么关系？",
+    formula: "$$\n\\tan 2\\alpha_0=-\\frac{2\\tau_{xy}}{\\sigma_x-\\sigma_y}\n$$",
+    condition: "两面正应力不相等，外法线逆时针量角，切应力顺时针为正。",
+    hint: "两个主方向相差 90°，代回正应力式才能分出大小。",
+  },
+  {
+    id: "stress-circle",
+    pages: "45",
+    title: "应力圆与面内主应力",
+    prompt: "怎样由应力圆的圆心和半径求两个面内主应力？",
+    formula:
+      "$$\n\\begin{gathered}R=\\sqrt{\\bigl(\\tfrac{\\sigma_x-\\sigma_y}{2}\\bigr)^2+\\tau_{xy}^2}\\\\ \\sigma_\\pm=\\tfrac{\\sigma_x+\\sigma_y}{2}\\pm R\\end{gathered}\n$$",
+    condition: "平面应力状态，正应力拉正压负。",
+    hint: "面外主应力为零，把零与两个面内主值一起排序。",
+  },
+  {
+    id: "maximum-shear",
+    pages: "45",
+    title: "最大切应力",
+    prompt: "面内和空间最大切应力的绝对值有何区别？",
+    formula:
+      "$$\n\\begin{aligned}|\\tau|_{\\max,\\mathrm{plane}}&=R\\\\ |\\tau|_{\\max,\\mathrm{space}}&=\\frac{\\sigma_1-\\sigma_3}{2}\\end{aligned}\n$$",
+    condition: "平面应力状态，R 是面内应力圆半径。将两个面内主值和面外主应力零一起按降序排列。",
+    hint: "面内两个主应力同号时，面外的零值决定空间极值的一端。",
+  },
+  {
+    id: "elastic-general",
+    pages: "46",
+    title: "广义胡克定律",
+    prompt: "有三个方向正应力时，如何求 x 方向线应变？",
+    formula: "$$\n\\varepsilon_x=\\frac{\\sigma_x-\\mu(\\sigma_y+\\sigma_z)}{E}\n$$",
+    condition: "各向同性、小变形、线弹性，无温度或其他初应变。",
+    hint: "其余两式由循环换下标得到，侧向应力通过泊松比影响应变。",
+  },
+  {
+    id: "plane-strain",
+    pages: "46",
+    title: "平面应力与平面应变",
+    prompt: "面外应力为零与面外应变为零，各对应什么面外响应？",
+    formula:
+      "$$\n\\begin{aligned}\\sigma_z=0&\\Rightarrow\\varepsilon_z=-\\mu(\\sigma_x+\\sigma_y)/E\\\\ \\varepsilon_z=0&\\Rightarrow\\sigma_z=\\mu(\\sigma_x+\\sigma_y)\\end{aligned}\n$$",
+    condition: "各向同性线弹性材料，z 为面外方向，不计温差。",
+    hint: "面外自由变形时厚度仍可能改变。",
+  },
+  {
+    id: "first-strength",
+    pages: "47",
+    title: "第一强度理论",
+    prompt: "按最大拉应力理论，如何校核拉断风险？",
+    formula: "$$\n\\sigma_{r1}=\\sigma_1\\le[\\sigma_t]\n$$",
+    condition: "主应力降序排列，采用以拉断为主的脆性破坏模型。",
+    hint: "选用拉伸许用值，不把最大压应力绝对值当成最大拉应力。",
+  },
+  {
+    id: "second-strength",
+    pages: "47",
+    title: "第二强度理论",
+    prompt: "最大伸长线应变理论的相当应力怎样表示？",
+    formula: "$$\n\\sigma_{r2}=\\sigma_1-\\mu(\\sigma_2+\\sigma_3)\n$$",
+    condition: "各向同性线弹性、通常泊松比，按最大伸长判据校核。",
+    hint: "用弹性模量乘最大主应变，保留横向主应力的符号。",
+  },
+  {
+    id: "third-strength",
+    pages: "47",
+    title: "第三强度理论",
+    prompt: "按最大切应力理论，相当应力取多少？",
+    formula: "$$\n\\sigma_{r3}=\\sigma_1-\\sigma_3\\le[\\sigma]\n$$",
+    condition: "主应力降序排列，按 Tresca 屈服条件校核。",
+    hint: "相当应力为最大切应力绝对值的两倍。",
+  },
+  {
+    id: "fourth-strength",
+    pages: "47",
+    title: "第四强度理论",
+    prompt: "按畸变能理论，如何由主应力求相当应力？",
+    formula:
+      "$$\n\\sigma_{r4}=\\sqrt{\\tfrac12\\big[(\\sigma_1-\\sigma_2)^2+(\\sigma_2-\\sigma_3)^2+(\\sigma_3-\\sigma_1)^2\\big]}\n$$",
+    condition: "按 von Mises 屈服条件校核各向同性塑性材料。",
+    hint: "三个主应力同时加上相同常数，结果保持不变。",
+  },
+];

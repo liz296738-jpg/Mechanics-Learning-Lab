@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "sample-force-arm",
+      "version": 1,
+      "aiAssisted": true,
+      "type": "single",
+      "difficulty": "easy",
+      "topicIds": ["moment"],
+      "score": 3,
+      "stem": "某非零力的作用线经过矩心 O，该力对 O 的矩为多少？",
+      "options": ["零", "必为正值", "必为负值", "无法确定"],
+      "answer": ["A"],
+      "explanation": "在平面内，力矩的大小为 $Fd$。当力的作用线经过 O 时，垂直距离 $d=0$，故对 O 的力矩为零。",
+      "source": "原创演示 · JSON 导入示例，待人工复核"
+    },
+    {
+      "id": "sample-extension",
+      "version": 1,
+      "aiAssisted": true,
+      "type": "calculation",
+      "difficulty": "medium",
+      "topicIds": ["elongation", "stress"],
+      "score": 6,
+      "figure": "axial",
+      "stem": "均质等截面直杆受中心拉力，正应力为 $40\\,\\mathrm{MPa}$，弹性模量为 $200\\,\\mathrm{GPa}$，原长 $500\\,\\mathrm{mm}$。按小变形线弹性模型，忽略温度影响，求伸长量。",
+      "options": [],
+      "answer": ["$0.1\\,\\mathrm{mm}$"],
+      "explanation": "把弹性模量换算为 $200\\,000\\,\\mathrm{MPa}$。由胡克定律得轴向应变 $40/200\\,000=0.0002$。应变均匀，伸长量为 $0.0002\\times500=0.1\\,\\mathrm{mm}$。",
+      "source": "原创演示 · JSON 导入示例，待人工复核"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+.drawing {
+  margin: 18px 0;
+  min-width: 0;
+}
+.diagram.drawing-sheet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 22px 24px;
+  margin: 0;
+  cursor: zoom-in;
+}
+.drawing-sheet > span {
+  width: 100%;
+  min-width: 0;
+}
+.drawing-sheet > span > :is(img, svg),
+.drawing-scroll > div > :is(img, svg) {
+  display: block;
+  margin: auto;
+  width: 100%;
+  height: auto;
+}
+.diagram svg.drawing-zoom {
+  position: absolute;
+  inset: 10px 10px auto auto;
+  width: 17px;
+  color: #57767e;
+}
+.drawing-sheet:hover {
+  box-shadow: inset 0 0 0 1px #b1dbd3;
+}
+.drawing-sheet:hover .drawing-zoom {
+  color: var(--teal);
+}
+.mini-form .drawing-sheet {
+  padding: 10px 15px;
+}
+.mini-form .drawing-sheet > span {
+  max-width: 280px !important;
+}
+dialog.drawing-dialog {
+  width: min(96vw, 1140px);
+  max-width: 100%;
+  max-height: 96dvh;
+  overflow: hidden;
+  background: white;
+}
+.drawing-tools {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px 6px 18px;
+  gap: 4px;
+}
+.drawing-tools strong {
+  margin-right: auto;
+}
+.drawing-tools output {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  width: 46px;
+  text-align: center;
+}
+.drawing-tools button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--deep);
+}
+.drawing-tools button:hover {
+  background: var(--pale);
+}
+.drawing-scroll.diagram {
+  overflow: auto;
+  max-height: calc(96dvh - 54px);
+  border-radius: 0;
+  margin: 0;
+  padding: 14px;
+  overscroll-behavior: contain;
+}
+@media (max-width: 650px) {
+  .diagram.drawing-sheet {
+    padding: 23px 4px 14px;
+  }
+  .diagram svg.drawing-zoom {
+    top: 6px;
+    right: 7px;
+    width: 15px;
+  }
+  .drawing-scroll.diagram {
+    padding: 6px;
+  }
+}

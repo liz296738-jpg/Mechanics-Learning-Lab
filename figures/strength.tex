@@ -1,0 +1,804 @@
+% Stress-element notation from p44. Arrows on opposite faces balance one another.
+% The labels in this macro are signed stresses, in MPa.
+\newcommand{\stElement}[3]{%
+  \draw[solidpart] (-1.08,-1.08) rectangle (1.08,1.08);
+  \draw[axis] (-.48,-.4)--(.6,-.4) node[right] {$x$};
+  \draw[axis] (-.48,-.4)--(-.48,.61) node[right] {$y$};
+  \ifnum#1>0
+    \draw[force] (1.08,0)--(2.19,0);
+    \draw[force] (-1.08,0)--(-2.19,0);
+  \fi
+  \ifnum#1<0
+    \draw[force] (2.19,0)--(1.08,0);
+    \draw[force] (-2.19,0)--(-1.08,0);
+  \fi
+  \ifnum#2>0
+    \draw[force] (0,1.08)--(0,2.01);
+    \draw[force] (0,-1.08)--(0,-2.01);
+  \fi
+  \ifnum#2<0
+    \draw[force] (0,2.01)--(0,1.08);
+    \draw[force] (0,-2.01)--(0,-1.08);
+  \fi
+  \ifnum#1=0\else
+    \node[below,text=warm] at (1.95,-.04) {$\sigma_x=#1$};
+  \fi
+  \ifnum#2=0\else
+    \node[right,text=warm] at (.11,1.87) {$\sigma_y=#2$};
+  \fi
+  \ifnum#3>0
+    \draw[reaction] (1.3,.99)--(1.3,.14);
+    \draw[reaction] (-1.3,-.99)--(-1.3,-.14);
+    \draw[reaction] (.99,1.3)--(.14,1.3);
+    \draw[reaction] (-.99,-1.3)--(-.14,-1.3);
+    \node[right,text=teal] at (1.39,.69) {$\tau_{xy}=#3$};
+  \fi
+  \node[text=mute] at (0,-2.48) {应力单位 $\mathrm{MPa}$};
+}
+\newcommand{\stInclined}[1]{%
+  \begin{scope}[shift={(6.45,0)}]
+    \draw[axis] (-1.85,0)--(2.18,0) node[right] {$x$};
+    \draw[axis] (0,-1.7)--(0,1.99) node[above] {$y$};
+    \draw[rod] (-1.33,1.33)--(1.33,-1.33);
+    \draw[reaction] (0,0)--(1.53,1.53) node[right] {$n$};
+    \draw[axis] (.93,0) arc (0:45:.93);
+    \node at (1.52,.51) {$45^\circ$};
+    \ifnum#1=2
+      \draw[rod] (-1.33,-1.33)--(0,0);
+      \draw[reaction] (0,0)--(1.53,-1.53) node[right] {$n'$};
+      \draw[axis] (.93,0) arc (0:-45:.93);
+      \node at (1.58,-.51) {$-45^\circ$};
+    \fi
+    \fill[ink] (0,0) circle(1.8pt);
+    \node[text=mute] at (0,-2.48) {斜面与外法线};
+  \end{scope}
+}
+\newcommand{\stMohr}[3]{%
+  \begin{scope}[shift={(6.55,0)}]
+    \draw[axis] (-2.32,0)--(2.42,0) node[right] {$\sigma$};
+    \draw[axis] (#1,-1.85)--(#1,1.98) node[above] {$\tau$};
+    \draw[guide] (#2,0)--(#2,.99) (#3,0)--(#3,-.99);
+    \draw[rod] (#2,.99)--(#3,-.99);
+    \fill[teal] (#2,.99) circle (2.3pt) node[above] {$D$};
+    \fill[teal] (#3,-.99) circle (2.3pt) node[below] {$D'$};
+    \node[below left] at (#1,0) {$O$};
+    \node[text=mute] at (0,-2.48) {原始两面所对应的直径};
+  \end{scope}
+}
+\newcommand{\stRound}[2]{%
+  \draw[solidpart] (0,-.68) rectangle (4,.68);
+  \draw[guide] (-1.4,0)--(5.4,0);
+  \draw[force] (0,0)--(-1.25,0);
+  \draw[force] (4,0)--(5.25,0);
+  \node[above,text=warm] at (-.75,.06) {$N$};
+  \node[above,text=warm] at (4.75,.06) {$N$};
+  \draw[reaction] (3.58,-1.01) arc (-90:200:.31 and 1.01);
+  \draw[reaction] (.42,-1.01) arc (-90:-380:.31 and 1.01);
+  \node[above,text=teal] at (2,1.13) {$T=#2\,\mathrm{N\cdot m}$};
+  \node[below,text=warm] at (2,-1.16) {$N=#1\,\mathrm{kN}$};
+  \node[fill=pale,inner sep=1pt] at (2,0) {$d=20\,\mathrm{mm}$};
+  \begin{scope}[shift={(7.99,0)}]
+    \draw[solidpart] (0,0) circle(1.55);
+    \draw[guide] (-1.8,0)--(1.8,0) (0,-1.8)--(0,1.8);
+    \fill[ink] (0,0) circle(1.8pt) node[below left] {$O$};
+    \draw[reaction] (1.95,0) arc (0:115:1.95) node[left] {$T$};
+  \end{scope}
+}
+
+% Two principal axes in section view. Positive components follow the tensile-side convention.
+\newcommand{\stBending}[4]{%
+  \draw[solidpart] (-#1,-1.8) rectangle (#1,1.8);
+  \draw[axis] (-1.49,0)--(1.99,0) node[right] {$z$};
+  \draw[axis] (0,-2.01)--(0,2.34) node[above] {$y$};
+  \fill[ink] (0,0) circle(1.8pt) node[below left] {$C$};
+  \draw[mute] (-#1,-1.85)--(-#1,-2.51) (#1,-1.85)--(#1,-2.51)
+    (-#1,1.8)--(-2.08,1.8) (-#1,-1.8)--(-2.08,-1.8);
+  \dimension{-#1}{#1}{-2.38}{$#2$}
+  \draw[dim] (-1.96,-1.8)--(-1.96,1.8) node[midway,fill=white] {$60$};
+  \begin{scope}[shift={(5.73,0)}]
+    \node at (0,1.91) {弯矩分量};
+    \node[text=warm] at (0,1.1) {$M_z=#3\,\mathrm{N\cdot m}$};
+    \node[text=warm] at (0,.37) {$M_y=#4\,\mathrm{N\cdot m}$};
+    \draw[mute] (-2.33,-.18)--(2.33,-.18);
+    \node at (0,-.74) {正 $M_z$ 使正 $y$ 侧受拉};
+    \node at (0,-1.39) {正 $M_y$ 使正 $z$ 侧受拉};
+    \node[text=mute] at (0,-2.33) {尺寸单位 $\mathrm{mm}$};
+  \end{scope}
+}
+\newcommand{\stEccentric}[2]{%
+  \draw[solidpart] (0,-1.43) rectangle (3.62,1.43);
+  \draw[guide] (-.57,0)--(6.07,0);
+  \draw[guide] (-.57,#1)--(5.99,#1);
+  \draw[force] (5.57,#1)--(3.62,#1) node[midway,above] {$#2$};
+  \draw[force] (-1.92,#1)--(0,#1);
+  \node at (1.81,-.71) {形心轴};
+  \draw[axis] (1.81,-.4)--(1.81,0);
+  \draw[axis] (5.98,{#1+.66})--(5.98,#1);
+  \draw[axis] (5.98,-.68)--(5.98,0);
+  \node[right] at (6.02,{#1/2}) {$e$};
+}
+
+% T section dimensions: flange half-width, web half-width, flange thickness,
+% clear web height, then four numerical dimension labels.
+\newcommand{\stTee}[8]{%
+  \draw[solidpart] (-#1,0) rectangle (#1,-#3);
+  \draw[solidpart] (-#2,-#3) rectangle (#2,{-#3-#4});
+  \draw[guide] (0,.27)--(0,{-#3-#4-.27});
+  \draw[mute] (-#1,.05)--(-#1,.88) (#1,.05)--(#1,.88)
+    (-#2,{-#3-#4-.05})--(-#2,{-#3-#4-.83})
+    (#2,{-#3-#4-.05})--(#2,{-#3-#4-.83})
+    ({#1+.04},0)--(3.35,0) ({#1+.04},-#3)--(3.35,-#3)
+    ({#2+.06},{-#3-#4})--(3.35,{-#3-#4});
+  \dimension{-#1}{#1}{.71}{$#5$}
+  \draw[axis] (-1.53,{-#3-#4-.72})--(-#2,{-#3-#4-.72});
+  \draw[axis] (1.53,{-#3-#4-.72})--(#2,{-#3-#4-.72});
+  \node[left] at (-1.56,{-#3-#4-.72}) {$#6$};
+  \draw[axis] (3.16,.78)--(3.16,0);
+  \draw[axis] (3.16,{-#3-.78})--(3.16,-#3);
+  \node[right] at (3.24,{-#3/2}) {$#7$};
+  \draw[dim] (2.51,-#3)--(2.51,{-#3-#4}) node[midway,fill=white] {$#8$};
+  \fill[teal] (0,{-#3/2}) circle (1.8pt) node[right] {$C_1$};
+  \fill[teal] (0,{-#3-#4/2}) circle (1.8pt);
+  \node[right] at ({#2+.03},{-#3-#4/2}) {$C_2$};
+  \node at (6.13,-.77) {$C_1$　翼缘形心};
+  \node at (6.13,-1.66) {$C_2$　腹板形心};
+  \node at (6.13,-2.55) {从顶面向下量取};
+  \node[text=mute] at (6.13,-3.59) {尺寸单位 $\mathrm{mm}$};
+}
+
+% @diagram 43-example | 宽20毫米高40毫米的矩形梁，左段右端弯矩160牛米、剪力4千牛，截面标出受拉下缘和中性轴上的两点。
+\draw[solidpart] (0,-.72) rectangle (3.6,.72);
+\draw[guide] (-.25,0)--(4.95,0);
+\draw[force] (3.6,0)--(3.6,-1.82) node[below] {$V=4\,\mathrm{kN}$};
+\draw[force] (4.27,-.86) arc (-52:52:1.09);
+\node at (3.42,1.48) {$M=160\,\mathrm{N\cdot m}$};
+\node at (1.5,.36) {梁左段};
+\begin{scope}[shift={(7.84,0)}]
+  \draw[solidpart] (-.83,-1.66) rectangle (.83,1.66);
+  \draw[guide] (-1.04,0)--(1.04,0);
+  \fill[teal] (0,-1.66) circle (2.3pt) node[above] {$A$};
+  \fill[teal] (0,0) circle (2.3pt) node[above] {$B$};
+  \draw[mute] (-.83,1.7)--(-.83,2.26) (.83,1.7)--(.83,2.26)
+     (-.88,1.66)--(-1.52,1.66) (-.88,-1.66)--(-1.52,-1.66);
+  \dimension{-.83}{.83}{2.12}{$20$}
+  \draw[dim] (-1.39,-1.66)--(-1.39,1.66) node[midway,fill=white] {$40$};
+  \node[right] at (1.05,0) {中性轴};
+  \node[right] at (1.05,-1.66) {受拉缘};
+  \node[text=mute] at (0,-2.27) {单位 $\mathrm{mm}$};
+\end{scope}
+
+% @diagram 43-drill | 直径20毫米圆杆承受轴向拉力2π千牛与扭矩20π牛米，截面上P点距圆心5毫米。
+\stRound{2\pi}{20\pi}
+\draw[rod] (7.99,0)--(8.765,0);
+\fill[warm] (8.765,0) circle(2.1pt) node[below] {$P$};
+\node[fill=pale] at (8.0,.58) {$\rho=5\,\mathrm{mm}$};
+\node[text=mute] at (7.99,-2.13) {横截面};
+
+% @diagram 44-example | 正x面受拉70兆帕、正y面受拉10兆帕、正x面切应力向下10兆帕，所求斜面外法线逆时针转45度。
+\stElement{70}{10}{10}
+\stInclined{1}
+
+% @diagram 44-drill | x向拉应力50兆帕，y向压应力10兆帕，正x面切应力向下12兆帕，两斜面法线角分别为正负45度。
+\stElement{50}{-10}{12}
+\stInclined{2}
+
+% @diagram 45-example | 平面应力微元的正应力为70与40兆帕，切应力为20兆帕，右图标出原始两面在应力平面上的直径端点。
+\stElement{70}{40}{20}
+\stMohr{-1.94}{1.525}{.04}
+
+% @diagram 45-drill | 平面双向受压50与80兆帕且有20兆帕切应力，右图直径两端点位于正应力负半轴一侧。
+\stElement{-50}{-80}{20}
+\stMohr{1.89}{-.585}{-2.07}
+
+% @diagram 46-example | 薄板在x和y方向分别受拉100和60兆帕，厚度5毫米，厚度方向自由。
+\stElement{100}{60}{0}
+\begin{scope}[shift={(6.42,0)}]
+  \draw[solidpart] (-1.72,-.3) rectangle (1.72,.3);
+  \draw[axis] (-1.38,.3)--(-1.38,1.62) node[above] {$z$};
+  \draw[mute] (1.74,.3)--(2.33,.3) (1.74,-.3)--(2.33,-.3);
+  \draw[axis] (2.18,1.13)--(2.18,.3);
+  \draw[axis] (2.18,-1.13)--(2.18,-.3);
+  \node at (.44,1.02) {$t=5\,\mathrm{mm}$};
+  \node at (0,-.89) {厚度方向自由};
+  \node at (0,-1.65) {$E=200\,\mathrm{GPa}$};
+  \node at (0,-2.34) {$\mu=0.30$};
+\end{scope}
+
+% @diagram 46-drill | 试件x向拉应力80兆帕、y向压应力20兆帕，上下刚性约束限制z向应变为零。
+\stElement{80}{-20}{0}
+\begin{scope}[shift={(6.45,.18)}]
+  \draw[solidpart] (-1.52,-.83) rectangle (1.52,.83);
+  \foreach \s in {-1,1}{
+    \draw[rod] (-1.96,{\s*.83})--(1.96,{\s*.83});
+    \foreach \u in {-1.83,-1.57,...,1.7}
+      \draw[mute] (\u,{\s*.83})--++(.18,{\s*.22});
+  }
+  \draw[axis] (-2.24,-.3)--(-2.24,1.15) node[above] {$z$};
+  \node at (0,0) {$\varepsilon_z=0$};
+  \node at (0,1.58) {厚度方向受限};
+  \node at (0,-1.59) {$E=200\,\mathrm{GPa}$};
+  \node at (0,-2.29) {$\mu=0.25$};
+\end{scope}
+
+% @diagram 47-example | 延性材料的纯剪微元，四面互等切应力为45兆帕，比较第三与第四强度理论。
+\stElement{0}{0}{45}
+\begin{scope}[shift={(6.3,0)}]
+  \node at (0,1.67) {延性材料};
+  \node at (0,.85) {$[\sigma]=85\,\mathrm{MPa}$};
+  \draw[mute] (-1.98,.27)--(1.98,.27);
+  \node at (0,-.34) {第三理论\quad $\sigma_{r3}$};
+  \node at (0,-1.17) {第四理论\quad $\sigma_{r4}$};
+\end{scope}
+
+% @diagram 47-drill | 主方向上的三组拉应力分别为10、90、50兆帕，示意三组正交作用面，不预先标出主值次序。
+\begin{scope}
+  \draw[solidpart] (-1.2,-1.2) rectangle (1.2,1.2);
+  \draw[solidpart] (-1.2,1.2)--(-.31,1.95)--(2.09,1.95)--(1.2,1.2)--cycle;
+  \draw[solidpart] (1.2,1.2)--(2.09,1.95)--(2.09,-.45)--(1.2,-1.2)--cycle;
+  \draw[force] (0,0)--(-1.86,-1.57) node[left=3pt] {$10$};
+  \draw[force] (.445,1.575)--(.445,2.63) node[right=4pt] {$90$};
+  \draw[force] (1.645,.375)--(3.12,.375) node[right=3pt] {$50$};
+  \node[text=mute] at (.45,-2.00) {主应力单位 $\mathrm{MPa}$};
+\end{scope}
+\node at (6.28,1.16) {主平面受力};
+\node at (6.28,.33) {$\mu=0.25$};
+\node at (6.28,-.63) {比较四种强度理论};
+
+% @diagram 48-example | 矩形截面沿z轴宽40毫米，沿y轴高60毫米，弯矩Mz为480牛米，My为160牛米。
+\stBending{1.2}{40}{480}{160}
+
+% @diagram 48-drill | 宽30高60毫米的矩形截面标出正y正z角点A，弯矩Mz为270牛米，My为负180牛米。
+\stBending{.9}{30}{270}{-180}
+\fill[teal] (.9,1.8) circle(2.3pt) node[above right] {$A$};
+
+% @diagram 49-example | 对称截面杆在形心轴上方10毫米受到30千牛偏心压力，标明受力近侧和远侧。
+\stEccentric{.69}{30\,\mathrm{kN}}
+\node at (1.8,1.86) {近侧边缘};
+\node at (1.8,-1.86) {远侧边缘};
+\begin{scope}[shift={(8.14,0)}]
+  \node at (0,1.40) {对称截面};
+  \node at (0,.6) {$e=10\,\mathrm{mm}$};
+  \node at (0,-.2) {$A=2000\,\mathrm{mm^2}$};
+  \node at (0,-1.00) {$W=40000\,\mathrm{mm^3}$};
+\end{scope}
+
+% @diagram 49-drill | 杆段两端受30千牛形心拉力，以及使上缘受压的600牛米弯矩，标出不同的上下缘截面系数。
+\draw[solidpart] (0,-1.35) rectangle (4.2,.84);
+\draw[guide] (-1.16,0)--(5.43,0);
+\draw[force] (0,0)--(-1.55,0);
+\draw[force] (4.2,0)--(5.75,0);
+\draw[reaction] (-.65,.86) arc (180:25:.65);
+\draw[reaction] (4.85,.86) arc (0:155:.65);
+\node at (2.1,1.32) {上缘受弯压};
+\node[text=teal] at (2.1,2.02) {$M=600\,\mathrm{N\cdot m}$};
+\node[text=warm] at (2.1,-.67) {$N=30\,\mathrm{kN}$};
+\node at (2.1,-1.88) {$[\sigma_t]=55\,\mathrm{MPa}$};
+\begin{scope}[shift={(8.39,0)}]
+  \node at (0,1.31) {上缘 $W_{\rm top}$};
+  \node at (0,.64) {$24000\,\mathrm{mm^3}$};
+  \node at (0,-.13) {$A=1500\,\mathrm{mm^2}$};
+  \node at (0,-.90) {下缘 $W_{\rm bottom}$};
+  \node at (0,-1.57) {$15000\,\mathrm{mm^3}$};
+\end{scope}
+
+% @diagram 50-example | 短柱横截面宽80毫米高120毫米，压力垂直截面向里，作用点沿高度偏心15毫米。
+\draw[solidpart] (-1.40,-2.10) rectangle (1.40,2.10);
+\draw[guide] (-1.69,0)--(2.69,0) (0,-2.21)--(0,2.28);
+\fill[ink] (0,0) circle(1.8pt) node[below left] {$C$};
+\node[fill=pale,inner sep=0pt,text=warm] at (0,.525) {$\otimes$};
+\node[left,text=warm] at (-.21,.525) {$P$};
+\draw[guide] (.2,.525)--(2.69,.525);
+\draw[axis] (2.35,1.43)--(2.35,.525);
+\draw[axis] (2.35,-.92)--(2.35,0);
+\node[right] at (2.47,.27) {$e=15$};
+\draw[mute] (-1.4,2.1)--(-2.39,2.1) (-1.4,-2.1)--(-2.39,-2.1)
+  (-1.4,-2.15)--(-1.4,-2.93) (1.4,-2.15)--(1.4,-2.93);
+\draw[dim] (-2.22,-2.10)--(-2.22,2.10) node[midway,fill=white] {$120$};
+\dimension{-1.4}{1.4}{-2.77}{$80$}
+\node at (6.44,1.53) {压力垂直截面向里};
+\node at (6.44,.68) {$[\sigma_c]=14\,\mathrm{MPa}$};
+\node at (6.44,-.52) {全截面无拉应力};
+\node[text=mute] at (6.44,-1.56) {尺寸单位 $\mathrm{mm}$};
+
+% @diagram 50-drill | 直径80毫米实心圆柱两种偏心受压工况，偏心距分别为12和10毫米。
+\foreach \x/\e/\h in {0/12/.54,5.65/10/.45}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[solidpart] (0,0) circle(1.8);
+    \draw[guide] (-2.04,0)--(2.25,0) (0,-2.04)--(0,2.04);
+    \fill[ink] (0,0) circle(1.8pt) node[below left] {$C$};
+    \node[fill=pale,inner sep=0pt,text=warm] at (0,\h) {$\otimes$};
+    \node[left,text=warm] at (-.23,\h) {$P$};
+    \draw[guide] (.2,\h)--(2.25,\h);
+    \draw[axis] (2.14,1.23)--(2.14,\h);
+    \draw[axis] (2.14,-.73)--(2.14,0);
+    \node[right] at (2.16,{\h/2}) {$e$};
+    \node at (0,-2.39) {$e=\e\,\mathrm{mm}$};
+  \end{scope}
+}
+\node at (2.825,2.59) {$d=80\,\mathrm{mm}\qquad [\sigma_c]=12\,\mathrm{MPa}$};
+
+% @diagram 51-example | 同一圆轴截面上的两个正交弯矩分量分别为300与400牛米，绕轴扭矩375牛米。
+\draw[solidpart] (0,0) circle (1.88);
+\draw[guide] (-2.02,0)--(2.14,0) (0,-2.02)--(0,2.11);
+\draw[guide] (1.02,0)--(1.02,1.36)--(0,1.36);
+\draw[force] (0,0)--(1.02,0);
+\draw[force] (0,0)--(0,1.36);
+\node[text=warm] at (.89,-.44) {$M_a$};
+\node[text=warm] at (-.56,.99) {$M_b$};
+\fill[ink] (0,0) circle(1.8pt) node[below left] {$O$};
+\draw[reaction] (-2.23,0) arc (180:295:2.23) node[below right] {$T$};
+\begin{scope}[shift={(5.8,0)}]
+  \node at (0,1.91) {正交弯矩分量};
+  \node[text=warm] at (0,1.12) {$M_a=300\,\mathrm{N\cdot m}$};
+  \node[text=warm] at (0,.39) {$M_b=400\,\mathrm{N\cdot m}$};
+  \node[text=teal] at (0,-.44) {$T=375\,\mathrm{N\cdot m}$};
+  \node at (0,-1.39) {$W=5000\,\mathrm{mm^3}$};
+\end{scope}
+
+% @diagram 51-drill | 实心圆杆直径20毫米，承受3π千牛形心拉力与20π牛米扭矩，给定许用应力75兆帕。
+\stRound{3\pi}{20\pi}
+\node[fill=pale] at (7.99,.72) {实心圆};
+\node at (7.99,-2.17) {$[\sigma]=75\,\mathrm{MPa}$};
+
+% @diagram 52-example | 两铰压杆长2米，轴压30千牛，弯曲刚度16千牛平方米。
+\draw[rod] (0,0)--(7,0);
+\pin{0}{0}
+\roller{7}{0}
+\draw[force] (-1.8,0)--(-.11,0);
+\draw[force] (8.8,0)--(7.11,0);
+\node at (3.5,1.68) {$EI=16\,\mathrm{kN\cdot m^2}$};
+\node[text=warm] at (-.96,.54) {$P$};
+\node[text=warm] at (7.96,.54) {$P$};
+\draw[guide] (0,.08)--(0,1.18) (7,.08)--(7,1.18);
+\dimension{0}{7}{.94}{$L=2\,\mathrm m$}
+\node at (3.5,-.84) {$P=30\,\mathrm{kN}$};
+\node[text=mute] at (3.5,-1.59) {两端铰支};
+
+% @diagram 52-drill | 长3米的两端铰支杆承受20千牛中心压力，标出杆轴和扰动位移正向。
+\draw[rod] (0,0)--(7,0);
+\pin{0}{0}
+\roller{7}{0}
+\draw[force] (-1.8,0)--(-.11,0);
+\draw[force] (8.8,0)--(7.11,0);
+\node at (3.85,1.22) {$EI=18\,\mathrm{kN\cdot m^2}$};
+\node[text=warm] at (-.96,.50) {$20\,\mathrm{kN}$};
+\node[text=warm] at (7.96,.50) {$20\,\mathrm{kN}$};
+\draw[axis] (.42,.27)--(.42,1.54) node[above] {$v$};
+\draw[axis] (.42,.27)--(1.79,.27) node[right] {$x$};
+\draw[guide] (0,-.92)--(0,-1.74) (7,-.92)--(7,-1.74);
+\dimension{0}{7}{-1.53}{$L=3\,\mathrm m$}
+
+% @diagram 53-example | 同一根3米压杆绕z轴弯曲时两端固定，绕y轴时两端铰支，标出两向惯性半径。
+\draw[rod] (0,1.4)--(5.9,1.4);
+\fixed{0}{1.4}
+\fixedright{5.9}{1.4}
+\draw[rod] (0,-1.4)--(5.9,-1.4);
+\pin{0}{-1.4}
+\roller{5.9}{-1.4}
+\draw[guide] (0,.68)--(0,-1.18) (5.9,.68)--(5.9,-1.18);
+\dimension{0}{5.9}{0}{$L=3\,\mathrm m$}
+\foreach \y in {1.4,-1.4}{
+  \draw[force] (1.47,\y)--(2.56,\y);
+  \draw[force] (4.43,\y)--(3.34,\y);
+}
+\node at (2.95,1.95) {两端固定};
+\node at (2.95,-1.96) {两端铰支};
+\node at (8.52,1.79) {绕 $z$ 轴弯曲};
+\node at (8.52,1.06) {$i_z=15\,\mathrm{mm}$};
+\node at (8.52,-1.05) {绕 $y$ 轴弯曲};
+\node at (8.52,-1.77) {$i_y=25\,\mathrm{mm}$};
+
+% @diagram 53-drill | 同一杆在两个平面的计算长度分别为2L与L，给定两向长度系数与惯性半径。
+\node at (4.65,2.47) {$L=2.4\,\mathrm m\qquad E=200\,\mathrm{GPa}$};
+\draw[guide] (0,1.66)--(0,-2.1) (5.8,1.66)--(5.8,.29) (2.9,-.75)--(2.9,-2.1);
+\draw[rod] (0,.37)--(5.8,.37) (0,-2.01)--(2.9,-2.01);
+\foreach \x/\y in {0/.37,5.8/.37,0/-2.01,2.9/-2.01}{\hinge{\x}{\y}}
+\dimension{0}{5.8}{1.25}{$\mu_z L$}
+\dimension{0}{2.9}{-1.13}{$\mu_y L$}
+\node at (8.41,1.20) {$\mu_z=2$};
+\node at (8.41,.45) {$i_z=24\,\mathrm{mm}$};
+\node at (8.41,-1.11) {$\mu_y=1$};
+\node at (8.41,-1.87) {$i_y=15\,\mathrm{mm}$};
+\node[text=mute] at (4.65,-2.73) {等效两铰杆};
+
+% @diagram 54-example | 欧拉临界应力曲线与比例极限水平线，另列待判断的压杆柔度120，不标临界应力数值。
+\draw[axis] (0,0)--(6,0) node[right] {$\lambda$};
+\draw[axis] (0,0)--(0,4.15) node[above] {$\sigma_{\rm cr}$};
+\draw[guide] (0,2.7)--(5.68,2.7) (2,0)--(2,2.7);
+\draw[rod,teal,domain=2:5.68,samples=40] plot (\x,{10.8/(\x*\x)});
+\fill[teal] (2,2.7) circle(2pt);
+\node[below] at (2,0) {$\lambda_p$};
+\node[left] at (0,2.7) {$\sigma_p$};
+\node[text=teal] at (4.13,1.65) {欧拉曲线};
+\node at (8.56,3.32) {$E=200\,\mathrm{GPa}$};
+\node at (8.56,2.43) {$\sigma_p=200\,\mathrm{MPa}$};
+\node at (8.56,1.52) {$\lambda=120$};
+\node[text=mute] at (8.56,.53) {示意曲线};
+
+% @diagram 54-drill | 教学模型中柔度直线经验关系的给定区间，下界50，上界为比例极限对应的柔度。
+\draw[axis] (0,0)--(5.4,0) node[right] {$\lambda$};
+\draw[axis] (0,0)--(0,4.18) node[above] {$\sigma_{\rm cr}$};
+\draw[guide] (2.17,0)--(2.17,3.18) (4.32,0)--(4.32,2.44);
+\draw[rod,teal] (2.17,3.18)--(4.32,2.44);
+\fill[teal] (2.17,3.18) circle(2.3pt);
+\draw[fill=white,draw=teal] (4.32,2.44) circle(2.3pt);
+\node[below] at (2.17,0) {$50$};
+\node[below] at (4.32,0) {$\lambda_p$};
+\node[text=teal] at (3.25,1.53) {经验式};
+\node at (8.08,3.61) {$E=200\,\mathrm{GPa}$};
+\node at (8.08,2.72) {$\sigma_p=200\,\mathrm{MPa}$};
+\node at (8.08,1.81) {$A=500\,\mathrm{mm^2}$};
+\node at (8.08,.91) {$\lambda=70$};
+\node[text=mute] at (8.08,.07) {区间示意};
+
+% @diagram 55-example | 水平刚杆左端铰接，下方压杆作用点距铰2米，竖直向下载荷距铰3米。
+\draw[beam] (0,0)--(8.4,0);
+\pin{0}{0}
+\node[above] at (0,.11) {$A$};
+\draw[solidpart] (5.43,-1.82) rectangle (5.77,-.06);
+\draw[reaction] (5.6,0)--(5.6,1.32) node[above] {$N$};
+\draw[force] (8.4,1.49)--(8.4,.08) node[midway,right] {$P$};
+\node at (2.75,.39) {刚杆};
+\node[left] at (5.32,-1.23) {压杆};
+\node[right] at (6,-.71) {$P_{\rm cr}=90\,\mathrm{kN}$};
+\node[right] at (6,-1.43) {$n_s=2.5$};
+\draw[guide] (0,-.94)--(0,-3.31) (5.6,-1.89)--(5.6,-2.54) (8.4,-.12)--(8.4,-3.31);
+\dimension{0}{5.6}{-2.35}{$2\,\mathrm m$}
+\dimension{0}{8.4}{-3.14}{$3\,\mathrm m$}
+
+% @diagram 55-drill | 两根压杆各自受压0.8P和1.2P，临界压力80和60千牛，另给连接件外载限制。
+\foreach \h/\stNum/\stLoad/\stCrit in {1.32/1/0.8/80,-1.32/2/1.2/60}{
+  \draw[solidpart] (0,{\h-.14}) rectangle (3.9,{\h+.14});
+  \draw[force] (-1.37,\h)--(0,\h);
+  \draw[force] (5.27,\h)--(3.9,\h);
+  \node at (1.95,{\h+.64}) {杆 $\stNum$};
+  \node at (1.95,{\h-.69}) {$N_{\stNum}=\stLoad P$};
+  \node[right] at (5.64,\h) {$P_{\rm cr,\stNum}=\stCrit\,\mathrm{kN}$};
+}
+\node at (4.1,-2.91) {$n_s=2$\qquad 连接件要求 $P\le28\,\mathrm{kN}$};
+
+% @diagram 56-example | 水平底板宽100厚10毫米，竖直腹板宽20高50毫米，形心高度从底面起算。
+\draw[solidpart] (-3,0) rectangle (3,.6);
+\draw[solidpart] (-.6,.6) rectangle (.6,3.6);
+\draw[guide] (0,-.27)--(0,4.64);
+\draw[axis] (-3.52,0)--(3.79,0) node[right] {};
+\draw[axis] (-3.47,0)--(-3.47,3.77) node[above] {$y$};
+\draw[mute] (-3,-.06)--(-3,-.97) (3,-.06)--(3,-.97)
+  (-.6,3.64)--(-.6,4.48) (.6,3.64)--(.6,4.48)
+  (.65,3.6)--(3.95,3.6) (3.06,.6)--(4.02,.6) (3.06,0)--(4.94,0) (3.94,.6)--(4.94,.6);
+\dimension{-3}{3}{-.81}{$100$}
+\dimension{-.6}{.6}{4.31}{$20$}
+\draw[dim] (3.8,.6)--(3.8,3.6) node[midway,fill=white] {$50$};
+\draw[axis] (4.73,1.47)--(4.73,.6);
+\draw[axis] (4.73,-.87)--(4.73,0);
+\node[right] at (4.77,.3) {$10$};
+\node at (2.09,2.21) {腹板};
+\node at (-1.82,.3) {底板};
+\node[text=mute] at (5.72,3.28) {单位 $\mathrm{mm}$};
+
+% @diagram 56-drill | 宽80高100毫米的矩形板，中心线上有边长20毫米的方孔，孔心距底边75毫米。
+\draw[solidpart] (0,0) rectangle (3.6,4.5);
+\draw[ink,fill=white] (1.35,2.925) rectangle (2.25,3.825);
+\draw[guide] (1.8,-.27)--(1.8,4.78) (1.08,3.375)--(4.77,3.375);
+\fill[ink] (1.8,3.375) circle(1.8pt);
+\draw[mute] (0,-.06)--(0,-.89) (3.6,-.06)--(3.6,-.89)
+  (-.06,0)--(-1.12,0) (-.06,4.5)--(-1.12,4.5) (3.66,0)--(4.76,0);
+\dimension{0}{3.6}{-.73}{$80$}
+\draw[dim] (-.94,0)--(-.94,4.5) node[midway,fill=white] {$100$};
+\draw[dim] (4.58,0)--(4.58,3.375) node[midway,fill=white] {$75$};
+\draw[axis] (6.22,4.24)--(4.84,4.24)--(2.25,3.65);
+\node[right] at (6.22,4.24) {方孔 $20\times20$};
+\node[right] at (5.71,2.93) {孔心位于对称轴};
+\node[right,text=mute] at (5.71,1.95) {尺寸单位 $\mathrm{mm}$};
+
+% @diagram 57-example | 矩形截面宽30毫米高60毫米，水平形心轴为z，竖直形心轴为y，形心为C。
+\draw[solidpart] (-1,-2) rectangle (1,2);
+\draw[axis] (-1.37,0)--(2.04,0) node[right] {$z$};
+\draw[axis] (0,-2.12)--(0,2.57) node[above] {$y$};
+\fill[ink] (0,0) circle(1.8pt) node[below right] {$C$};
+\draw[mute] (-1,-2.05)--(-1,-2.9) (1,-2.05)--(1,-2.9)
+  (-1.05,-2)--(-2.13,-2) (-1.05,2)--(-2.13,2);
+\dimension{-1}{1}{-2.68}{$30$}
+\draw[dim] (-1.94,-2)--(-1.94,2) node[midway,fill=white] {$60$};
+\begin{scope}[shift={(5.42,0)}]
+  \node at (0,1.46) {水平形心轴 $z$};
+  \node at (0,.62) {轴惯性矩 $I_z$};
+  \node at (0,-.18) {惯性半径 $i_z$};
+  \node at (0,-.98) {形心极惯性矩 $I_p$};
+  \node[text=mute] at (0,-2.01) {尺寸单位 $\mathrm{mm}$};
+\end{scope}
+
+% @diagram 57-drill | 同心圆管外径40毫米、内径24毫米，标出圆心和两条正交直径轴。
+\draw[solidpart] (0,0) circle (2.04);
+\draw[ink,fill=white] (0,0) circle (1.224);
+\draw[axis] (-2.29,0)--(2.52,0) node[right] {$z$};
+\draw[axis] (0,-2.31)--(0,2.43) node[above] {$y$};
+\fill[ink] (0,0) circle(1.8pt) node[below left] {$O$};
+\draw[axis] (4.63,1.76)--(3.22,1.76)--(35:2.04);
+\node[right] at (4.64,1.76) {外径 $40\,\mathrm{mm}$};
+\draw[axis] (4.63,-1.30)--(3.22,-1.30)--(-36:1.224);
+\node[right] at (4.64,-1.30) {内径 $24\,\mathrm{mm}$};
+\node[right,text=mute] at (4.64,.24) {两圆同心};
+
+% @diagram 58-example | T形截面顶翼缘60乘10毫米，腹板10乘60毫米，标出两块各自的形心。
+\stTee{1.8}{.3}{.6}{3.6}{60}{10}{10}{60}
+
+% @diagram 58-drill | T形截面顶翼缘60乘12毫米、腹板20乘36毫米，以顶面为基准标注分块形心。
+\stTee{2.4}{.8}{.96}{2.88}{60}{20}{12}{36}
+
+% @diagram 59-example | 水平形心轴与最远边缘的距离为90毫米，轴惯性矩1800厘米四次方，绕该轴弯矩24千牛米。
+\draw[axis] (-.32,0)--(5.07,0) node[right] {$x$};
+\draw[rod] (.1,2.1)--(3.57,2.1);
+\draw[guide] (3.61,2.1)--(4.77,2.1);
+\draw[dim] (4.47,0)--(4.47,2.1) node[midway,fill=white] {$c$};
+\node[above] at (1.84,2.21) {最远边缘};
+\node[below] at (1.87,-.12) {水平形心轴};
+\fill[ink] (1.84,0) circle(1.8pt) node[above] {$C$};
+\node at (8.24,2.34) {同一截面、同一轴};
+\node at (8.24,1.36) {$I=1800\,\mathrm{cm^4}$};
+\node at (8.24,.47) {$c=90\,\mathrm{mm}$};
+\node[text=warm] at (8.24,-.42) {$M=24\,\mathrm{kN\cdot m}$};
+\node[text=mute] at (4.99,-1.46) {示意表值，截面轮廓未给出};
+
+% @diagram 59-drill | 强弱轴的惯性矩分别为720和180厘米四次方，面积20平方厘米，计算长度均为3.6米。
+\draw[axis] (-2.02,0)--(2.4,0) node[right] {强轴};
+\draw[axis] (0,-1.91)--(0,2.05) node[above] {弱轴};
+\fill[ink] (0,0) circle(1.8pt) node[below left] {$C$};
+\begin{scope}[shift={(6.38,0)}]
+  \node at (0,1.57) {强轴 $I_1=720\,\mathrm{cm^4}$};
+  \node at (0,.73) {弱轴 $I_2=180\,\mathrm{cm^4}$};
+  \draw[mute] (-2.32,.14)--(2.32,.14);
+  \node at (0,-.47) {$A=20\,\mathrm{cm^2}$};
+  \node at (0,-1.31) {$L_{\rm eff}=3.6\,\mathrm m$};
+\end{scope}
+\node[text=mute] at (3.41,-2.53) {主轴方向示意，两向计算长度相同};
+
+% @diagram 43-concept | 矩形梁上的同一高度P，在弯曲正应力线性分布与剪应力抛物线分布中分别对应一个值。
+\draw[solidpart] (0,-1.73) rectangle (1.88,1.73);
+\draw[guide] (-.32,0)--(9.64,0);
+\draw[guide] (1.90,1.73)--(9.6,1.73) (1.9,-1.73)--(9.6,-1.73);
+\draw[axis] (.94,-1.89)--(.94,2.03) node[above] {$y$};
+\draw[axis] (4.44,-1.89)--(4.44,2.03) node[above] {$y$};
+\draw[axis] (7.56,-1.89)--(7.56,2.03) node[above] {$y$};
+\draw[rod,teal] (3.04,-1.73)--(5.84,1.73);
+\draw[rod,warm,domain=-1.73:1.73,samples=48] plot ({7.56+1.86*(1-\x*\x/(1.73*1.73))},\x);
+\foreach \v in {-1.5,-1.25,...,1.5}{
+  \draw[teal,thin] (4.44,\v)--({4.44+1.40*\v/1.73},\v);
+  \draw[warm,thin] (7.56,\v)--({7.56+1.86*(1-\v*\v/(1.73*1.73))},\v);
+}
+\draw[guide] (.94,.865)--(8.955,.865);
+\fill[ink] (.94,.865) circle (2pt) node[above right] {$P$};
+\fill[ink] (5.14,.865) circle (2pt);
+\fill[ink] (8.955,.865) circle (2pt);
+\node at (.94,-2.31) {选定位置};
+\node at (4.44,-2.31) {弯曲正应力 $\sigma_x$};
+\node at (8.43,-2.31) {切应力幅值 $|\tau|$};
+
+% @diagram 44-concept | 过一点作斜面，以x轴正向到外法线的逆时针角为正，正切应力方向相对外法线顺时针旋转直角。
+\draw[axis] (-2.53,0)--(3.04,0) node[right] {$x$};
+\draw[axis] (0,-2.02)--(0,2.51) node[above] {$y$};
+\draw[rod] (-1.5,2)--(1.5,-2);
+\fill[ink] (0,0) circle(1.8pt);
+\draw[force] (0,0)--(2.32,1.74) node[above right] {$\sigma_\alpha$};
+\draw[reaction] (0,0)--(1.08,-1.44) node[right] {$\tau_\alpha$};
+\draw[mute] (.22,.165)--(.385,-.055)--(.165,-.22);
+\draw[axis] (1.36,0) arc (0:36.87:1.36);
+\node at (1.8,.55) {$\alpha$};
+\node[above left] at (-1.60,1.84) {斜面};
+\node[text=warm] at (6.22,1.35) {正应力沿外法线};
+\node[text=teal] at (6.22,.52) {正切应力沿顺时针切向};
+\node at (6.22,-.56) {法线转过 $\alpha$};
+\node at (6.22,-1.38) {应力圆半径转过 $2\alpha$};
+
+% @diagram 45-concept | 两个面内主应力均为正时，面内应力圆不经过原点，补入面外零主值后得到更大的外圆。
+\draw[axis] (-.4,0)--(5.28,0) node[right] {$\sigma$};
+\draw[axis] (0,-2.37)--(0,2.61) node[above] {$\tau$};
+\draw[rod,warm] (2.17,0) circle(2.17);
+\draw[rod,teal] (3.01,0) circle(1.33);
+\draw[guide] (2.17,0)--(2.17,2.17) (3.01,0)--(3.01,1.33);
+\foreach \x in {0,1.68,4.34}{\fill[ink] (\x,0) circle (1.8pt);}
+\node[below left] at (0,0) {$0$};
+\node[below left] at (1.68,0) {$\sigma_-$};
+\node[below right] at (4.34,0) {$\sigma_+$};
+\node[text=teal] at (8.06,1.76) {面内圆半径};
+\node at (8.06,.95) {$R=(\sigma_+-\sigma_-)/2$};
+\node[text=warm] at (8.06,-.09) {空间最大圆半径};
+\node at (8.06,-.89) {$\tau_{\max}=(\sigma_+-0)/2$};
+\node[text=mute] at (8.06,-1.81) {此图取 $\sigma_+>\sigma_->0$};
+
+% @diagram 46-concept | 同一材料沿x受拉，厚度自由时示意横向收缩，若厚度受限则出现阻止收缩的约束应力。
+\foreach \x in {0,5.87}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw[force] (-1.55,0)--(-2.44,0);
+    \draw[force] (1.55,0)--(2.44,0);
+    \node[above,text=warm] at (2,.13) {$\sigma_x$};
+    \draw[axis] (-2.14,.7)--(-2.14,1.61) node[above] {$z$};
+  \end{scope}
+}
+\draw[solidpart] (-1.55,-.63) rectangle (1.55,.63);
+\draw[guide] (-1.33,-1.01) rectangle (1.33,1.01);
+\draw[reaction] (0,1.67)--(0,.63);
+\draw[reaction] (0,-1.67)--(0,-.63);
+\node at (0,-2.24) {自由收缩 $\varepsilon_z<0$};
+\begin{scope}[shift={(5.87,0)}]
+  \draw[solidpart] (-1.55,-1.01) rectangle (1.55,1.01);
+  \draw[rod] (-1.79,1.01)--(1.79,1.01) (-1.79,-1.01)--(1.79,-1.01);
+  \foreach \u in {-.98,0,.98}{
+    \draw[reaction] (\u,1.01)--(\u,1.85);
+    \draw[reaction] (\u,-1.01)--(\u,-1.85);
+  }
+  \node at (0,0) {$\sigma_z>0$};
+  \node at (0,-2.24) {厚度受限 $\varepsilon_z=0$};
+\end{scope}
+\node[text=mute] at (2.93,-3.02) {单向面内拉伸，正泊松比，虚线为原始轮廓};
+
+% @diagram 47-concept | 平面主应力坐标下，第三理论的六边形与第四理论的椭圆均经过单向拉伸极限点。
+\draw[axis] (-2.47,0)--(2.52,0) node[right] {$u$};
+\draw[axis] (0,-2.46)--(0,2.49) node[above] {$v$};
+\draw[rod,warm,domain=0:360,samples=96]
+  plot ({1.72*(cos(\x)+sin(\x)/sqrt(3))},{1.72*(cos(\x)-sin(\x)/sqrt(3))})--cycle;
+\draw[rod,teal] (1.72,0)--(1.72,1.72)--(0,1.72)--(-1.72,0)--(-1.72,-1.72)--(0,-1.72)--cycle;
+\fill[ink] (1.72,0) circle(1.8pt) node[below right] {$1$};
+\fill[ink] (0,1.72) circle(1.8pt) node[above left] {$1$};
+\node at (6.35,1.95) {平面应力屈服边界};
+\node at (6.35,1.05) {$u=\sigma_a/\sigma_s,\quad v=\sigma_b/\sigma_s$};
+\node[text=teal] at (6.35,.05) {第三理论　六边形};
+\node[text=warm] at (6.35,-.72) {第四理论　椭圆};
+\node[text=mute] at (6.35,-1.67) {$\sigma_s$ 为单向拉伸屈服应力};
+
+% @diagram 48-concept | 斜弯曲下的截面中性轴通过形心，轴两侧一边受拉、一边受压。
+\fill[pale] (-2.3,1.63)--(-2.3,1.15)--(2.3,-1.15)--(2.3,1.63)--cycle;
+\fill[warm!10] (-2.3,1.15)--(-2.3,-1.63)--(2.3,-1.63)--(2.3,-1.15)--cycle;
+\draw[rod] (-2.3,-1.63) rectangle (2.3,1.63);
+\draw[axis] (-2.56,0)--(2.86,0) node[right] {$z$};
+\draw[axis] (0,-1.87)--(0,2.13) node[above] {$y$};
+\draw[rod,teal] (-2.8,1.4)--(2.8,-1.4) node[below right] {$\sigma=0$};
+\fill[ink] (0,0) circle(1.8pt) node[above right] {$C$};
+\node[text=teal] at (1.31,.94) {拉};
+\node[text=warm] at (-1.31,-.94) {压};
+\node at (6.43,1.33) {无轴力};
+\node at (6.43,.45) {$M_y>0,\quad M_z>0$};
+\node at (6.43,-.43) {中性轴通过形心};
+\node at (6.43,-1.43) {$\dfrac{M_z}{I_z}y+\dfrac{M_y}{I_y}z=0$};
+
+% @diagram 49-concept | 轴压使全高均匀受压，上缘受压的弯曲分布与之相加，得到近侧压应力更大的线性分布。
+\foreach \u in {0,3.73,7.74}{
+  \draw[rod] (\u,-1.5)--(\u,1.5);
+  \draw[guide] ({\u-1.96},0)--({\u+1.06},0);
+}
+\foreach \h in {-1.5,-1.2,...,1.5}{
+  \draw[force] (0,\h)--(-1.13,\h);
+  \draw[force] (7.74,\h)--({7.74-1.13-.44*\h},\h);
+}
+\foreach \h in {-1.5,-1.0,1.0,1.5}{
+  \draw[reaction] (3.73,\h)--({3.73-.44*\h},\h);
+}
+\draw[warm] (-1.13,-1.5)--(-1.13,1.5) (7.27,-1.5)--(5.95,1.5);
+\draw[teal] (4.39,-1.5)--(3.07,1.5);
+\node at (1.41,.88) {$+$};
+\node at (5.14,.88) {$=$};
+\node at (-.54,-2.13) {均匀轴压};
+\node at (3.73,-2.13) {弯曲};
+\node at (6.97,-2.13) {偏心受压};
+\node[text=mute] at (3.6,2.15) {向左为压，向右为拉};
+
+% @diagram 50-concept | 矩形截面内的菱形核心，在两个主轴方向的边界距离分别为宽度和高度的六分之一。
+\draw[solidpart] (-2.46,-1.8) rectangle (2.46,1.8);
+\draw[axis] (-2.65,0)--(2.94,0) node[right] {$z$};
+\draw[axis] (0,-2.01)--(0,2.17) node[above] {$y$};
+\draw[teal,line width=1.5pt,fill=teal!25] (-.82,0)--(0,.60)--(.82,0)--(0,-.60)--cycle;
+\fill[ink] (0,0) circle(1.8pt);
+\fill[warm] (.25,.17) circle(2pt);
+\draw[axis] (4.16,1.63)--(2.97,1.63)--(.28,.22);
+\node[right] at (4.16,1.63) {压力作用点};
+\draw[mute] (-2.46,-1.84)--(-2.46,-2.66) (2.46,-1.84)--(2.46,-2.66)
+  (-2.5,1.8)--(-3.31,1.8) (-2.5,-1.8)--(-3.31,-1.8);
+\dimension{-2.46}{2.46}{-2.45}{$b$}
+\draw[dim] (-3.1,-1.8)--(-3.1,1.8) node[midway,fill=white] {$h$};
+\node[text=teal] at (5.85,.49) {截面核心};
+\node at (5.85,-.36) {$z$ 轴截距 $\pm b/6$};
+\node at (5.85,-1.22) {$y$ 轴截距 $\pm h/6$};
+
+% @diagram 53-concept | 等长压杆的三种边界与第一阶侧弯示意。两端固定、两端铰支与固定自由分别对应不同的有效长度。
+\foreach \h in {1.9,0,-1.9}{\draw[guide] (0,\h)--(6.28,\h);}
+\fixed{0}{1.9}
+\fixedright{6.28}{1.9}
+\draw[rod,teal,domain=0:6.28,samples=50] plot (\x,{1.9+.31*(1-cos(360*\x/6.28))});
+\draw[rod,teal,domain=0:6.28,samples=50] plot (\x,{.63*sin(180*\x/6.28)});
+\pin{0}{0}
+\roller{6.28}{0}
+\fixed{0}{-1.9}
+\draw[rod,teal,domain=0:6.28,samples=50] plot (\x,{-1.9+.83*(1-cos(90*\x/6.28))});
+\node at (8.80,2.14) {两端固定};
+\node at (8.80,1.51) {$L_{\rm eff}=L/2$};
+\node at (8.80,.27) {两端铰支};
+\node at (8.80,-.37) {$L_{\rm eff}=L$};
+\node at (8.80,-1.40) {一端固定一端自由};
+\node at (8.80,-2.07) {$L_{\rm eff}=2L$};
+
+% @diagram 54-concept | 临界应力选用范围由两条柔度分界线划分，依次为受压强度控制区、经验曲线区和欧拉区。
+\draw[axis] (0,0)--(10.45,0) node[right] {$\lambda$};
+\draw[axis] (0,0)--(0,4.32) node[above] {$\sigma$};
+\draw[guide] (2.97,0)--(2.97,3.34) (6.14,0)--(6.14,2.34) (0,2.34)--(6.14,2.34);
+\draw[rod] (0,3.34)--(2.97,3.34);
+\draw[rod,warm] (2.97,3.34)--(6.14,2.34);
+\draw[rod,teal,domain=6.14:10,samples=45] plot (\x,{2.34*(6.14/\x)^2});
+\node[below] at (2.97,0) {$\lambda_s$};
+\node[below] at (6.14,0) {$\lambda_p$};
+\node[left] at (0,2.34) {$\sigma_p$};
+\node at (1.49,3.85) {压缩强度};
+\node[text=warm] at (4.72,3.42) {经验公式};
+\node[text=teal] at (8.36,2.42) {欧拉公式};
+\node at (1.49,.46) {小柔度};
+\node at (4.55,.46) {中柔度};
+\node at (8.10,.46) {大柔度};
+\node[text=mute] at (5.14,-1.09) {材料采用直线经验式时的分区示意};
+
+% @diagram 55-concept | 两铰杆加设有效中点侧向支撑，原来的半波侧弯受限，受约束平面内无支长度缩短。
+\foreach \h in {1.45,-1.21}{
+  \draw[guide] (0,\h)--(7.24,\h);
+  \pin{0}{\h}
+  \roller{7.24}{\h}
+  \draw[force] (-1.25,\h)--(-.13,\h);
+  \draw[force] (8.49,\h)--(7.37,\h);
+}
+\draw[rod,teal,domain=.1:7.14,samples=48] plot (\x,{1.45+.61*sin(180*\x/7.24)});
+\draw[rod,teal,domain=.1:7.14,samples=64] plot (\x,{-1.21+.51*sin(360*\x/7.24)});
+\roller{3.62}{-1.21}
+\draw[guide] (0,-2.08)--(0,-2.98) (3.62,-2.08)--(3.62,-2.98) (7.24,-2.08)--(7.24,-2.98);
+\dimension{0}{3.62}{-2.79}{$L/2$}
+\dimension{3.62}{7.24}{-2.79}{$L/2$}
+\node at (3.62,2.65) {原无支长度 $L$};
+\node at (3.62,.28) {增设中点侧向支撑};
+\draw[axis] (3.62,-.04)--(3.62,-1.05);
+
+% @diagram 56-concept | 带孔截面的原轮廓形心、孔心和参考轴，孔面积作为负项扣除，但孔心距离按实际位置量取。
+\draw[solidpart] (0,0) rectangle (4.66,3.74);
+\draw[ink,fill=white] (3.4,2.72) circle (.69);
+\draw[guide] (2.33,1.87)--(5.39,1.87) (3.4,2.72)--(6.41,2.72);
+\fill[ink] (2.33,1.87) circle(1.8pt) node[left] {$C_1$};
+\fill[ink] (3.4,2.72) circle(1.8pt) node[above] {$C_2$};
+\draw[axis] (-.37,0)--(6.91,0) node[right] {$z$};
+\draw[axis] (0,-.36)--(0,4.24) node[above] {$y$};
+\draw[dim] (5.23,0)--(5.23,1.87) node[midway,fill=white] {$y_1$};
+\draw[dim] (6.21,0)--(6.21,2.72) node[midway,fill=white] {$y_2$};
+\node at (1.15,.89) {$+A_1$};
+\node[text=warm] at (3.4,2.36) {$-A_2$};
+\node at (9.31,3.27) {净面积};
+\node at (9.31,2.53) {$A_1-A_2$};
+\node at (9.31,1.39) {对 $z$ 轴的静矩};
+\node at (9.31,.57) {$A_1y_1-A_2y_2$};
+
+% @diagram 57-concept | 面积微元到两坐标轴的距离为y、z，到原点的距离为ρ，三者形成直角三角形。
+\draw[solidpart] (1.14,.71) .. controls (.04,1.26) and (.82,3.96) .. (2.45,3.96)
+  .. controls (4.24,3.96) and (5.27,3.43) .. (5.46,2.1)
+  .. controls (5.72,.46) and (2.79,.25) .. (1.14,.71)--cycle;
+\draw[axis] (-.34,0)--(6.01,0) node[right] {$z$};
+\draw[axis] (0,-.32)--(0,4.4) node[above] {$y$};
+\draw[guide] (0,2.72)--(4.23,2.72)--(4.23,0);
+\draw[rod,teal] (0,0)--(4.23,2.72) node[pos=.55,above left] {$\rho$};
+\draw[fill=warm!25,draw=warm] (4.06,2.56) rectangle (4.40,2.88);
+\node[above] at (4.23,2.95) {$\mathrm dA$};
+\node[left] at (0,2.72) {$y$};
+\node[below] at (4.23,0) {$z$};
+\node[below left] at (0,0) {$O$};
+\node at (8.47,3.36) {$\rho^2=y^2+z^2$};
+\node at (8.47,2.42) {$\mathrm dI_z=y^2\,\mathrm dA$};
+\node at (8.47,1.48) {$\mathrm dI_y=z^2\,\mathrm dA$};
+\node[text=teal] at (8.47,.54) {$I_p=I_z+I_y$};
+
+% @diagram 58-concept | 同一面积分块的形心轴与目标轴平行，两轴相距a。微元到两轴的距离分别为y撇及y撇加a。
+\draw[solidpart] (0,.81) rectangle (4.26,4.21);
+\draw[axis] (-.5,0)--(7.26,0) node[right] {$z$};
+\draw[axis] (-.5,2.51)--(4.91,2.51) node[right] {$z_C$};
+\fill[ink] (2.13,2.51) circle(1.8pt) node[below left] {$C$};
+\draw[fill=warm!25,draw=warm] (3.07,3.43) rectangle (3.41,3.77);
+\node[left] at (2.96,3.60) {$\mathrm dA$};
+\draw[guide] (3.42,3.6)--(7.27,3.6) (5.58,2.51)--(6.24,2.51);
+\draw[dim] (6.02,0)--(6.02,2.51) node[midway,fill=white] {$a$};
+\draw[dim] (6.02,2.51)--(6.02,3.60) node[midway,fill=white] {$y'$};
+\draw[dim] (7.11,0)--(7.11,3.6) node[midway,fill=white] {$y'+a$};
+\node at (9.41,3.46) {形心轴 $z_C$};
+\node at (9.41,2.54) {目标轴 $z$};
+\node at (9.41,1.53) {$z_C\parallel z$};
+\node[text=teal] at (9.41,.59) {$I_z=I_{z_C}+Aa^2$};

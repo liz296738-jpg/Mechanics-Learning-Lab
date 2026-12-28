@@ -1,0 +1,165 @@
+% @diagram 39-example | A、B 两端简支，端部力偶等大反向。虚线示挠曲线，x 由 A 向右，w 向上
+\draw[axis] (-.55,0)--(10,0)node[right]{$x$};
+\draw[axis] (0,-.15)--(0,1.65)node[above]{$w$};
+\draw[beam](0,0)--(9,0);
+\draw[teal,line width=1.25pt,dashed] (0,0)parabola bend(4.5,-1.1)(9,0);
+\draw[force] (-.64,.08)arc(173:35:.65);
+\draw[force] (9.64,.08)arc(7:145:.65);
+\node[warm] at (1.03,1.02){$M$};\node[warm] at (8,1.02){$M$};
+\pin{0}{0}\roller{9}{0}
+\node at (-.64,-.45){$A$};\node at (9.7,-.49){$B$};
+\draw[guide] (4.5,.2)--(4.5,-1.2);
+\node[above] at (4.5,.3){$w=-0.002x(4-x)$};
+\foreach \x in {0,9}\draw[mute,thin] (\x,-.84)--(\x,-1.92);
+\dimension{0}{9}{-1.68}{$4\,\mathrm m$}
+
+% @diagram 39-drill | 梁左端固定，右端自由，给定向下弯曲的挠曲线，x 从左向右量
+\draw[beam](0,0)--(8.8,0);
+\fixed{0}{0}
+\draw[axis] (8.85,0)--(10,0)node[right]{$x$};
+\draw[axis](.6,.11)--(.6,1.24)node[left]{$w$};
+\draw[teal,dashed,line width=1.3pt](0,0)parabola(8.8,-1.45);
+\node[teal]at(4,-1.05){$w=-0.001x^2$};
+\node[above]at(4.9,.4){$EI_z=750\,\mathrm{kN\cdot m^2}$};
+\draw[guide](8.8,0)--(8.8,-1.6);
+\foreach \x in {0,8.8}\draw[mute,thin](\x,-1.66)--(\x,-2.28);
+\dimension{0}{8.8}{-2.06}{$2\,\mathrm m$}
+
+% @diagram 40-example | 悬臂梁，左端 A 固定，右端 B 自由并受向下 3 kN 集中力。跨度 2 m，x 向右，w 向上
+\draw[beam] (0,0)--(8.7,0);
+\fixed{0}{0}
+\draw[axis] (8.8,0)--(10.05,0)node[right]{$x$};
+\draw[axis] (0,.85)--(0,1.95)node[left]{$w$};
+\node[above]at(4.36,.43){$EI_z=2000\,\mathrm{kN\cdot m^2}$};
+\draw[force] (8.7,1.93)--(8.7,.02)node[pos=.2,right]{$3\,\mathrm{kN}$};
+\draw[teal,line width=1.2pt,dashed] (0,0) .. controls (2.9,0) and (5.8,-.55) .. (8.7,-1.1);
+\draw[teal,thin] (8.7,0)--(8.7,-1.1)node[right,midway]{$w_B$};
+\fill[teal] (8.7,-1.1)circle(1.65pt);
+\node at(.43,-.43){$A$};
+\node at(8.3,.36){$B$};
+\draw[mute,thin] (0,-.99)--(0,-1.93) (8.7,-1.32)--(8.7,-1.93);
+\dimension{0}{8.7}{-1.69}{$L=2\,\mathrm m$}
+
+% @diagram 40-drill | 简支梁 AC 段长 1 m，CB 段长 3 m，C 处施加逆时针 6 kN·m 的集中力偶
+\draw[beam](0,0)--(9,0);
+\pin{0}{0}\roller{9}{0}
+\fill[ink](2.25,0)circle(1.9pt);
+\draw[force](2.87,.13)arc(12:168:.635);
+\node[warm]at(2.25,1.21){$6\,\mathrm{kN\cdot m}$};
+\draw[axis](9.15,0)--(10.2,0)node[right]{$x$};
+\node at(6.9,.93){$EI_z=1200\,\mathrm{kN\cdot m^2}$};
+\foreach \x/\n in {0/A,9/B}\node[above] at (\x,.2){$\n$};
+\node at(2.25,-.49){$C$};
+\foreach \x in {0,2.25,9}\draw[mute,thin](\x,-.85)--(\x,-1.68);
+\dimension{0}{2.25}{-1.46}{$1\,\mathrm m$}
+\dimension{2.25}{9}{-1.46}{$3\,\mathrm m$}
+
+% @diagram 41-example | 简支梁受满跨均布载荷和跨中集中力，跨度 4 m
+\draw[beam](0,0)--(9,0);
+\pin{0}{0}\roller{9}{0}
+\draw[warm] (0,.92)--(9,.92);
+\foreach \i in {0,...,9}{\draw[force](\i,.92)--(\i,.04);}
+\draw[force,line width=1.9pt](4.5,2.05)--(4.5,.05);
+\node[warm,above]at(4.5,2.05){$6\,\mathrm{kN}$};
+\node[warm,above]at(2,1.03){$3\,\mathrm{kN/m}$};
+\node[left]at(-.36,-.16){$A$};\node[right]at(9.36,-.16){$B$};
+\foreach \x in {0,9}\draw[mute,thin](\x,-.8)--(\x,-1.53);
+\draw[guide](4.5,-.1)--(4.5,-1.53);
+\dimension{0}{4.5}{-1.32}{$2\,\mathrm m$}
+\dimension{4.5}{9}{-1.32}{$2\,\mathrm m$}
+
+% @diagram 41-drill | 外伸梁 AB 段受 8 kN/m 均布载荷，右侧无载外伸段 BC 长 0.6 m
+\draw[beam](0,0)--(9.6,0);
+\udl{0}{8}{0}{$8\,\mathrm{kN/m}$}
+\pin{0}{0}\roller{8}{0}
+\node[left]at(-.32,-.18){$A$};\node[left]at(7.68,-.22){$B$};
+\node[above]at(9.6,.12){$C$};
+\foreach \x in {0,8}\draw[mute,thin](\x,-.86)--(\x,-1.7);
+\draw[mute,thin](9.6,-.17)--(9.6,-1.7);
+\dimension{0}{8}{-1.5}{$3\,\mathrm m$}
+\draw[dim] (8,-1.5)--(9.6,-1.5)node[right]{$0.6\,\mathrm m$};
+
+% @diagram 42-example | 三支点连续梁由两个 4 m 跨组成，均布载荷 4 kN/m 作用于全梁
+\draw[beam](0,0)--(9.6,0);
+\udl{0}{9.6}{0}{$4\,\mathrm{kN/m}$}
+\pin{0}{0}\roller{4.8}{0}\roller{9.6}{0}
+\foreach \x/\labelname in {0/A,4.8/B,9.6/C}{
+  \node[left]at({\x-.36},-.29){$\labelname$};
+  \draw[mute,thin](\x,-.82)--(\x,-1.72);}
+\dimension{0}{4.8}{-1.49}{$4\,\mathrm m$}
+\dimension{4.8}{9.6}{-1.49}{$4\,\mathrm m$}
+
+% @diagram 42-drill | 同一支承点的位移示意，解除中间支座会向下移动 6 mm，实际支座下沉 1 mm
+\draw[guide](0,0)--(10,0)node[left,pos=0]{$0$};
+\draw[beam](2,-.54)--(6,-.54);
+\roller{4}{-.54}
+\draw[guide](1,-3.24)--(10,-3.24);
+\draw[dim](1.6,0)--(1.6,-.54);
+\node[anchor=east]at(1.52,-.6){$1\,\mathrm{mm}$};
+\draw[dim](8.5,0)--node[midway,fill=white]{$6\,\mathrm{mm}$}(8.5,-3.24);
+\draw[reaction](4,-2.75)--(4,-1.49)node[right,midway]{$R$};
+\node[above]at(4,0){初始位置};
+\node[below]at(4,-3.25){释放支座后的自由位移};
+
+% @diagram 39-concept | 水平线是原梁轴，绿色为挠曲线。P 点的竖向位移为 w，切线与水平线的夹角为转角 θ
+\draw[axis](-.24,0)--(10.4,0)node[right]{$x$};
+\draw[axis](0,-2.1)--(0,1.12)node[left]{$w$};
+\draw[teal,very thick](0,0)parabola bend(4.5,-1.62)(9,0);
+\draw[guide](6.5,-1.3)--(10,-1.3);
+\draw[dim](6.5,-1.3)--(6.5,0)node[midway,left=3pt,text=ink]{$w$};
+\draw[warm,thick](4.5,-1.94)--(10.3,-.084);
+\draw[warm](8.12,-1.3)arc(0:17.74:1.62);
+\node[warm]at(8.55,-.98){$\theta$};
+\node[warm]at(9.93,-.65){切线};
+\fill[ink](6.5,-1.3)circle(2pt);\node[below]at(6.5,-1.38){$P$};
+\node[teal]at(2.25,-1.96){挠曲线};
+\node[above]at(4.2,.06){原轴线};
+
+% @diagram 40-concept | 固定端同时约束挠度和转角。简支端限制挠度，未断开且无铰的分段点左右位移和转角连续
+\draw[beam](0,0)--(3.6,0);
+\fixed{0}{0}
+\draw[teal,thick](0,0)..controls (1.2,0) and (2.4,-.4)..(3.6,-.8);
+\draw[force](3.6,1.1)--(3.6,.03)node[right,pos=.1]{$F$};
+\node[above]at(1.48,.54){固定端};
+\node at(1.7,-1.53){$w=0,\quad w'=0$};
+\draw[beam](5,0)--(10.6,0);
+\pin{5}{0}\roller{10.6}{0}
+\draw[force](7.8,1.1)--(7.8,.03)node[right,pos=.1]{$F$};
+\draw[guide](7.8,-.04)--(7.8,-1.2);
+\draw[teal,thick](5,0)..controls (5.93,-.425) and (6.87,-.85)..(7.8,-.85)
+ ..controls (8.73,-.85) and (9.67,-.425)..(10.6,0);
+\fill[teal](7.8,-.85)circle(1.9pt);
+\node at(7.85,-1.53){分段处 $w,w'$ 连续};
+\node[above]at(9.7,.54){铰支端};
+\node at(9.7,.26){$w=0$};
+
+% @diagram 41-concept | 同一跨度、支承和刚度下，均布载荷 q 与跨中力 F 的组合可拆为两个基本工况
+\foreach \x/\labeltext in {0/{w},4/{w_q},8/{w_F}}{
+  \begin{scope}[shift={(\x,0)}]
+  \draw[beam](0,0)--(2.8,0);
+  \pin{0}{0}\roller{2.8}{0}
+  \node at(1.4,-1.34){$\labeltext$};
+  \end{scope}}
+\foreach \x in {0,4}{
+  \draw[warm](\x,.7)--++(2.8,0);
+  \node[warm]at(\x+.45,1.13){$q$};
+  \foreach \j in {0,...,5}{\draw[force](\x+.56*\j,.7)--++(0,-.67);}}
+\foreach \x in {1.4,9.4}\draw[force](\x,1.55)--++(0,-1.52)node[right,pos=.04]{$F$};
+\foreach \x/\h in {0/-.97,4/-.52,8/-.45}{
+  \draw[teal,thick,dashed](\x,0)parabola bend(\x+1.4,\h)(\x+2.8,0);}
+\node at(3.4,.41){\large $=$};\node at(7.4,.41){\large $+$};
+
+% @diagram 42-concept | 移去中间竖向支座，保留两端铰支。外载引起的下挠和支反力 R 引起的上移在原支座处相抵
+\foreach \x in {0,6.2}{
+  \draw[beam](\x,0)--++(4.4,0);
+  \pin{\x}{0}\roller{\x+4.4}{0}
+  \draw[guide](\x+2.2,0)--++(0,-1.27);}
+\udl{0}{4.4}{0}{$q$}
+\draw[teal,dashed,thick](0,0)parabola bend(2.2,-1)(4.4,0);
+\draw[force](2.2,0)--(2.2,-1)node[right,midway]{$w_q$};
+\draw[teal,dashed,thick](6.2,0)parabola bend(8.4,1)(10.6,0);
+\draw[reaction](8.4,-1.16)--(8.4,0)node[below right,pos=.3]{$R$};
+\draw[reaction](8.4,0)--(8.4,1)node[right,midway]{$w_R$};
+\node at(2.2,-1.72){外载引起下挠};
+\node at(8.4,-1.72){支反力引起上移};
+\node at(5.32,-2.59){支座无沉降时，$w_q+w_R=0$};

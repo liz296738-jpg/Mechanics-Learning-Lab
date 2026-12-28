@@ -1,0 +1,192 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { ArrowRight, ListOrdered, Shuffle } from "lucide-react";
+import { Back, Empty, Loading, PageHeading, Progress, Select } from "@/components/ui";
+import { useStudy } from "@/modules/study/provider";
+import { difficultyLabels, questionTypeLabels } from "@/modules/content";
+import { filterQuestions, shuffle, type PracticeFilter } from "@/modules/learning";
+import { AnswerForm, QuestionHeading } from "./answers";
+import { yearOptions, byYear } from "@/modules/content/papers";
+import { usePreviewAvailable } from "../exams/use-preview";
+import { ExamSetup } from "../exams/setup";
+
+const labels = (list: { id: string; title: string }[]) =>
+  Object.fromEntries(list.map((item) => [item.id, item.title]));
+
+function Setup() {
+  const {
+    catalog: { topics, chapters, papers },
+    learning,
+    run,
+    start,
+    questions,
+  } = useStudy();
+  const [chapter, setChapter] = useState("");
+  const [topic, setTopic] = useState("");
+  const [type, setType] = useState("");
+  const [level, setLevel] = useState("");
+  const [status, setStatus] = useState("");
+  const [year, setYear] = useState("");
+  const [random, setRandom] = useState(false);
+  const [exam, setExam] = useState(false);
+  const available = usePreviewAvailable();
+  const lessons = topics.filter((t) => !chapter || t.chapterId === chapter);
+  const matches = filterQuestions(questions, learning, {
+    topicIds: topic ? [topic] : lessons.map((t) => t.id),
+    type,
+    difficulty: level,
+    status: (status || undefined) as PracticeFilter["status"],
+    questionIds: year ? byYear(papers, year).flatMap((p) => p.questionIds) : undefined,
+  });
+  return (
+    <div className="reading">
+      <PageHeading title="专项练习" subtitle="选择练习范围和顺序，按自己的节奏作答。" />
+      {available && (
+        <div className="actions mb-5">
+          <button className="btn secondary" aria-pressed={!exam} onClick={() => setExam(false)}>
+            巩固练习
+          </button>
+          <button className="btn secondary" aria-pressed={exam} onClick={() => setExam(true)}>
+            历年真题自练
+          </button>
+        </div>
+      )}
+      {run && run.ids.length > run.submitted.length && (
+        <Link className="resume" href={"/practice?run=" + run.id}>
+          继续上次练习 · 已答 {run.submitted.length} / {run.ids.length} 题<ArrowRight size={17} />
+        </Link>
+      )}
+      {exam && available ? (
+        <ExamSetup />
+      ) : (
+        <section className="panel article">
+          <h2 className="first-title">练习范围</h2>
+          <div className="filters">
+            <Select
+              label="章节"
+              value={chapter}
+              onChange={(id) => {
+                setChapter(id);
+                setTopic("");
+              }}
+              options={{ "": "全部章节", ...labels(chapters) }}
+            />
+            <Select
+              label="知识点"
+              value={topic}
+              onChange={setTopic}
+              options={{ "": "全部知识点", ...labels(lessons) }}
+            />
+            <Select
+              label="题型"
+              value={type}
+              onChange={setType}
+              options={{ "": "全部题型", ...questionTypeLabels }}
+            />
+            <Select
+              label="难度"
+              value={level}
+              onChange={setLevel}
+              options={{ "": "全部难度", ...difficultyLabels }}
+            />
+            <Select
+              label="做题状态"
+              value={status}
+              onChange={setStatus}
+              options={{
+                "": "不限",
+                unanswered: "未作答",
+                answered: "已作答",
+                wrong: "错题 · 待复习",
+                mastered: "错题 · 已掌握",
+                favorite: "已收藏",
+              }}
+            />
+            {!available && (
+              <Select
+                label="考试年份"
+                value={year}
+                onChange={setYear}
+                options={yearOptions(papers, "不限（含原创题）")}
+              />
+            )}
+          </div>
+          <h2>练习顺序</h2>
+          <div className="actions">
+            <button className="btn secondary" aria-pressed={!random} onClick={() => setRandom(false)}>
+              <ListOrdered size={17} />
+              顺序练习
+            </button>
+            <button className="btn secondary" aria-pressed={random} onClick={() => setRandom(true)}>
+              <Shuffle size={17} />
+              随机练习
+            </button>
+          </div>
+          <div className="rule" />
+          <p className="muted">
+            {year && !byYear(papers, year).some((p) => p.questionIds.length)
+              ? "该年份仅有试卷索引，暂无已核验可练习的真题。"
+              : matches.length
+                ? "原创与本机试用题。主观题提交后自行评价。"
+                : "没有符合条件的题目，试试调整筛选范围。"}
+          </p>
+          <button
+            className="btn mt-5"
+            disabled={!matches.length}
+            onClick={() => start((random ? shuffle(matches, Math.random) : matches).map((q) => q.id))}
+          >
+            开始练习（{matches.length} 题）
+            <ArrowRight size={17} />
+          </button>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export function Practice() {
+  const runId = useSearchParams().get("run");
+  const { ready, run, questions } = useStudy();
+  if (!ready) return <Loading />;
+  if (!runId) return <Setup />;
+  if (!run || runId !== run.id)
+    return (
+      <Empty
+        title="这轮练习已结束"
+        text="已提交的答案可在学习记录中查看。"
+        href="/practice"
+        action="重新选题"
+      />
+    );
+  const step = run.submitted.length;
+  const q = questions.find((q) => q.id === run.ids[step]);
+  if (step >= run.ids.length)
+    return (
+      <Empty
+        title="本轮练习已完成"
+        text={"已提交 " + step + " 道题。"}
+        href="/records"
+        action="查看记录"
+      />
+    );
+  if (!q) return <Empty title="题目已撤回" href="/practice" action="重新选题" />;
+  return (
+    <div className="reading">
+      <Back href="/practice">返回选题</Back>
+      <div className="run-progress">
+        <strong>
+          第 {step + 1} / {run.ids.length} 题
+        </strong>
+        <Progress value={(100 * step) / run.ids.length} label="本轮已答比例" />
+      </div>
+      <section className="panel article">
+        <QuestionHeading question={q} />
+        <AnswerForm question={q} runId={runId} key={runId + q.id} />
+        <p className="muted text-xs mt-5">{q.source} · 仅供本机试用</p>
+      </section>
+    </div>
+  );
+}

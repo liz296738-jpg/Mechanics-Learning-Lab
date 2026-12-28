@@ -1,0 +1,220 @@
+.tabs,
+.tabs button,
+.filters,
+.filters label,
+.summary,
+.row,
+.controls,
+.paging,
+.source,
+.notes strong {
+  display: flex;
+  align-items: center;
+}
+.tabs {
+  padding: 3px;
+  border-radius: 11px;
+  background: #e7eeef;
+}
+.tabs button {
+  min-height: 39px;
+  gap: 7px;
+  padding-inline: 15px;
+  color: #536877;
+  border-radius: 8px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--deep);
+  background: white;
+  box-shadow: 0 1px 4px #1b414a12;
+}
+.filters,
+.row,
+.paging {
+  justify-content: space-between;
+  gap: 12px;
+}
+.filters select {
+  max-width: 330px;
+}
+.filters label {
+  flex: none;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.filters input {
+  accent-color: var(--teal);
+  width: 17px;
+  height: 17px;
+}
+.summary,
+.index,
+.keys {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.summary {
+  gap: 16px;
+  margin: 18px 0;
+}
+.summary > div {
+  flex: 1;
+}
+.summary b,
+.index b {
+  color: var(--deep);
+}
+.index span {
+  margin-right: 12px;
+  color: var(--deep);
+}
+.card {
+  padding: clamp(20px, 3vw, 32px);
+}
+.front {
+  background-image:
+    radial-gradient(ellipse at center, white 24%, transparent 85%),
+    linear-gradient(90deg, #087e7308 1px, transparent 1px),
+    linear-gradient(#087e7308 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    24px 24px,
+    24px 24px;
+  background-position: center;
+}
+.prompt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: clamp(204px, 32vh, 310px);
+  max-width: 590px;
+  margin: auto;
+  padding: 30px 0;
+  text-align: center;
+  font-size: 18px;
+}
+.prompt h2 {
+  font-size: clamp(23px, 3vw, 30px);
+  margin-bottom: 18px;
+  color: var(--deep);
+}
+.back {
+  margin: 24px 0;
+}
+.back h2 {
+  font-size: 21px;
+}
+.notes {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 18px;
+  font-size: 16px;
+}
+.notes strong {
+  align-self: start;
+  gap: 7px;
+  line-height: 2.15;
+  font-size: 14px;
+  color: var(--deep);
+}
+.notes strong:last-of-type {
+  color: #9c561f;
+}
+.controls,
+.source {
+  justify-content: center;
+  gap: 12px;
+}
+.controls button {
+  min-width: 145px;
+  min-height: 48px;
+}
+.controls button:only-child {
+  min-width: 184px;
+}
+.source {
+  margin-top: 16px;
+  min-height: 24px;
+  flex-wrap: wrap;
+}
+.paging {
+  margin-top: 18px;
+}
+.paging button {
+  min-height: 44px;
+}
+.paging button:disabled {
+  color: var(--muted);
+  text-decoration: none;
+}
+.keys {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 650px) {
+  .tabs button {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .filters select {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .summary {
+    gap: 10px;
+    margin: 13px 0;
+    font-size: 13px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .prompt {
+    min-height: 210px;
+    font-size: 16px;
+  }
+  .back {
+    margin: 18px 0;
+  }
+  .back h2 {
+    font-size: 18px;
+  }
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    font-size: 15px;
+  }
+  .notes strong:last-of-type {
+    margin-top: 8px;
+  }
+  .controls button {
+    min-width: 0;
+    flex: 1;
+  }
+  .paging,
+  .controls,
+  .source {
+    gap: 8px;
+  }
+  .paging button,
+  .controls button {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .source button {
+    min-height: 40px;
+  }
+  .keys {
+    display: none;
+  }
+  .index {
+    font-size: 12px;
+  }
+  .index span {
+    margin-right: 6px;
+  }
+}

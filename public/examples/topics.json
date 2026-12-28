@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": "sample-line-of-action",
+      "version": 1,
+      "aiAssisted": true,
+      "chapterId": "equilibrium",
+      "title": "矩心与力的作用线",
+      "summary": "用作用线与矩心的位置关系判断力矩是否为零。",
+      "body": "作用线经过矩心时，力臂为零。对图中的跨中力 $F$，取跨中为矩心即可消去该力的力矩。",
+      "formula": "$$\n|M_O|=Fd\n$$",
+      "condition": "平面力系中 F 为力的大小，d 为矩心 O 到力的作用线的垂直距离。",
+      "figure": "beam",
+      "example": "若把矩心从左端 A 移到跨中，竖向跨中力 F 对新矩心的矩为多少？",
+      "steps": ["跨中在力的作用线上，故 $d=0$。", "得到 $M_O=0$。"],
+      "mistake": "该力对跨中矩为零，不代表其对 A 的矩也为零。",
+      "source": "原创演示 · 知识点离线交稿示例，待人工复核"
+    }
+  ]
+}

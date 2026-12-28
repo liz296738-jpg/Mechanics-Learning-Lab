@@ -1,0 +1,6 @@
+allowBuilds:
+  sharp: true
+  esbuild: true
+  unrs-resolver: false
+overrides:
+  katex: 0.19.4

@@ -1,0 +1,639 @@
+% 第 3–23 页。示意模型按题设的有向量绘制；未给定的尺寸不从图上量取。
+\newcommand{\fdcircle}[2]{\fill[ink] (#1,#2) circle(1.8pt);}
+\newcommand{\fdpull}[3]{%
+  \draw[force] (#1,0) -- ++(-1.55,0) node[midway,above=3pt]{#3};
+  \draw[force] (#2,0) -- ++(1.55,0) node[midway,above=3pt]{#3};}
+\newcommand{\fdbar}[3]{%
+  \draw[solidpart] (2,-.44) rectangle (9,.44);
+  \fdpull{2}{9}{#1}
+  \node at (5.5,1.28) {#2};
+  \node at (5.5,-1.28) {#3};}
+\newcommand{\fdpressure}[3]{%
+  \draw[solidpart] (0,0)--(7,0)--(8.4,1.4)--(1.4,1.4)--cycle;
+  \draw[ink] (0,0)--(0,-.15)--(7,-.15)--(8.4,1.25)--(8.4,1.4) (7,0)--(7,-.15);
+  \foreach \x in {.45,1.6,2.75,3.9,5.05,6.2}{
+    \foreach \s in {.23,1.08}{\draw[force] ({\x+\s},{\s+1.12})--({\x+\s},\s);}}
+  \node[warm] at (4.2,2.82) {#3};
+  \draw[mute,thin] (0,-.28)--(0,-1.18) (7,-.28)--(7,-1.18)
+     (7.15,0)--(8.2,0) (8.53,1.4)--(9.6,1.4);
+  \dimension{0}{7}{-.93}{#1}
+  \draw[dim] (7.96,0)--(9.36,1.4) node[midway,below right=-1pt]{#2};}
+\newcommand{\fdangle}[3]{%
+  \draw[teal,thin] (#1:#3) arc[start angle=#1,end angle=#2,radius=#3];}
+\newcommand{\fduniform}[2]{%
+  \draw[guide] (0,-1.03)--(0,-1.85) (#1,-1.03)--(#1,-1.85);
+  \dimension{0}{#1}{-1.55}{#2}}
+\newcommand{\fdspan}[1]{%
+  \draw[beam] (0,0)--(#1,0);
+  \pin{0}{0}\roller{#1}{0}
+  \node[above left] at (0,0) {$A$};
+  \node[right=4pt] at (#1,0) {$B$};}
+\newcommand{\fdsample}{%
+  \draw[solidpart] (.55,1.85) rectangle (7.35,2.65);
+  \draw[solidpart] (.55,-.4)--(2.7,-.4) .. controls (3.45,-.4) and (3.6,-.24) .. (3.95,-.24)
+    .. controls (4.3,-.24) and (4.45,-.4) .. (5.2,-.4)--(7.35,-.4)--(7.35,.4)--(5.2,.4)
+    .. controls (4.45,.4) and (4.3,.24) .. (3.95,.24)
+    .. controls (3.6,.24) and (3.45,.4) .. (2.7,.4)--(.55,.4)--cycle;
+  \draw[teal,thick] (1.45,1.85)--(1.45,2.65) (6.45,1.85)--(6.45,2.65)
+     (.85,-.4)--(.85,.4) (7.05,-.4)--(7.05,.4);
+  \draw[warm,thick] (3.95,.24)--(3.9,.11)--(4.02,.02)--(3.91,-.09)--(3.95,-.24);
+  \node at (3.95,2.25) {原试件};
+  \node at (2.23,0) {断后拼合};}
+\newcommand{\fdweld}[3]{%
+  \draw[solidpart] (-.8,-1.34) rectangle (6,1.34);
+  \draw[draw=ink,fill=white] (0,-.89) rectangle (7.18,.89);
+  \foreach \y in {-.95,.95}{\draw[teal,line width=3pt] (0,\y)--(6,\y);}
+  \draw[guide] (0,1.07)--(0,2.33) (6,1.07)--(6,2.33);
+  \dimension{0}{6}{2.01}{#2}
+  \node at (3,0) {双侧纵向焊缝};
+  \draw[force] (7.18,0)--(9.61,0) node[midway,above] {#3};
+  \draw[mute,thin] (4.93,-.95)--(6.91,-1.36) node[right] {#1};}
+
+
+% @diagram 03-example | 水平梁左段右切面受向上 2.4 kN 剪力和逆时针 0.6 kN·m 弯矩。
+\draw[solidpart] (0,-.35) rectangle (5.8,.35);
+\draw[teal,line width=1.5pt] (5.8,-.54)--(5.8,.54);
+\node at (2.65,0) {水平梁左段};
+\draw[force] (5.8,0)--(5.8,2.1) node[above] {$2.4\,\mathrm{kN}$};
+\draw[force] (6.35,-1.16) arc[start angle=-65,end angle=65,radius=1.28];
+\node[right,warm] at (7.25,0) {$0.6\,\mathrm{kN\cdot m}$};
+\node[below left,teal] at (5.8,-.58) {右切面};
+
+% @diagram 03-drill | 面积为 150 平方毫米的圆杆横截面，杆的两端各受轴向压力 7.5 kN。
+\draw[solidpart] (2,-.75)--(8,-.75) arc[start angle=-90,end angle=90,x radius=.32,y radius=.75]
+  --(2,.75) arc[start angle=90,end angle=270,x radius=.32,y radius=.75]--cycle;
+\draw[solidpart] (8,0) ellipse[x radius=.32,y radius=.75];
+\draw[teal,dashed] (5,0) ellipse[x radius=.32,y radius=.75];
+\draw[force] (0,0)--(2,0) node[midway,above=4pt] {$7.5\,\mathrm{kN}$};
+\draw[force] (10,0)--(8,0) node[midway,above=4pt] {$7.5\,\mathrm{kN}$};
+\node[above] at (5,1) {横截面 $A=150\,\mathrm{mm^2}$};
+\node[below] at (5,-.95) {均匀受压};
+
+% @diagram 04-example | 两根同材料同截面拉杆分别长 L 和 3L，两端承受大小相等的拉力 F。
+\foreach \y/\l/\r/\lab in {2.2/4.3/6.7/L,0/1.9/9.1/3L}{
+  \begin{scope}[shift={(0,\y)}]
+    \draw[solidpart] (\l,-.23) rectangle (\r,.23);
+    \fdpull{\l}{\r}{$F$}
+    \draw[guide] (\l,-.32)--(\l,-1.16) (\r,-.32)--(\r,-1.16);
+    \dimension{\l}{\r}{-.87}{$\lab$}
+  \end{scope}}
+\node at (5.5,3.23) {两杆的 $E$、$A$ 相同};
+
+% @diagram 04-drill | 轴向拉杆两端各受 10 kN 拉力，面积 200 平方毫米，轴向弹簧刚度 25 kN/mm。
+\fdbar{$10\,\mathrm{kN}$}{$k=25\,\mathrm{kN/mm}$}{$[\sigma]=80\,\mathrm{MPa}\qquad [\Delta L]=0.30\,\mathrm{mm}$}
+\node at (5.5,0) {$A=200\,\mathrm{mm^2}$};
+
+% @diagram 05-example | 长 3 m、宽 0.4 m 的矩形板带承受向下均布面压 5 kN 每平方米。
+\fdpressure{$3\,\mathrm m$}{$0.4\,\mathrm m$}{$p=5\,\mathrm{kN/m^2}$}
+
+% @diagram 05-drill | 长 800 mm、宽 300 mm 的矩形平板受均匀法向压力 0.025 MPa。
+\fdpressure{$800\,\mathrm{mm}$}{$300\,\mathrm{mm}$}{$p=0.025\,\mathrm{MPa}$}
+
+% @diagram 06-example | 两个大小均为 100 N 的拉力从同一吊环引出，夹角为 60 度。
+\draw[ink,line width=2pt,fill=pale] (0,0) circle(.29);
+\foreach \a in {-30,30}{
+  \draw[force] (\a:.29)--(\a:4.65) node[right] {$100\,\mathrm N$};}
+\fdangle{-30}{30}{1.45}
+\node[teal] at (2.1,0) {$60^\circ$};
+\node[left] at (-.45,0) {吊环};
+
+% @diagram 06-drill | 节点处两拉力各为 6 kN，夹角 120 度，第三个平衡力方向未知。
+\draw[force] (0,0)--(30:4.2) node[right] {$6\,\mathrm{kN}$};
+\draw[force] (0,0)--(150:4.2) node[left] {$6\,\mathrm{kN}$};
+\fdangle{30}{150}{1.45}
+\node[teal] at (0,1.94) {$120^\circ$};
+\fdcircle{0}{0}
+\node[below] at (0,-.2) {节点};
+
+% @diagram 07-example | 重 48 N 的方块静止在水平光滑桌面上，接触面的支持力待求。
+\draw[ink,line width=1pt] (-4,0)--(4,0);
+\fill[pattern=north east lines,pattern color=mute] (-4,-.24) rectangle (4,0);
+\draw[solidpart] (-1.6,0) rectangle (1.6,2.1);
+\draw[force] (0,1.05)--(0,-.93) node[right] {$G=48\,\mathrm N$};
+\fdcircle{0}{1.05}
+\node[above] at (0,2.23) {匀质方块};
+\node[above] at (2.9,.07) {光滑桌面};
+
+% @diagram 07-drill | 重 80 N 的物块静止在 30 度光滑斜面上，轻绳平行于斜面向上牵引物块。
+\draw[guide] (0,0)--(8.85,0);
+\fdangle{0}{30}{1.65}
+\node[teal] at (15:2.28) {$30^\circ$};
+\begin{scope}[rotate=30]
+  \draw[ink,line width=1pt] (0,0)--(9.3,0);
+  \draw[solidpart] (3.8,0) rectangle (6,1.5);
+  \draw[teal,line width=1.4pt] (6,.75)--(9,.75);
+  \node[rotate=30,teal] at (7.5,1.13) {轻绳};
+  \draw[ink,thick] (9,.35)--(9,1.15);
+  \node[below,rotate=30] at (7.6,-.14) {光滑斜面};
+  \coordinate (G) at (4.9,.75);
+\end{scope}
+\draw[force] (G)--++(0,-2.25) node[right=3pt] {$80\,\mathrm N$};
+\fill[ink] (G) circle(1.8pt);
+
+% @diagram 08-example | 轻杆 AB 两端铰接，A 端对杆的已知力为沿杆指向 B 的 300 N。
+\draw[solidpart] (2,0) rectangle (9,.46);
+\hinge{2}{.23}\hinge{9}{.23}
+\draw[force] (2,.23)--(4.75,.23) node[midway,above=10pt] {$300\,\mathrm N$};
+\node[below] at (2,-.15) {$A$};
+\node[below] at (9,-.15) {$B$};
+\node[below] at (5.5,-.95) {轻杆仅受两端铰力};
+
+% @diagram 08-drill | 两端铰接的水平直杆 AB 长 2 m，中点受到竖直向下的 4 kN 集中力。
+\draw[beam] (0,0)--(8,0);
+\pin{0}{0}\pin{8}{0}
+\node[above] at (0,.15) {$A$};
+\node[above] at (8,.15) {$B$};
+\draw[force] (4,1.75)--(4,.09) node[pos=0,above] {$4\,\mathrm{kN}$};
+
+\fduniform{8}{$2\,\mathrm m$}
+\node[below right] at (4,-.2) {中点};
+
+% @diagram 09-example | 10 kN 的力指向左上，与负 x 轴夹角 30 度，坐标向右向上为正。
+\draw[axis] (-5.3,0)--(2.75,0) node[right] {$x$};
+\draw[axis] (0,-1.2)--(0,3.05) node[above] {$y$};
+\draw[force] (0,0)--(150:5) node[above] {$10\,\mathrm{kN}$};
+\fdangle{150}{180}{1.63}
+\node[teal] at (165:2.38) {$30^\circ$};
+\node[below right] at (0,0) {$O$};
+
+% @diagram 09-drill | 同一点分别受向右 9 N、向左 12 N 和向下 4 N 的三个力。
+\draw[force] (0,0)--(3.6,0) node[above=5pt] {$9\,\mathrm N$};
+\draw[force] (0,0)--(-4.8,0) node[above=5pt] {$12\,\mathrm N$};
+\draw[force] (0,0)--(0,-1.6) node[below] {$4\,\mathrm N$};
+\fdcircle{0}{0}
+\node[above] at (0,.17) {$O$};
+\draw[axis] (2,-1.7)--(3.2,-1.7) node[right] {$x$};
+\draw[axis] (2,-1.7)--(2,-.55) node[right] {$y$};
+
+% @diagram 10-example | 长 4 m 的水平梁在跨中受到竖直向下的 6 kN 集中力，矩心为左端 A。
+\draw[beam] (0,0)--(8,0);
+\draw[force] (4,1.85) node[above] {$6\,\mathrm{kN}$}--(4,.08);
+\fdcircle{0}{0}
+\node[above left] at (0,0) {$A$};
+\node[above right] at (4.25,.12) {跨中};
+\draw[guide] (0,-.15)--(0,-1.25) (8,-.15)--(8,-1.25);
+\dimension{0}{8}{-.96}{$4\,\mathrm m$}
+
+% @diagram 10-drill | 作用点离 O 水平 0.4 m、竖直 0.3 m，两个力分量分别向右 50 N、向下 20 N。
+\draw[axis] (-.7,0)--(8.8,0) node[right] {$x$};
+\draw[axis] (0,-.5)--(0,4.1) node[above] {$y$};
+\draw[guide] (0,3)--(4,3)--(4,-1.04);
+\draw[force] (4,3)--(7.5,3) node[right] {$50\,\mathrm N$};
+\draw[force] (4,3)--(4,1.6) node[right] {$20\,\mathrm N$};
+\fdcircle{4}{3}
+\node[below left] at (0,0) {$O$};
+\draw[dim] (-.64,0)--(-.64,3) node[midway,left] {$0.3\,\mathrm m$};
+\draw[mute,thin] (-.8,3)--(-.12,3) (0,-.59)--(0,-1.04);
+\dimension{0}{4}{-.81}{$0.4\,\mathrm m$}
+
+
+% @diagram 11-example | 简化中心 O 处有向上 8 kN 的主矢，另有逆时针 24 kN·m 的主矩。
+\draw[axis] (-3.25,0)--(4.6,0) node[right] {$x$};
+\draw[axis] (0,-1.22)--(0,3.27) node[above] {$y$};
+\draw[force] (0,0)--(0,2.45) node[right=3pt] {$R_y=8\,\mathrm{kN}$};
+\draw[force] (-1,0) arc[start angle=180,end angle=325,radius=1];
+\node[warm,right] at (1.14,-.83) {$M_O=24\,\mathrm{kN\cdot m}$};
+\fdcircle{0}{0}
+\node[above left] at (0,0) {$O$};
+
+% @diagram 11-drill | 刚板左右边缘分别受向上、向下的 5 kN 力，间距 1.2 m，板上还有逆时针 4 kN·m 的外偶。
+\draw[solidpart] (0,-1) rectangle (7,1);
+\draw[force] (0,0)--(0,1.94) node[left] {$5\,\mathrm{kN}$};
+\draw[force] (7,0)--(7,-1.94) node[right] {$5\,\mathrm{kN}$};
+\draw[force] (3.5,-.67) arc[start angle=-90,end angle=125,radius=.67];
+\node[above,warm] at (3.5,1.15) {$4\,\mathrm{kN\cdot m}$};
+\draw[guide] (0,-1.13)--(0,-2.74) (7,-2.06)--(7,-2.74);
+\dimension{0}{7}{-2.43}{$1.2\,\mathrm m$}
+
+% @diagram 12-example | 跨长 6 m 的简支梁，A 为铰支座，B 为滚动支座，跨中受向下的 8 kN 集中力。
+\fdspan{9}
+\draw[force] (4.5,1.9) node[above] {$8\,\mathrm{kN}$}--(4.5,.1);
+\node[below] at (4.5,-.19) {跨中};
+\fduniform{9}{$6\,\mathrm m$}
+
+% @diagram 12-drill | 简支梁 AB 长 8 m，距 A 为 2 m 处至右端 B 有向下的 3 kN/m 均布载荷。
+\fdspan{9.6}
+\udl{2.4}{9.6}{.08}{$q=3\,\mathrm{kN/m}$}
+\draw[guide] (0,-1.03)--(0,-2.57) (2.4,-.16)--(2.4,-1.72) (9.6,-1.03)--(9.6,-2.57);
+\dimension{0}{2.4}{-1.45}{$2\,\mathrm m$}
+\dimension{0}{9.6}{-2.32}{$8\,\mathrm m$}
+
+% @diagram 13-example | A 端固定，C 为内铰，B 端滚动支承。CB 长 4 m，距 C 为 1 m 处有向下的 12 kN 力。
+\draw[beam] (0,0)--(10,0);
+\fixed{0}{0}\hinge{3}{0}\roller{10}{0}
+\node[above right] at (0,.09) {$A$};
+\node[above] at (3,.17) {$C$};
+\node[above] at (10,.09) {$B$};
+\draw[force] (4.75,1.9) node[above] {$12\,\mathrm{kN}$}--(4.75,.09);
+\draw[guide] (3,-.2)--(3,-2.41) (4.75,-.09)--(4.75,-1.38) (10,-1)--(10,-2.41);
+\dimension{3}{4.75}{-1.05}{$1\,\mathrm m$}
+\dimension{3}{10}{-2.09}{$4\,\mathrm m$}
+
+% @diagram 13-drill | 梁 ACB 左端固定，C 为内铰，B 为滚动支座。AC 长 2 m，CB 长 6 m，仅 CB 受向下 2 kN/m 均布载荷。
+\draw[beam] (0,0)--(10,0);
+\fixed{0}{0}\roller{10}{0}
+\udl{2.5}{10}{.12}{$q=2\,\mathrm{kN/m}$}
+\hinge{2.5}{0}
+\node[above right] at (0,.12) {$A$};
+\node[above left] at (2.4,.09) {$C$};
+\node[right=4pt] at (10,0) {$B$};
+\draw[guide] (0,-1)--(0,-1.98) (2.5,-.21)--(2.5,-1.98) (10,-1)--(10,-1.98);
+\dimension{0}{2.5}{-1.69}{$2\,\mathrm m$}
+\dimension{2.5}{10}{-1.69}{$6\,\mathrm m$}
+
+% @diagram 14-example | 水平直杆 A 端固定，B 点受向左 4 kN 的集中力，C 端受向右 9 kN 的集中力。
+\draw[solidpart] (0,-.46) rectangle (8.1,.46);
+\fixed{0}{0}
+\draw[force] (4.2,0)--(2.1,0) node[midway,above=16pt] {$4\,\mathrm{kN}$};
+\fdcircle{4.2}{0}
+\draw[force] (8.1,0)--(10.35,0) node[midway,above=5pt] {$9\,\mathrm{kN}$};
+\foreach \x/\pt in {0/A,4.2/B,8.1/C}{\node[below] at (\x,-1.01) {$\pt$};}
+
+% @diagram 14-drill | 长 4 m 的水平杆左端固定，全长受向右 2 kN/m 的轴向均布力，右端受向左 3 kN 的集中力。
+\draw[solidpart] (0,-.42) rectangle (8.4,.42);
+\fixed{0}{0}
+\foreach \x in {.18,1.38,...,7.38}{\draw[force] (\x,0)--++(.88,0);}
+\node[warm] at (4.2,1.08) {$p=2\,\mathrm{kN/m}$};
+\draw[force] (10.58,0)--(8.4,0) node[midway,above=3pt] {$3\,\mathrm{kN}$};
+\draw[guide] (0,-.98)--(0,-1.87) (8.4,-.58)--(8.4,-1.87);
+\dimension{0}{8.4}{-1.57}{$4\,\mathrm m$}
+\draw[axis] (0,1.64)--(1.84,1.64) node[right] {$x$};
+
+% @diagram 15-example | 直杆横截面积为 200 平方毫米，两端各受 12 kN 的轴向拉力。
+\draw[solidpart] (2,-.6) rectangle (9,.6);
+\fdpull{2}{9}{$12\,\mathrm{kN}$}
+\draw[guide] (5.5,-1.19)--(5.5,1.18);
+\draw[teal,very thick] (5.5,-.6)--(5.5,.6);
+\node[above] at (5.5,1.23) {$A=200\,\mathrm{mm^2}$};
+\node[below] at (5.5,-1.22) {横截面};
+
+% @diagram 15-drill | 截面积为 250 平方毫米的直杆受 20 kN 中心压力。斜面外法线从轴线正向逆时针转过 45 度。
+\draw[solidpart] (-3.5,-1) rectangle (3.5,1);
+\draw[force] (-5.6,0)--(-3.5,0) node[midway,above=3pt] {$20\,\mathrm{kN}$};
+\draw[force] (5.6,0)--(3.5,0) node[midway,above=3pt] {$20\,\mathrm{kN}$};
+\draw[teal,very thick] (-1.15,1.15)--(1.15,-1.15) node[below right] {斜截面};
+\draw[axis] (0,0)--(3,0) node[below] {$x$};
+\draw[reaction] (0,0)--(2.08,2.08) node[right] {外法线 $\mathbf n$};
+\fdangle{0}{45}{1.02}
+\node[teal] at (22.5:1.65) {$45^\circ$};
+\node at (-2.7,1.89) {$A=250\,\mathrm{mm^2}$};
+\node[below] at (0,-1.7) {中心受压};
+
+% @diagram 16-example | 拉伸前标距 50 mm、面积 80 平方毫米，断后拼合标距 62 mm、断口最小面积 44 平方毫米。
+\fdsample
+\draw[guide] (1.45,2.66)--(1.45,3.6) (6.45,2.66)--(6.45,3.6)
+             (.85,-.49)--(.85,-1.41) (7.05,-.49)--(7.05,-1.41);
+\dimension{1.45}{6.45}{3.33}{$l_0=50\,\mathrm{mm}$}
+\dimension{.85}{7.05}{-1.13}{$l_1=62\,\mathrm{mm}$}
+\node[right] at (7.47,2.25) {$A_0=80\,\mathrm{mm^2}$};
+\node[right] at (7.47,0) {$A_1=44\,\mathrm{mm^2}$};
+
+% @diagram 16-drill | 圆试件原直径 10 mm，断口最小直径 6 mm，试验过程中的最大拉力为 30 kN。
+\fdsample
+\node at (3.95,3.42) {试验最大载荷 $F_{\max}=30\,\mathrm{kN}$};
+\node[right] at (7.47,2.25) {$d_0=10\,\mathrm{mm}$};
+\node[right] at (7.47,0) {$d_1=6\,\mathrm{mm}$};
+\draw[teal,thin] (3.95,-.25)--(4.57,-.98)--(5.14,-.98);
+\node[right,teal] at (5.14,-.98) {断口最小直径};
+
+% @diagram 17-example | 等截面拉杆承受 18 kN 拉力，材料屈服极限为 240 MPa，安全系数为 2，截面积待定。
+\fdbar{$18\,\mathrm{kN}$}{屈服极限 $\sigma_s=240\,\mathrm{MPa}$}{安全系数 $n=2$}
+\node at (5.5,0) {$A=?$};
+
+% @diagram 17-drill | 两段面积为 240 与 160 平方毫米的阶梯杆受相同轴力 P，材料许用拉应力为 125 MPa。
+\draw[solidpart] (2,-.66)--(5.5,-.66)--(5.5,-.44)--(9,-.44)--(9,.44)--(5.5,.44)--(5.5,.66)--(2,.66)--cycle;
+\fdpull{2}{9}{$P$}
+\node at (3.56,1.23) {$A_1=240\,\mathrm{mm^2}$};
+\node at (7.72,1.23) {$A_2=160\,\mathrm{mm^2}$};
+\node at (5.5,-1.47) {$[\sigma]=125\,\mathrm{MPa}\qquad P_{\rm test}=22\,\mathrm{kN}$};
+
+
+% @diagram 18-example | 长 1 m、截面积 100 平方毫米的直杆受 10 kN 轴向拉力，弹性模量 200 GPa。
+\draw[solidpart] (2,-.45) rectangle (9,.45);
+\fdpull{2}{9}{$10\,\mathrm{kN}$}
+\node at (5.5,0) {$A=100\,\mathrm{mm^2}$};
+\node at (5.5,1.34) {$E=200\,\mathrm{GPa}$};
+\draw[guide] (2,-.58)--(2,-1.7) (9,-.58)--(9,-1.7);
+\dimension{2}{9}{-1.42}{$1\,\mathrm m$}
+
+% @diagram 18-drill | A 端固定，两段杆 AB 长 600 mm、面积 120 平方毫米、受拉 12 kN，BC 长 400 mm、面积 80 平方毫米、受压 4 kN。
+\fixed{0}{0}
+\draw[solidpart] (0,-.59)--(6,-.59)--(6,-.43)--(10,-.43)--(10,.43)--(6,.43)--(6,.59)--(0,.59)--cycle;
+\node at (3,0) {$A_1=120\,\mathrm{mm^2}$};
+\node at (8,0) {$A_2=80\,\mathrm{mm^2}$};
+\node[teal] at (3,1.08) {受拉 $12\,\mathrm{kN}$};
+\node[warm] at (8,1.08) {受压 $4\,\mathrm{kN}$};
+\node at (5,2.08) {$E_1=E_2=200\,\mathrm{GPa}$};
+\foreach \x/\pt in {0/A,6/B,10/C}{
+  \node at (\x,-1.08) {$\pt$};
+  \draw[guide] (\x,-1.46)--(\x,-2.33);}
+\dimension{0}{6}{-2.08}{$600\,\mathrm{mm}$}
+\dimension{6}{10}{-2.08}{$400\,\mathrm{mm}$}
+
+% @diagram 19-example | 从固定点向右上倾斜 30 度的杆伸长 0.6 mm，另一端节点仅能竖直移动。
+\pin{0}{0}
+\draw[rod] (0,0)--(6,3.4641);
+\draw[guide] (0,0)--(6,0);
+\fdangle{0}{30}{1.67}
+\node[teal] at (15:2.35) {$30^\circ$};
+\draw[ink,thick] (5.8,2.44)--(5.8,4.53) (6.2,2.44)--(6.2,4.53);
+\draw[solidpart] (5.8,3.15) rectangle (6.2,3.78);
+\hinge{6}{3.4641}
+\node[right] at (6.42,3.46) {竖向导轨};
+\node[rotate=30,teal] at (2.68,2.32) {$\Delta L=+0.6\,\mathrm{mm}$};
+\node[left] at (-.14,0) {固定点};
+
+% @diagram 19-drill | 两杆共铰于 B，第一杆沿正 x 方向伸长 0.50 mm，第二杆沿单位方向 (0.6,0.8) 缩短 0.10 mm。
+\pin{0}{0}\pin{3}{-4}
+\draw[rod] (0,0)--(6,0)--(3,-4);
+\hinge{6}{0}
+\node[above] at (6,.13) {$B$};
+\node[above,teal] at (2.85,.04) {$\Delta L_1=+0.50\,\mathrm{mm}$};
+\node[teal,rotate=53.13] at (4.04,-1.64) {$\Delta L_2=-0.10\,\mathrm{mm}$};
+\node[right] at (5.35,-2.55) {$\mathbf n_2=(0.6,0.8)$};
+\draw[axis] (7,-1.58)--(9,-1.58) node[right] {$x$};
+\draw[axis] (7,-1.58)--(7,.14) node[above] {$y$};
+
+% @diagram 20-example | 两根平行拉杆左端固定，右端与只平移的刚性端板相连。刚度分别为 20 和 30 kN/mm，端板受 15 kN 轴向拉力。
+\foreach \y/\i/\k in {1.13/1/20,-1.13/2/30}{
+  \fixed{0}{\y}
+  \draw[solidpart] (0,{\y-.19}) rectangle (6.5,{\y+.19});
+  \node[above] at (3.25,{\y+.27}) {$k_{\i}=\k\,\mathrm{kN/mm}$};}
+\draw[draw=ink,fill=mute!28] (6.5,-1.87) rectangle (6.9,1.87);
+\draw[force] (6.9,0)--(10.25,0) node[midway,above] {$15\,\mathrm{kN}$};
+\node[right] at (7.24,-1.41) {端板仅平移};
+
+% @diagram 20-drill | A、C 两端固定，节点 B 受向右 12 kN 的集中力，AB、BC 刚度分别为 40、20 kN/mm。
+\fixed{0}{0}\fixedright{10}{0}
+\draw[solidpart] (0,-.38) rectangle (5,.38);
+\draw[solidpart] (5,-.38) rectangle (10,.38);
+\draw[force] (5,0)--(7.38,0) node[midway,above=15pt] {$12\,\mathrm{kN}$};
+\fdcircle{5}{0}
+\foreach \x/\pt in {0/A,5/B,10/C}{\node at (\x,-1.17) {$\pt$};}
+\node at (2.5,-1.88) {$k_1=40\,\mathrm{kN/mm}$};
+\node at (7.5,-1.88) {$k_2=20\,\mathrm{kN/mm}$};
+
+% @diagram 21-example | 直径 10 mm 的圆销连接两块外板和一块中板，对称双剪传递 12 kN，虚线为剪切面。
+\draw[solidpart] (0,-1.14) rectangle (5.1,-.52);
+\draw[solidpart] (0,.52) rectangle (5.1,1.14);
+\draw[draw=ink,fill=teal!20] (2.9,-.52) rectangle (8,.52);
+\draw[draw=ink,fill=white] (3.63,-1.47) rectangle (4.37,1.47);
+\foreach \y in {-.52,.52}{\draw[warm,dashed,thick] (2.52,\y)--(5.45,\y);}
+\foreach \y in {-.83,.83}{\draw[force] (0,\y)--(-1.34,\y);}
+\draw[force] (8,0)--(9.75,0) node[midway,above=4pt] {$12\,\mathrm{kN}$};
+\draw[ink,thin] (4.37,1.39)--(5.12,2)--(5.64,2) node[right] {$d=10\,\mathrm{mm}$};
+\node[below] at (4,-1.69) {对称双剪};
+
+% @diagram 21-drill | 两块板由两根同直径圆销搭接，每根圆销有一个剪切面。总载荷 24 kN，许用切应力 60 MPa。
+\draw[solidpart] (0,0) rectangle (6,.69);
+\draw[draw=ink,fill=teal!20] (2,-.69) rectangle (8,0);
+\foreach \x in {3,5}{
+  \draw[draw=ink,fill=white] ({\x-.24},-1.1) rectangle ({\x+.24},1.1);
+  \node[above] at (\x,1.16) {$d$};}
+\draw[warm,dashed,thick] (1.55,0)--(6.47,0);
+\draw[force] (0,.34)--(-1.68,.34) node[midway,above=4pt] {$24\,\mathrm{kN}$};
+\draw[force] (8,-.34)--(9.68,-.34) node[midway,above=4pt] {$24\,\mathrm{kN}$};
+\node at (4,-1.82) {两销均分载荷 \quad $[\tau]=60\,\mathrm{MPa}$};
+
+% @diagram 22-example | 直径 16 mm 的销钉穿过厚 8 mm 的钢板，销与板之间传递 12.8 kN 的横向力。
+\draw[solidpart] (0,-.45) rectangle (7,.45);
+\draw[draw=ink,fill=white] (1.15,-1.34) rectangle (2.95,1.34);
+\draw[teal,very thick] (1.15,-.45)--(1.15,.45);
+\draw[force] (7,0)--(9.45,0) node[midway,above] {$12.8\,\mathrm{kN}$};
+\node at (5,0) {钢板};
+\draw[guide] (1.15,1.45)--(1.15,2.16) (2.95,1.45)--(2.95,2.16);
+\dimension{1.15}{2.95}{1.92}{$d$}
+\node[right] at (3.36,1.91) {$d=16\,\mathrm{mm}$};
+\draw[ink,thin] (5.1,-.45)--(5.66,-1.26)--(6,-1.26) node[right] {$t=8\,\mathrm{mm}$};
+\node at (2.05,0) {销};
+
+% @diagram 22-drill | 直径 40 mm 的轴用单个平键传递 120 N·m 扭矩，键宽 10 mm、高 8 mm、有效长度 30 mm。
+\draw[solidpart] (0,0) circle(1.65);
+\draw[draw=ink,fill=teal!33] (-.42,1.32) rectangle (.42,1.98);
+\draw[force] (1.8,-1.05) arc[start angle=-30,end angle=32,radius=2.08];
+\node at (0,0) {$d=40\,\mathrm{mm}$};
+\node at (0,-2.25) {$|T|=120\,\mathrm{N\cdot m}$};
+\node[above] at (0,2.05) {轴端视图};
+\draw[solidpart] (3.38,-.38) rectangle (8.38,.38);
+\draw[guide] (3.38,.48)--(3.38,1.42) (8.38,.48)--(8.38,1.42);
+\dimension{3.38}{8.38}{1.18}{$l=30\,\mathrm{mm}$}
+\node at (5.88,0) {平键侧视图};
+\node at (5.88,-1.18) {$b=10\,\mathrm{mm},\quad h=8\,\mathrm{mm}$};
+\node at (5.88,-2.04) {按半键高承压};
+
+% @diagram 23-example | 两条等长纵向角焊缝对称受力，焊脚各 6 mm，每条有效长度 80 mm，总载荷 33.6 kN。
+\fdweld{$h=6\,\mathrm{mm}$}{$l_{\mathrm{eff}}=80\,\mathrm{mm}$}{$33.6\,\mathrm{kN}$}
+\node at (3.22,-1.92) {两条焊缝等长，已给有效长度};
+
+% @diagram 23-drill | 对称双焊缝共同传递 42 kN，焊脚为 5 mm，每条实际长度 l 待定，两端各扣去一个焊脚长度。
+\fdweld{$h=5\,\mathrm{mm}$}{实际长度 $l$}{$42\,\mathrm{kN}$}
+\foreach \y in {-.95,.95}{
+  \draw[warm,line width=3pt] (0,\y)--(.47,\y) (5.53,\y)--(6,\y);}
+\node at (3.22,-1.92) {$l_{\mathrm{eff}}=l-2h\qquad [\tau]=75\,\mathrm{MPa}$};
+
+% @diagram 03-concept | 梁左段右切面上的正内力。轴力向右，剪力向下，弯矩逆时针。
+\draw[solidpart] (0,-.41) rectangle (5,.41);
+\node at (2.4,0) {左段};
+\draw[teal,thick] (5,-.65)--(5,.65);
+\draw[reaction] (5,0)--(8.55,0) node[right] {$F_N$};
+\draw[reaction] (5,0)--(5,-1.96) node[below] {$V$};
+\draw[reaction] (6.51,.55) arc[start angle=20,end angle=105,radius=1.61] node[above=5pt] {$M$};
+\node[above left] at (4.07,.59) {右切面正向};
+\fdcircle{5}{0}
+
+% @diagram 04-concept | 三种校核分别关注材料应力、梁的挠度和压杆侧向失稳。
+\draw[solidpart] (-.83,-.26) rectangle (.83,.26);
+\draw[force] (-.83,0)--(-1.65,0);
+\draw[force] (.83,0)--(1.65,0);
+\draw[teal,dashed] (0,-.63)--(0,.63);
+\node at (0,.99) {$\sigma$};
+\node at (0,-2.18) {强度};
+\draw[guide] (2.32,.25)--(5.48,.25);
+\pin{2.32}{.25}\roller{5.48}{.25}
+\draw[rod] (2.32,.25)..controls(3.3,-.6) and (4.5,-.6)..(5.48,.25);
+\draw[force] (3.9,1.6)--(3.9,.33) node[midway,right] {$P$};
+\draw[reaction] (3.9,.25)--(3.9,-.38);
+\node[below] at (3.9,-.56) {$w$};
+\node at (3.9,-2.18) {刚度};
+\draw[guide] (7.9,-.82)--(7.9,1.14);
+\draw[rod] (7.9,-.82)..controls(8.8,-.29) and (8.8,.6)..(7.9,1.14);
+\pin{7.9}{-.82}
+\draw[ink] (7.65,.85)--(7.65,1.46) (8.15,.85)--(8.15,1.46);
+\hinge{7.9}{1.14}
+\draw[force] (7.9,2.39)--(7.9,1.27) node[midway,left=4pt] {$P$};
+\node at (7.9,-2.18) {稳定性};
+
+% @diagram 05-concept | 矩形带上均匀面压 p 经宽度 b 合并成为沿长度 L 的均布线载荷 q。
+\draw[solidpart] (0,0) rectangle (4.24,2.01);
+\foreach \x in {.54,1.59,2.64,3.69}{
+  \foreach \y in {.5,1.5}{
+    \draw[warm] (\x,\y) circle(.15);
+    \draw[warm] (\x,\y)++(-.1,-.1)--++(.2,.2) (\x,\y)++(-.1,.1)--++(.2,-.2);}}
+\node[above] at (2.12,2.36) {面压 $p$ 入纸面};
+\draw[dim] (-.45,0)--(-.45,2.01) node[midway,left] {$b$};
+\dimension{0}{4.24}{-.59}{$L$}
+\draw[reaction] (4.55,1.03)--(5.7,1.03);
+\draw[beam] (6,.35)--(10.24,.35);
+\udl{6}{10.24}{.44}{$q=pb$}
+\dimension{6}{10.24}{-.59}{$L$}
+\node[above] at (8.12,2.36) {等效线载荷};
+
+% @diagram 06-concept | 两共点力为平行四边形邻边，过共同起点的对角线表示合力。
+\draw[guide] (6.2,0)--(8.94,3.3)--(2.74,3.3);
+\draw[force] (0,0)--(6.2,0) node[midway,below] {$\mathbf F_1$};
+\draw[force] (0,0)--(2.74,3.3) node[midway,above left] {$\mathbf F_2$};
+\draw[reaction] (0,0)--(8.94,3.3) node[midway,above=2pt,sloped] {合力 $\mathbf R$};
+\fdcircle{0}{0}
+\node[below left] at (0,0) {$O$};
+
+% @diagram 08-concept | 弯折二力构件仅受 A、B 两点的力。隔离后两端平衡力仍沿两点连线。
+\draw[rod] (2,0)--(3.2,1.86)--(6.8,1.86)--(8,0);
+\draw[guide] (2,0)--(8,0);
+\draw[reaction] (2,0)--(-.16,0) node[midway,above] {$F_A$};
+\draw[reaction] (8,0)--(10.16,0) node[midway,above] {$F_B$};
+\hinge{2}{0}\hinge{8}{0}
+\node[below] at (2,-.14) {$A$};
+\node[below] at (8,-.14) {$B$};
+\node[below] at (5,-.14) {共同作用线};
+\node[above] at (5,2.05) {仅两端受力};
+
+% @diagram 09-concept | 力 F 在平面直角坐标系中分解为两个正交分量，方向角从正 x 轴逆时针量起。
+\draw[axis] (-1,0)--(8.1,0) node[right] {$x$};
+\draw[axis] (0,-.84)--(0,4.54) node[above] {$y$};
+\draw[guide] (5.4,0)--(5.4,3.4)--(0,3.4);
+\draw[reaction] (0,0)--(5.4,0) node[midway,below=2pt] {$F_x$};
+\draw[reaction] (0,0)--(0,3.4) node[midway,left=2pt] {$F_y$};
+\draw[force] (0,0)--(5.4,3.4) node[above right] {$F$};
+\fdangle{0}{32.2}{1.54}
+\node at (16:2.01) {$\alpha$};
+\node[below left] at (0,0) {$O$};
+
+% @diagram 10-concept | 力 F 作用在 A 点，矩心 O 到作用线的垂距 d 为力臂，OA 为位置矢量的长度。
+\draw[guide] (-.65,2.98)--(8.7,2.98);
+\draw[ink,thick] (1.22,0)--(6.2,2.98);
+\draw[force] (6.2,2.98)--(9.06,2.98) node[midway,above] {$F$};
+\draw[teal,thick] (1.22,0)--(1.22,2.98) node[midway,left] {力臂 $d$};
+\draw[teal,thin] (1.22,2.68)--(1.52,2.68)--(1.52,2.98);
+\node[above] at (3.7,3.11) {作用线};
+\fdcircle{1.22}{0}\fdcircle{6.2}{2.98}
+\node[below] at (1.22,-.14) {$O$};
+\node[above] at (6.2,3.12) {$A$};
+
+% @diagram 11-concept | 竖直向上的主矢与逆时针主矩可等效为右移距离 d 的竖直向上合力。
+\draw[axis] (-1.6,0)--(1.85,0);
+\draw[force] (0,0)--(0,2.45) node[above] {$R$};
+\draw[force] (-.85,0) arc[start angle=180,end angle=340,radius=.85];
+\node[above left] at (0,.14) {$O$};
+\node[below,warm] at (0,-.99) {$M_O$};
+\fdcircle{0}{0}
+\node[teal] at (3.4,.79) {等效};
+\draw[reaction] (2.55,.32)--(4.25,.32);
+\draw[axis] (4.91,0)--(9.62,0);
+\fdcircle{5.5}{0}
+\node[above] at (5.5,.08) {$O$};
+\draw[force] (8.33,0)--(8.33,2.45) node[above] {$R$};
+\draw[guide] (5.5,-.17)--(5.5,-1.24) (8.33,-.17)--(8.33,-1.24);
+\dimension{5.5}{8.33}{-.99}{$d$}
+
+% @diagram 13-concept | 结构在内铰 C 处拆分，左右分体在铰处受成对反向的水平和竖向分力，不传递力偶。
+\draw[beam] (0,0)--(3.8,0) (6.4,0)--(10.2,0);
+\fixed{0}{0}\roller{10.2}{0}
+\draw[reaction] (3.8,0)--(3.8,-1.74) node[right] {$C_y$};
+\draw[reaction] (6.4,0)--(6.4,1.74) node[right] {$C_y$};
+\draw[reaction] (3.8,0)--(4.9,0) node[midway,above] {$C_x$};
+\draw[reaction] (6.4,0)--(5.3,0) node[midway,below] {$C_x$};
+\hinge{3.8}{0}\hinge{6.4}{0}
+\node[above left] at (3.8,.12) {$C$};\node[below right] at (6.4,-.12) {$C$};
+\node at (1.8,.96) {左段};
+\node at (8.38,-1.07) {右段};
+
+% @diagram 14-concept | 拉杆在截面 K 处分开。取左段时正轴力向右，取右段时正轴力向左。
+\draw[solidpart] (1.11,-.31) rectangle (3.82,.31);
+\draw[solidpart] (6.78,-.31) rectangle (9.49,.31);
+\draw[force] (1.11,0)--(-.21,0) node[midway,above] {$P$};
+\draw[force] (9.49,0)--(10.81,0) node[midway,above] {$P$};
+\draw[reaction] (3.82,0)--(5.07,0) node[midway,above] {$F_N$};
+\draw[reaction] (6.78,0)--(5.53,0) node[midway,above] {$F_N$};
+\foreach \x in {3.82,6.78}{\draw[guide] (\x,-.85)--(\x,.85) node[above] {$K$};}
+\node at (2.46,-1.13) {取左段};
+\node at (8.14,-1.13) {取右段};
+\draw[axis] (3.95,-1.6)--(6.5,-1.6) node[right] {$x$};
+
+% @diagram 16-concept | 低碳钢工程应力应变曲线依次出现弹性、屈服、强化和颈缩阶段，峰值对应强度极限。
+\draw[axis] (0,0)--(10.5,0) node[right] {$\varepsilon$};
+\draw[axis] (0,0)--(0,4.7) node[above] {$\sigma$};
+\draw[teal,line width=1.5pt] (0,0)--(1.4,2.4)--(1.57,2.24)--(3.53,2.24)
+   ..controls(4.33,2.24) and (5.31,3.69)..(7.37,3.69)
+   ..controls(8.3,3.69) and (8.87,3.46)..(9.55,2.56);
+\draw[guide] (1.4,0)--(1.4,2.4) (3.53,0)--(3.53,2.24) (7.37,0)--(7.37,3.69)--(0,3.69);
+\node[left] at (0,3.69) {$\sigma_b$};
+\fdcircle{7.37}{3.69}
+\foreach \x/\lab in {.7/弹性,2.47/屈服,5.45/强化,8.46/颈缩}{\node at (\x,-.55) {\lab};}
+\node[above] at (7.37,3.94) {峰值};
+
+% @diagram 17-concept | 带圆孔的拉板受等大反向拉力，圆孔边缘处的局部应力需要单独检查。
+\draw[solidpart] (1.6,-1.37) rectangle (8.4,1.37);
+\draw[ink,fill=white] (5,0) circle(.72);
+\draw[guide] (5,-1.64)--(5,1.61);
+\draw[warm,line width=2pt] (4.64,.6235) arc[start angle=120,end angle=60,radius=.72]
+       (4.64,-.6235) arc[start angle=240,end angle=300,radius=.72];
+\fdpull{1.6}{8.4}{$P$}
+\draw[warm,thin] (5.24,.69)--(6.63,2.02)--(7.33,2.02) node[right] {孔边应力集中};
+\node[below] at (5,-1.63) {净截面};
+
+% @diagram 19-concept | 两杆共用节点 B，先沿两杆方向量出伸长量，再过伸长终点作垂线，交点 B 撇确定节点位移。
+\draw[rod] (0,0)--(5,0)--(2.9,-2.8);
+\pin{0}{0}\pin{2.9}{-2.8}
+\draw[reaction] (5,0)--(6.1,0) node[midway,below] {$\Delta l_1$};
+\draw[reaction] (5,0)--(6.452,1.936);
+\draw[guide] (6.1,-.16)--(6.1,2.94) (5.42,2.71)--(8.46,.43);
+\draw[teal,thin] (5.92,0)--(5.92,.18)--(6.1,.18)
+   (6.344,1.792)--(6.488,1.684)--(6.596,1.828);
+\draw[force] (5,0)--(6.1,2.2);
+\fdcircle{5}{0}\fdcircle{6.1}{2.2}
+\node at (4.31,-.38) {$B$}; \node[right] at (6.21,2.49) {$B'$};
+\draw[teal,thin] (5.6,.8)--(8.42,.8) node[right] {$\Delta l_2$};
+\draw[warm,thin] (5.55,1.1)--(4.32,1.55)--(3.85,1.55) node[left] {节点位移};
+
+% @diagram 20-concept | 两平行杆受拉，刚性端板沿轴线平移，虚线表示位移后的端板，两个连接点的位移相同。
+\foreach \y/\i in {-1.02/2,1.02/1}{
+  \fixed{0}{\y}
+  \draw[solidpart] (0,{\y-.26}) rectangle (5,{\y+.26});
+  \node at (2.48,\y) {$k_{\i}$};
+  \draw[reaction] (5.25,\y)--(7,\y) node[midway,above] {$u$};}
+\draw[draw=ink,fill=mute!25] (5,-1.68) rectangle (5.25,1.68);
+\draw[guide] (6.75,-1.68) rectangle (7,1.68);
+\draw[force] (5.25,0)--(9,0) node[right] {$P$};
+\node at (5.98,-2.19) {端板保持平行};
+
+% @diagram 21-concept | 单剪连接只有一个剪切面，对称双剪连接有两个剪切面。虚线表示板间相对滑动界面。
+\draw[solidpart] (0,0) rectangle (2.9,.66);
+\draw[draw=ink,fill=teal!22] (1.1,0) rectangle (4,-.66);
+\draw[draw=ink,fill=white] (1.7,-.99) rectangle (2.3,.99);
+\draw[warm,dashed,thick] (.83,0)--(3.15,0);
+\draw[force] (0,.33)--(-.74,.33);
+\draw[force] (4,-.33)--(4.74,-.33);
+\begin{scope}[shift={(6,0)}]
+  \draw[solidpart] (0,.36) rectangle (2.9,.95) (0,-.36) rectangle (2.9,-.95);
+  \draw[draw=ink,fill=teal!22] (1.1,.36) rectangle (4,-.36);
+  \draw[draw=ink,fill=white] (1.7,-1.28) rectangle (2.3,1.28);
+  \foreach \y in {-.36,.36}{\draw[warm,dashed,thick] (.83,\y)--(3.15,\y);}
+  \foreach \y in {-.65,.65}{\draw[force] (0,\y)--(-.74,\y);}
+  \draw[force] (4,0)--(4.74,0);
+\end{scope}
+\node at (2,-1.97) {单剪 $m=1$};
+\node at (8,-1.97) {双剪 $m=2$};
+
+% @diagram 22-concept | 销孔受压曲面的计算投影为矩形，其尺寸为销径 d 乘板厚 t。
+\draw[solidpart] (0,-1.44) rectangle (4.24,1.44);
+\draw[draw=ink,fill=white] (1.52,0) circle(.95);
+\draw[warm,line width=2pt] (1.52,.95) arc[start angle=90,end angle=270,radius=.95];
+\draw[force] (4.24,0)--(5.53,0) node[midway,above] {$P$};
+\draw[dim] (1.52,-.95)--(1.52,.95) node[midway,right] {$d$};
+\draw[guide] (2.55,.95)--(7.42,.95) (2.55,-.95)--(7.42,-.95);
+\draw[draw=warm,fill=warm!12] (7.42,-.95) rectangle (8.57,.95);
+\draw[dim] (7.42,1.37)--(8.57,1.37) node[midway,above] {$t$};
+\draw[dim] (9,-.95)--(9,.95) node[midway,right] {$d$};
+\node at (2.12,-2.03) {孔壁受压区};
+\node at (8,-2.03) {承压投影 $dt$};
+
