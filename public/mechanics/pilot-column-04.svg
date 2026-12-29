@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif">
+<path d="M153 65L153 230" stroke="#204857" stroke-width="18" fill="none" stroke-dasharray="none"/>
+<path d="M153 65L153 230" stroke="#bbebdf" stroke-width="14" fill="none" stroke-dasharray="none"/>
+<path d="M153 65l20 -12v24Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<circle cx="178" cy="58" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<circle cx="178" cy="72" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M183 47L183 83" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="153" cy="65" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M153 230l-16 21h32Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<path d="M130 251L176 251" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M137 251L131 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M145 251L139 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M153 251L147 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M161 251L155 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M169 251L163 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<circle cx="153" cy="230" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M153 11L153.0 42.0" stroke="#e9732e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M153 55L147.15 42.00L158.85 42.00Z" stroke="#e9732e" stroke-width="1" fill="#e9732e" stroke-dasharray="none"/>
+<text x="170" y="37" fill="#e9732e" font-size="22" text-anchor="start">P</text>
+<path d="M111 65L111.0 221.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M111 230L106.95 221.00L115.05 221.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M111 230L111.0 74.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M111 65L115.05 74.00L106.95 74.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M101 65L121 65" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M101 230L121 230" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="101" y="154.5" fill="#204857" font-size="21" text-anchor="end">1.8 m</text>
+<path d="M351 65h64v128h-64Z" stroke="#204857" stroke-width="2.5" fill="#bbebdf" stroke-dasharray="none"/>
+<path d="M339 129L455.0 129.0" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M468 129L455.00 134.85L455.00 123.15Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M383 214L383.0 47.0" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M383 34L388.85 47.00L377.15 47.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<text x="481" y="136" fill="#204857" font-size="21" text-anchor="middle">y</text>
+<text x="383" y="21" fill="#204857" font-size="21" text-anchor="middle">z</text>
+<path d="M327 65L327.0 184.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M327 193L322.95 184.00L331.05 184.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M327 193L327.0 74.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M327 65L331.05 74.00L322.95 74.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M317 65L337 65" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M317 193L337 193" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="317" y="136.0" fill="#204857" font-size="21" text-anchor="end">60</text>
+<path d="M351 226L406.0 226.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M415 226L406.00 230.05L406.00 221.95Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M415 226L360.0 226.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M351 226L360.00 221.95L360.00 230.05Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M351 216L351 236" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M415 216L415 236" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="383.0" y="251" fill="#204857" font-size="21" text-anchor="middle">30</text>
+<text x="383" y="280" fill="#204857" font-size="18" text-anchor="middle">单位 mm</text>
+</svg>

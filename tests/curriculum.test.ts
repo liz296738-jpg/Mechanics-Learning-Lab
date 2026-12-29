@@ -14,8 +14,12 @@ test("逐页覆盖导学、11 章、附录与综合复习，每页有独立练�
     Array.from({ length: 64 }, (_, i) => i + 3),
   );
   assert.equal(chapters.length, 15);
-  assert.equal(questions.filter((q) => !q.id.startsWith("recall-2027-")).length, 75);
-  assert.equal(questions.length, 87);
+  assert.equal(
+    questions.filter((q) => !q.id.startsWith("recall-2027-") && !q.id.startsWith("pilot-")).length,
+    75,
+  );
+  assert.equal(questions.filter((q) => q.id.startsWith("pilot-")).length, 30);
+  assert.equal(questions.length, 117);
   for (const t of topics) {
     assert.ok(t.steps.length >= 2 && t.body.length > 60, t.id);
     const drill = questions.find((q) => q.id === "drill-" + t.id)!;

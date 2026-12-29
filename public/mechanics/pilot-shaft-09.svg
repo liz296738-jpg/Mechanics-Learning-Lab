@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="256" viewBox="0 0 600 256">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#bde6dd"/><stop offset=".28" stop-color="#e1f8f2"/><stop offset=".78" stop-color="#caede3"/><stop offset="1" stop-color="#8fcfc0"/></linearGradient><marker id="o" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#e77932"/></marker><marker id="g" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#087e73"/></marker></defs>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="Arial, Microsoft YaHei, sans-serif">
+<path d="M40 82H321A16.0 40 0 0 1 321 162H40A16.0 40 0 0 1 40 82Z" stroke="#204857" stroke-width="2.3" fill="url(#body)" />
+<path d="M40 82A16.0 40 0 0 1 40 162" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<ellipse cx="321" cy="122" rx="16.0" ry="40" fill="#96d6c8" stroke="#204857" stroke-width="2.4"/>
+<path d="M321 90H491A12.8 32 0 0 1 491 154H321A12.8 32 0 0 1 321 90Z" stroke="#204857" stroke-width="2.3" fill="url(#body)" />
+<path d="M321 90A12.8 32 0 0 1 321 154" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<ellipse cx="491" cy="122" rx="12.8" ry="32" fill="#96d6c8" stroke="#204857" stroke-width="2.4"/>
+<path d="M40 122L509 122" stroke="#567a86" stroke-width="1.3" fill="none" stroke-dasharray="7 5"/>
+<path d="M22 75L40 61" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 86L40 72" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 97L40 83" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 108L40 94" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 119L40 105" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 130L40 116" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 141L40 127" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 152L40 138" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 163L40 149" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 174L40 160" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 185L40 171" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 196L40 182" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M40 56L40 193" stroke="#204857" stroke-width="3.5" fill="none" />
+<path d="M382 79Q390 64 403 64A30 58 0 0 1 403 180" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<text x="403" y="52" font-size="21" font-weight="600" text-anchor="middle" fill="#e77932">T</text>
+<path d="M491 122L491 201" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<text x="514" y="194" font-size="21" font-weight="600" text-anchor="middle" fill="#e77932">F</text>
+<text x="47" y="51" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">A</text>
+<text x="318" y="51" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">B</text>
+<text x="494" y="51" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">C</text>
+<text x="176" y="112" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">Φ50</text>
+<text x="358" y="113" font-size="19" font-weight="600" text-anchor="middle" fill="#204857">Φ40</text>
+<path d="M40 189L40 223" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M321 189L321 223" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M40 216L321 216" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M40 216l12 -3v6Z" stroke="#567a86" stroke-width="1" fill="#567a86" />
+<path d="M321 216l-12 -3v6Z" stroke="#567a86" stroke-width="1" fill="#567a86" />
+<text x="180.5" y="244" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">400</text>
+<path d="M321 189L321 223" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M491 189L491 223" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M321 216L491 216" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M321 216l12 -3v6Z" stroke="#567a86" stroke-width="1" fill="#567a86" />
+<path d="M491 216l-12 -3v6Z" stroke="#567a86" stroke-width="1" fill="#567a86" />
+<text x="406.0" y="244" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">200</text>
+<text x="554" y="238" font-size="18" font-weight="600" text-anchor="middle" fill="#567a86">mm</text>
+</g></svg>

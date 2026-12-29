@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="256" viewBox="0 0 600 256">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#bde6dd"/><stop offset=".28" stop-color="#e1f8f2"/><stop offset=".78" stop-color="#caede3"/><stop offset="1" stop-color="#8fcfc0"/></linearGradient><marker id="o" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#e77932"/></marker><marker id="g" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#087e73"/></marker></defs>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="Arial, Microsoft YaHei, sans-serif">
+<path d="M40 89H435A13.200000000000001 33 0 0 1 435 155H40A13.200000000000001 33 0 0 1 40 89Z" stroke="#204857" stroke-width="2.3" fill="url(#body)" />
+<path d="M40 89A13.200000000000001 33 0 0 1 40 155" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<ellipse cx="435" cy="122" rx="13.200000000000001" ry="33" fill="#96d6c8" stroke="#204857" stroke-width="2.4"/>
+<path d="M40 122L452 122" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="7 5"/>
+<path d="M22 75L40 61" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 86L40 72" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 97L40 83" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 108L40 94" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 119L40 105" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 130L40 116" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 141L40 127" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 152L40 138" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 163L40 149" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 174L40 160" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 185L40 171" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 196L40 182" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M40 56L40 193" stroke="#204857" stroke-width="3.5" fill="none" />
+<path d="M435 122L435 201" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<text x="458" y="194" font-size="21" font-weight="600" text-anchor="middle" fill="#e77932">F</text>
+<path d="M307 79Q315 64 328 64A30 58 0 0 1 328 180" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<text x="328" y="52" font-size="21" font-weight="600" text-anchor="middle" fill="#e77932">T</text>
+<ellipse cx="62" cy="89" rx="5" ry="5" fill="#087e73" stroke="#087e73" stroke-width="2.4"/>
+<path d="M62 89L100 56" stroke="#087e73" stroke-width="1.8" fill="none" />
+<text x="166" y="49.8" font-size="21" font-weight="600" text-anchor="middle" fill="#087e73">+60 MPa  拉</text>
+<ellipse cx="62" cy="155" rx="5" ry="5" fill="#087e73" stroke="#087e73" stroke-width="2.4"/>
+<path d="M62 155L100 188" stroke="#087e73" stroke-width="1.8" fill="none" />
+<text x="166" y="208.2" font-size="21" font-weight="600" text-anchor="middle" fill="#087e73">−60 MPa  压</text>
+<text x="300" y="242" font-size="20" font-weight="600" text-anchor="middle" fill="#204857">两点切应力大小均为 40 MPa</text>
+</g></svg>

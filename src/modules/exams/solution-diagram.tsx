@@ -1,5 +1,5 @@
 import { Drawing } from "@/components/drawing";
-import type { DrawingData } from "../content/diagrams";
+import { solutionDrawing, type DrawingData } from "../content/diagrams";
 
 const solutions = new Map<string, DrawingData>([
   [
@@ -27,6 +27,6 @@ const solutions = new Map<string, DrawingData>([
 ]);
 
 export function SolutionDiagram({ id }: { id: string }) {
-  const image = solutions.get(id);
+  const image = solutions.get(id) ?? solutionDrawing(id);
   return image ? <Drawing label="解答图" image={image} /> : null;
 }

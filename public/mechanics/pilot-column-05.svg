@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif">
+<path d="M188 65L188 230" stroke="#204857" stroke-width="18" fill="none" stroke-dasharray="none"/>
+<path d="M188 65L188 230" stroke="#bbebdf" stroke-width="14" fill="none" stroke-dasharray="none"/>
+<path d="M188 65l20 -12v24Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<circle cx="213" cy="58" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<circle cx="213" cy="72" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M218 47L218 83" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="188" cy="65" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M188 230l-16 21h32Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<path d="M165 251L211 251" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M172 251L166 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M180 251L174 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M188 251L182 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M196 251L190 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M204 251L198 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<circle cx="188" cy="230" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M188 11L188.0 42.0" stroke="#e9732e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M188 55L182.15 42.00L193.85 42.00Z" stroke="#e9732e" stroke-width="1" fill="#e9732e" stroke-dasharray="none"/>
+<text x="205" y="37" fill="#e9732e" font-size="22" text-anchor="start">P</text>
+<path d="M146 65L146.0 221.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M146 230L141.95 221.00L150.05 221.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M146 230L146.0 74.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M146 65L150.05 74.00L141.95 74.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M136 65L156 65" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M136 230L156 230" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="136" y="154.5" fill="#204857" font-size="21" text-anchor="end">800 mm</text>
+<circle cx="395" cy="145" r="66" stroke="#204857" stroke-width="2.5" fill="#bbebdf"/>
+<path d="M329 145L452.0 145.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M461 145L452.00 149.05L452.00 140.95Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M461 145L338.0 145.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M329 145L338.00 140.95L338.00 149.05Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M329 135L329 155" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M461 135L461 155" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="395.0" y="136" fill="#204857" font-size="21" text-anchor="middle">40 mm</text>
+<text x="395" y="250" fill="#204857" font-size="21" text-anchor="middle">实心圆截面</text>
+</svg>

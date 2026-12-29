@@ -1,6 +1,6 @@
-# 力学研习室 · Mechanics Learning Lab V0.4.2
+# 力学研习室 · Mechanics Learning Lab V0.4.3
 
-**静态部署分支**　[Render 部署与迁移](STATIC_DEPLOYMENT.md) · [版本和文件变更](CHANGES-0.4.2.md) · [验收记录](TEST_RESULTS.md)
+**静态部署分支**　[Render 部署与迁移](STATIC_DEPLOYMENT.md) · [版本和文件变更](CHANGES-0.4.3.md) · [验收记录](TEST_RESULTS.md)
 
 交接时将本目录中的文件放到 GitHub 仓库根目录。选择独立的 Render Static Site，发布目录为 `out`。原 Web Service 保留。ZIP 提供完整源码和公开资源，依赖与构建产物通过下方命令生成。
 
@@ -32,7 +32,8 @@ pnpm preview:static
 | --- | --- |
 | [考情分析](http://127.0.0.1:4173/analysis) | 查看 2011–2022 年 16 套卷、292 道题的索引。819 与历史科目 830 分开，默认选取 819 最近收录的 5 个年份。按年份、卷别、题量或分值查看分布，点击考点回溯题号与页码。2014 年 A 卷年份据索引推定，可选择排除。历史频率仅描述已收录样本。 |
 | [课程学习](http://127.0.0.1:4173/course) | 64 个知识点与分步例题，按讲义第 3–66 页组织，包括导学、11 章、两份附录及综合复习。配有公式、适用条件、易错点和章节练习。 |
-| [专项练习](http://127.0.0.1:4173/practice) | 75 道原创巩固题与 12 道回忆重构题。按章节、知识点、题型、难度、状态和来源筛选，支持顺序或随机练习、解析、收藏与错题重练。 |
+| [专项练习](http://127.0.0.1:4173/practice) | 75 道原创巩固题、30 道原创专题题与 12 道回忆重构题。按章节、知识点、题型、难度、状态和来源筛选，支持顺序或随机练习、解析、收藏与错题重练。 |
+| [专题强化](http://127.0.0.1:4173/practice/?focus=beam) | 梁的剪力图与弯矩图、圆轴拉扭与弯扭组合、压杆稳定各 10 题。点题名练单题，也可练整组、未答题或待复习错题。答题后可查看详解、易错点和适用的解答图。 |
 | [历年真题](http://127.0.0.1:4173/papers) | 选择 2027 年可练整卷或阅读 PDF。2011–2022 年可打开 LaTeX 排印版整卷，按题号定位，放大题图，展开参考解答，或按筛选题型进行自练。逐题考点仍可单独查看。 |
 | [公式背诵](http://127.0.0.1:4173/formulas) | 104 张公式卡，支持按章检索、翻卡、自评和集中复习。 |
 | [作答自评](http://127.0.0.1:4173/grading) | 选取题目或带入已有作答，按解题检查表与参考解析核对。临时编辑内容不上传，不调用付费 AI 接口。 |
@@ -78,6 +79,7 @@ $env:BASE_URL="http://127.0.0.1:4173"
 node scripts/check-site.mjs
 .\.venv\Scripts\python.exe tests/static-browser.py
 .\.venv\Scripts\python.exe tests/paper-view.py
+.\.venv\Scripts\python.exe tests/focus.py
 .\.venv\Scripts\python.exe tests/exam-practice.py
 .\.venv\Scripts\python.exe tests/browser.py
 .\.venv\Scripts\python.exe tests/dashboard.py

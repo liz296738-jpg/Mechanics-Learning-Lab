@@ -10,6 +10,7 @@ import { Rich } from "@/components/markdown";
 import { useStudy } from "@/modules/study/provider";
 import { addMistake, isObjective, rate } from "@/modules/learning";
 import { QuestionBody, QuestionHeading } from "./answers";
+import { focusFor, focusRun, focusUrl } from "../content/pilot";
 
 export function ReviewById() {
   const ids = useSearchParams().getAll("id");
@@ -37,6 +38,8 @@ function Review({ id }: { id: string }) {
   const next = inRun && run.submitted.length < run.ids.length;
   const objective = isObjective(q);
   const recall = recallOf(q.id);
+  const focus = focusFor(q.id);
+  const group = inRun && focusRun(run.ids);
   return (
     <div className="reading">
       <Back href="/records">学习记录</Back>
@@ -107,6 +110,11 @@ function Review({ id }: { id: string }) {
           </div>
         )}
         <div className="flex items-center flex-wrap gap-3 mt-5">
+          {focus && (
+            <Link className="text-link" href={focusUrl(focus)}>
+              <LinkLabel>返回专题</LinkLabel>
+            </Link>
+          )}
           {catalog.topics
             .filter((t) => q.topicIds.includes(t.id))
             .map((t) => (
@@ -151,9 +159,11 @@ function Review({ id }: { id: string }) {
               href={
                 recall && inRun && run.ids.every((id) => recallOf(id))
                   ? recallPath
-                  : inRun
-                    ? "/records"
-                    : "/practice"
+                  : group
+                    ? focusUrl(group)
+                    : inRun
+                      ? "/records"
+                      : "/practice"
               }
             >
               {inRun ? "完成练习" : "更多练习"}

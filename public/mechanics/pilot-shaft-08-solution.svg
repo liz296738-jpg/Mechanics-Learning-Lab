@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="256" viewBox="0 0 600 256">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#bde6dd"/><stop offset=".28" stop-color="#e1f8f2"/><stop offset=".78" stop-color="#caede3"/><stop offset="1" stop-color="#8fcfc0"/></linearGradient><marker id="o" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#e77932"/></marker><marker id="g" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#087e73"/></marker></defs>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="Arial, Microsoft YaHei, sans-serif">
+<ellipse cx="115" cy="122" rx="74" ry="74" fill="#d5f4ec" stroke="#204857" stroke-width="2.4"/>
+<path d="M33 122L197 122" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="7 5"/>
+<path d="M115 39L115 205" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="7 5"/>
+<ellipse cx="115" cy="122" rx="2" ry="2" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<ellipse cx="115" cy="196" rx="4" ry="4" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<text x="115" y="224" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">B</text>
+<ellipse cx="115" cy="48" rx="4" ry="4" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<text x="115" y="32" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">A</text>
+<path d="M115 48L481 48" stroke="#567a86" stroke-width="1.2" fill="none" stroke-dasharray="7 5"/>
+<path d="M115 196L550 196" stroke="#567a86" stroke-width="1.2" fill="none" stroke-dasharray="7 5"/>
+<path d="M367 30L367 213" stroke="#204857" stroke-width="1.8" fill="none" />
+<path d="M367 48 H271 L527 196 H367Z" stroke="#087e73" stroke-width="2" fill="#9fdcca" />
+<path d="M367 48.0L271 48.0" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 66.5L303 66.5" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 85.0L335 85.0" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 103.5L367 103.5" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 122.0L399 122.0" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 140.5L431 140.5" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 159.0L463 159.0" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 177.5L495 177.5" stroke="#087e73" stroke-width="1.8" fill="none" />
+<path d="M367 196.0L527 196.0" stroke="#087e73" stroke-width="1.8" fill="none" />
+<text x="275" y="32" font-size="21" font-weight="600" text-anchor="middle" fill="#087e73">−60</text>
+<text x="535" y="171" font-size="21" font-weight="600" text-anchor="middle" fill="#087e73">+100</text>
+<text x="411" y="241" font-size="20" font-weight="600" text-anchor="middle" fill="#204857">正应力 / MPa</text>
+</g></svg>

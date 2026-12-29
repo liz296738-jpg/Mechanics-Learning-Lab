@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="216" viewBox="0 0 560 216" stroke-linejoin="round">
+<path d="M52 98H508V110H52Z" fill="#b6e3da" stroke="#204857" stroke-width="2.5" />
+<path d="M52 65L52 144" fill="none" stroke="#204857" stroke-width="4" />
+<path d="M51 69L38 77" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 79L38 87" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 89L38 97" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 99L38 107" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 109L38 117" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 119L38 127" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 129L38 137" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 139L38 147" fill="none" stroke="#204857" stroke-width="1.5" />
+<text x="24" y="111" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">A</text>
+<text x="535" y="112" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">B</text>
+<path d="M52 46L508 46" fill="none" stroke="#e77631" stroke-width="2.5" />
+<path d="M52 46L52 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M52 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M97.6 46L97.6 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M97.6 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M143.2 46L143.2 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M143.2 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M188.8 46L188.8 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M188.8 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M234.4 46L234.4 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M234.4 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M280 46L280 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M280 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M325.6 46L325.6 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M325.6 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M371.2 46L371.2 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M371.2 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M416.8 46L416.8 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M416.8 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M462.4 46L462.4 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M462.4 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<path d="M508 46L508 93" fill="none" stroke="#e77631" stroke-width="2.3" />
+<path d="M508 97l-4 -9h8z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<text x="280" y="30" fill="#e77631" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="500">2 kN/m</text>
+<path d="M248 106a32 32 0 0 0 64 0" fill="none" stroke="#e77631" stroke-width="3.5" />
+<path d="M312 99l-6 15h12z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<text x="280" y="130" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="500">C</text>
+<text x="384" y="144" fill="#e77631" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">16 kN·m</text>
+<path d="M52 154L52 185" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M280 154L280 185" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M508 154L508 185" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M52 172L280 172" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M52 172l10 -3v6z M280 172l-10 3v-6z" fill="#204857" stroke="#204857" stroke-width="1" />
+<text x="166" y="202" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">3 m</text>
+<path d="M280 172L508 172" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M280 172l10 -3v6z M508 172l-10 3v-6z" fill="#204857" stroke="#204857" stroke-width="1" />
+<text x="394" y="202" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">3 m</text>
+</svg>

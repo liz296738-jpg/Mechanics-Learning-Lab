@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif">
+<path d="M142 148L142 230" stroke="#204857" stroke-width="14" fill="none" stroke-dasharray="none"/>
+<path d="M142 148L142 230" stroke="#bbebdf" stroke-width="10" fill="none" stroke-dasharray="none"/>
+<path d="M142 148l20 -12v24Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<circle cx="167" cy="141" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<circle cx="167" cy="155" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M172 130L172 166" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="142" cy="148" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M142 230l-16 21h32Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<path d="M119 251L165 251" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M126 251L120 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M134 251L128 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M142 251L136 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M150 251L144 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M158 251L152 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<circle cx="142" cy="230" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M142 94L142.0 125.0" stroke="#e9732e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M142 138L136.15 125.00L147.85 125.00Z" stroke="#e9732e" stroke-width="1" fill="#e9732e" stroke-dasharray="none"/>
+<text x="159" y="120" fill="#e9732e" font-size="22" text-anchor="start">P</text>
+<path d="M100 148L100.0 221.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M100 230L95.95 221.00L104.05 221.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M100 230L100.0 157.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M100 148L104.05 157.00L95.95 157.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M90 148L110 148" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M90 230L110 230" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="90" y="196.0" fill="#204857" font-size="21" text-anchor="end">L</text>
+<path d="M398 66L398 230" stroke="#204857" stroke-width="24" fill="none" stroke-dasharray="none"/>
+<path d="M398 66L398 230" stroke="#bbebdf" stroke-width="20" fill="none" stroke-dasharray="none"/>
+<path d="M398 66l20 -12v24Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<circle cx="423" cy="59" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<circle cx="423" cy="73" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M428 48L428 84" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="398" cy="66" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M398 230l-16 21h32Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<path d="M375 251L421 251" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M382 251L376 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M390 251L384 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M398 251L392 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M406 251L400 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M414 251L408 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<circle cx="398" cy="230" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M398 12L398.0 43.0" stroke="#e9732e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M398 56L392.15 43.00L403.85 43.00Z" stroke="#e9732e" stroke-width="1" fill="#e9732e" stroke-dasharray="none"/>
+<text x="415" y="38" fill="#e9732e" font-size="22" text-anchor="start">P</text>
+<path d="M356 66L356.0 221.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M356 230L351.95 221.00L360.05 221.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M356 230L356.0 75.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M356 66L360.05 75.00L351.95 75.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M346 66L366 66" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M346 230L366 230" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="346" y="155.0" fill="#204857" font-size="21" text-anchor="end">2L</text>
+<text x="216" y="199" fill="#204857" font-size="21" text-anchor="middle">d</text>
+<text x="474" y="156" fill="#204857" font-size="21" text-anchor="middle">2d</text>
+<text x="142" y="282" fill="#204857" font-size="21" text-anchor="middle">甲杆</text>
+<text x="398" y="282" fill="#204857" font-size="21" text-anchor="middle">乙杆</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif">
+<path d="M270 134L270 275" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="6 6"/>
+<path d="M270 16L270.0 115.0" stroke="#e9732e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M270 128L264.15 115.00L275.85 115.00Z" stroke="#e9732e" stroke-width="1" fill="#e9732e" stroke-dasharray="none"/>
+<path d="M174 262L258.2135482673208 149.41014742521241" stroke="#05867a" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M266 139L262.90 152.91L253.53 145.91Z" stroke="#05867a" stroke-width="1" fill="#05867a" stroke-dasharray="none"/>
+<path d="M366 262L281.7864517326792 149.41014742521241" stroke="#05867a" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M274 139L286.47 145.91L277.10 152.91Z" stroke="#05867a" stroke-width="1" fill="#05867a" stroke-dasharray="none"/>
+<circle cx="270" cy="134" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<text x="247" y="60" fill="#e9732e" font-size="21" text-anchor="middle">P</text>
+<text x="300" y="130" fill="#204857" font-size="21" text-anchor="middle">C</text>
+<text x="156" y="212" fill="#05867a" font-size="21" text-anchor="middle">N</text>
+<text x="382" y="212" fill="#05867a" font-size="21" text-anchor="middle">N</text>
+<text x="412" y="44" fill="#204857" font-size="21" text-anchor="middle">节点受力</text>
+</svg>

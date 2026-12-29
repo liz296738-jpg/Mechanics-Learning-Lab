@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="256" viewBox="0 0 600 256">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#bde6dd"/><stop offset=".28" stop-color="#e1f8f2"/><stop offset=".78" stop-color="#caede3"/><stop offset="1" stop-color="#8fcfc0"/></linearGradient><marker id="o" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#e77932"/></marker><marker id="g" markerWidth="5" markerHeight="4" refX="4.6" refY="2" orient="auto"><path d="M0 0L5 2 0 4 1 2Z" fill="#087e73"/></marker></defs>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="Arial, Microsoft YaHei, sans-serif">
+<path d="M40 89H280A13.200000000000001 33 0 0 1 280 155H40A13.200000000000001 33 0 0 1 40 89Z" stroke="#204857" stroke-width="2.3" fill="url(#body)" />
+<path d="M40 89A13.200000000000001 33 0 0 1 40 155" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<ellipse cx="280" cy="122" rx="13.200000000000001" ry="33" fill="#96d6c8" stroke="#204857" stroke-width="2.4"/>
+<path d="M40 122L297 122" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="7 5"/>
+<path d="M22 75L40 61" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 86L40 72" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 97L40 83" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 108L40 94" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 119L40 105" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 130L40 116" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 141L40 127" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 152L40 138" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 163L40 149" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 174L40 160" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 185L40 171" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M22 196L40 182" stroke="#567a86" stroke-width="1.5" fill="none" />
+<path d="M40 56L40 193" stroke="#204857" stroke-width="3.5" fill="none" />
+<path d="M147 79Q155 64 168 64A30 58 0 0 1 168 180" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<text x="168" y="52" font-size="21" font-weight="600" text-anchor="middle" fill="#e77932">T</text>
+<path d="M280 122L387 122" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<text x="389" y="112" font-size="21" font-weight="600" text-anchor="middle" fill="#e77932">N</text>
+<path d="M366 95L280 95" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<path d="M280 149L366 149" stroke="#e77932" stroke-width="3.5" fill="none" marker-end="url(#o)"/>
+<text x="341" y="82" font-size="21" font-weight="600" text-anchor="middle" fill="#e77932">M</text>
+<ellipse cx="492" cy="122" rx="56" ry="56" fill="#d5f4ec" stroke="#204857" stroke-width="2.4"/>
+<path d="M428 122L556 122" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="7 5"/>
+<path d="M492 57L492 187" stroke="#567a86" stroke-width="1.4" fill="none" stroke-dasharray="7 5"/>
+<ellipse cx="492" cy="122" rx="2" ry="2" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<ellipse cx="492" cy="66" rx="4" ry="4" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<text x="492" y="50" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">A</text>
+<ellipse cx="492" cy="178" rx="4" ry="4" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<text x="492" y="208" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">B</text>
+<ellipse cx="436" cy="122" rx="4" ry="4" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<text x="413" y="129" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">C</text>
+<ellipse cx="548" cy="122" rx="4" ry="4" fill="#204857" stroke="#204857" stroke-width="2.4"/>
+<text x="571" y="129" font-size="21" font-weight="600" text-anchor="middle" fill="#204857">D</text>
+<text x="477" y="143" font-size="17" font-weight="600" text-anchor="middle" fill="#567a86">O</text>
+<text x="493" y="242" font-size="18" font-weight="600" text-anchor="middle" fill="#567a86">截面端视</text>
+</g></svg>

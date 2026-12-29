@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif">
+<path d="M210 65L210 230" stroke="#204857" stroke-width="1.7" fill="none" stroke-dasharray="6 6"/>
+<path d="M210.00,230.00 211.92,227.94 213.84,225.88 215.76,223.81 217.67,221.75 219.56,219.69 221.44,217.62 223.30,215.56 225.14,213.50 226.96,211.44 228.75,209.38 230.51,207.31 232.25,205.25 233.94,203.19 235.60,201.12 237.22,199.06 238.80,197.00 240.34,194.94 241.82,192.88 243.26,190.81 244.65,188.75 245.98,186.69 247.26,184.62 248.48,182.56 249.64,180.50 250.74,178.44 251.78,176.38 252.75,174.31 253.66,172.25 254.50,170.19 255.27,168.12 255.97,166.06 256.60,164.00 257.16,161.94 257.65,159.88 258.06,157.81 258.40,155.75 258.66,153.69 258.85,151.62 258.96,149.56 259.00,147.50 258.96,145.44 258.85,143.38 258.66,141.31 258.40,139.25 258.06,137.19 257.65,135.12 257.16,133.06 256.60,131.00 255.97,128.94 255.27,126.88 254.50,124.81 253.66,122.75 252.75,120.69 251.78,118.62 250.74,116.56 249.64,114.50 248.48,112.44 247.26,110.38 245.98,108.31 244.65,106.25 243.26,104.19 241.82,102.12 240.34,100.06 238.80,98.00 237.22,95.94 235.60,93.88 233.94,91.81 232.25,89.75 230.51,87.69 228.75,85.62 226.96,83.56 225.14,81.50 223.30,79.44 221.44,77.38 219.56,75.31 217.67,73.25 215.76,71.19 213.84,69.12 211.92,67.06 210.00,65.00" stroke="#05867a" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M210 230l-16 21h32Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<path d="M187 251L233 251" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<path d="M194 251L188 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M202 251L196 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M210 251L204 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M218 251L212 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<path d="M226 251L220 258" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="none"/>
+<circle cx="210" cy="230" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M210 65l20 -12v24Z" stroke="#204857" stroke-width="2.5" fill="#e4f8f5" stroke-dasharray="none"/>
+<circle cx="235" cy="58" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<circle cx="235" cy="72" r="4" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M240 47L240 83" stroke="#204857" stroke-width="2.5" fill="none" stroke-dasharray="none"/>
+<circle cx="210" cy="65" r="7" stroke="#204857" stroke-width="2.5" fill="white"/>
+<path d="M165 65L165.0 221.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M165 230L160.95 221.00L169.05 221.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M165 230L165.0 74.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M165 65L169.05 74.00L160.95 74.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M155 65L175 65" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M155 230L175 230" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="155" y="154.5" fill="#204857" font-size="21" text-anchor="end">L</text>
+<path d="M210 147.5L345 147.5" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
+<circle cx="259" cy="147.5" r="5" stroke="#204857" stroke-width="2.5" fill="#05867a"/>
+<text x="390" y="140" fill="#204857" font-size="21" text-anchor="middle">中点</text>
+<text x="390" y="170" fill="#05867a" font-size="21" text-anchor="middle">侧移最大</text>
+<text x="210" y="37" fill="#05867a" font-size="21" text-anchor="middle">第一阶</text>
+</svg>

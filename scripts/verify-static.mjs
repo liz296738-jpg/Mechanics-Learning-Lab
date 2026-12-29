@@ -5,6 +5,7 @@ import { join, relative, sep } from "node:path";
 import { require } from "tsx/cjs/api";
 
 const { catalog } = require("../src/modules/content/demo/catalog.ts", import.meta.url);
+const { focusedDrawings } = require("../src/modules/content/pilot/index.ts", import.meta.url);
 const { archive } = require("../src/modules/analysis/archive.ts", import.meta.url);
 const { paperKey, paperSource, readPaper } = require("../src/modules/exams/published.ts", import.meta
   .url);
@@ -28,6 +29,7 @@ const resources = new Set([
   "examples/questions.json",
   "examples/topics.json",
   ...Object.keys(diagrams).map((id) => "mechanics/" + id + ".svg"),
+  ...Object.keys(focusedDrawings).map((id) => "mechanics/" + id + ".svg"),
   ...Object.values(recall).map(({ src }) => src.slice(1)),
   ...[1, 3, 4].map((n) => "recall/2027/solution-" + n + ".svg"),
   recallPDF.slice(1),

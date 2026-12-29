@@ -11,6 +11,9 @@ import { filterQuestions, shuffle, type PracticeFilter } from "@/modules/learnin
 import { AnswerForm, QuestionHeading } from "./answers";
 import { recallOf, recallPath } from "@/modules/content/recall2027";
 import { ExamSetup } from "../exams/setup";
+import { focusFor, focusRun, focusSets, focusUrl } from "../content/pilot";
+import { FocusPractice } from "./focus-practice";
+import styles from "./focus.module.css";
 
 const labels = (list: { id: string; title: string }[]) =>
   Object.fromEntries(list.map((item) => [item.id, item.title]));
@@ -30,7 +33,12 @@ function Setup() {
   const [status, setStatus] = useState("");
   const [source, setSource] = useState("");
   const [random, setRandom] = useState(false);
-  const [exam, setExam] = useState(false);
+  const search = useSearchParams();
+  const focus = focusSets.find((set) => set.id === search.get("focus"));
+  const exam = !focus && search.get("mode") === "exams";
+  function selectMode(query: string) {
+    window.history.replaceState(null, "", window.location.pathname + query);
+  }
   const lessons = topics.filter((t) => !chapter || t.chapterId === chapter);
   const matches = filterQuestions(questions, learning, {
     topicIds: topic ? [topic] : lessons.map((t) => t.id),
@@ -38,17 +46,34 @@ function Setup() {
     difficulty: level,
     status: (status || undefined) as PracticeFilter["status"],
     questionIds: source
-      ? questions.filter((q) => Boolean(recallOf(q.id)) === (source === "recall")).map((q) => q.id)
+      ? questions
+          .filter((q) =>
+            source === "focus"
+              ? focusFor(q.id)
+              : source === "recall"
+                ? recallOf(q.id)
+                : !recallOf(q.id) && !focusFor(q.id),
+          )
+          .map((q) => q.id)
       : undefined,
   });
   return (
     <div className="reading">
       <PageHeading title="专项练习" subtitle="选择练习范围和顺序，按自己的节奏作答。" />
-      <div className="actions mb-5">
-        <button className="btn secondary" aria-pressed={!exam} onClick={() => setExam(false)}>
+      <div className={styles.modes} role="group" aria-label="练习模式">
+        <button className="btn secondary" aria-pressed={!exam && !focus} onClick={() => selectMode("")}>
           巩固练习
         </button>
-        <button className="btn secondary" aria-pressed={exam} onClick={() => setExam(true)}>
+        <button
+          className="btn secondary"
+          aria-pressed={!!focus}
+          onClick={() => {
+            if (!focus) selectMode("?focus=beam");
+          }}
+        >
+          专题强化
+        </button>
+        <button className="btn secondary" aria-pressed={exam} onClick={() => selectMode("?mode=exams")}>
           历年真题自练
         </button>
       </div>
@@ -57,7 +82,9 @@ function Setup() {
           继续上次练习 · 已答 {run.submitted.length} / {run.ids.length} 题<ArrowRight size={17} />
         </Link>
       )}
-      {exam ? (
+      {focus ? (
+        <FocusPractice set={focus} />
+      ) : exam ? (
         <ExamSetup />
       ) : (
         <section className="panel article">
@@ -107,7 +134,12 @@ function Setup() {
               label="题目来源"
               value={source}
               onChange={setSource}
-              options={{ "": "全部来源", practice: "巩固练习", recall: "2027 年回忆重构卷" }}
+              options={{
+                "": "全部来源",
+                practice: "巩固练习",
+                focus: "原创专题强化",
+                recall: "2027 年回忆重构卷",
+              }}
             />
           </div>
           {source === "recall" && (
@@ -161,6 +193,7 @@ export function Practice() {
       />
     );
   const step = run.submitted.length;
+  const focus = focusRun(run.ids);
   const q = questions.find((q) => q.id === run.ids[step]);
   if (step >= run.ids.length)
     return (
@@ -174,7 +207,7 @@ export function Practice() {
   if (!q) return <Empty title="题目已撤回" href="/practice" action="重新选题" />;
   return (
     <div className="reading">
-      <Back href="/practice">返回选题</Back>
+      <Back href={focus ? focusUrl(focus) : "/practice"}>{focus ? focus.title : "返回选题"}</Back>
       <div className="run-progress">
         <strong>
           第 {step + 1} / {run.ids.length} 题

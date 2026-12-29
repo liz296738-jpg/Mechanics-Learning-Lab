@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" stroke-linecap="round" stroke-linejoin="round" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif">
+<path d="M202 65L202 230" stroke="#204857" stroke-width="18" fill="none" stroke-dasharray="none"/>
+<path d="M202 65L202 230" stroke="#bbebdf" stroke-width="14" fill="none" stroke-dasharray="none"/>
+<path d="M166 230L238 230" stroke="#204857" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M174 230L165 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M183 230L174 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M192 230L183 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M201 230L192 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M210 230L201 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M219 230L210 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M228 230L219 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M237 230L228 240" stroke="#204857" stroke-width="2" fill="none" stroke-dasharray="none"/>
+<path d="M202 11L202.0 42.0" stroke="#e9732e" stroke-width="4" fill="none" stroke-dasharray="none"/>
+<path d="M202 55L196.15 42.00L207.85 42.00Z" stroke="#e9732e" stroke-width="1" fill="#e9732e" stroke-dasharray="none"/>
+<text x="219" y="37" fill="#e9732e" font-size="22" text-anchor="start">P</text>
+<path d="M160 65L160.0 221.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M160 230L155.95 221.00L164.05 221.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M160 230L160.0 74.0" stroke="#204857" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<path d="M160 65L164.05 74.00L155.95 74.00Z" stroke="#204857" stroke-width="1" fill="#204857" stroke-dasharray="none"/>
+<path d="M150 65L170 65" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<path d="M150 230L170 230" stroke="#204857" stroke-width="1.4" fill="none" stroke-dasharray="none"/>
+<text x="150" y="154.5" fill="#204857" font-size="21" text-anchor="end">2 m</text>
+<text x="377" y="72" fill="#204857" font-size="21" text-anchor="middle">自由端</text>
+<text x="377" y="237" fill="#204857" font-size="21" text-anchor="middle">固定端</text>
+<path d="M221 65L319 65" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="6 6"/>
+<path d="M252 230L319 230" stroke="#204857" stroke-width="1.6" fill="none" stroke-dasharray="6 6"/>
+</svg>

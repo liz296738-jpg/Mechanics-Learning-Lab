@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="216" viewBox="0 0 560 216" stroke-linejoin="round">
+<path d="M52 98H508V110H52Z" fill="#b6e3da" stroke="#204857" stroke-width="2.5" />
+<path d="M52 65L52 144" fill="none" stroke="#204857" stroke-width="4" />
+<path d="M51 69L38 77" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 79L38 87" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 89L38 97" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 99L38 107" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 109L38 117" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 119L38 127" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 129L38 137" fill="none" stroke="#204857" stroke-width="1.5" />
+<path d="M51 139L38 147" fill="none" stroke="#204857" stroke-width="1.5" />
+<text x="24" y="111" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">A</text>
+<text x="535" y="112" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">B</text>
+<path d="M508 44L508 89" fill="none" stroke="#e77631" stroke-width="3.5" />
+<path d="M508 97l-6 -14h12z" fill="#e77631" stroke="#e77631" stroke-width="1" />
+<text x="508" y="30" fill="#e77631" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="500">6 kN</text>
+<path d="M337 70L337 137" fill="none" stroke="#087e73" stroke-width="2.2" stroke-dasharray="6 3"/>
+<text x="337" y="60" fill="#087e73" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">K</text>
+<path d="M52 154L52 185" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M337 154L337 185" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M508 154L508 185" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M52 172L337 172" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M52 172l10 -3v6z M337 172l-10 3v-6z" fill="#204857" stroke="#204857" stroke-width="1" />
+<text x="194.5" y="202" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">2.5 m</text>
+<path d="M337 172L508 172" fill="none" stroke="#204857" stroke-width="1.35" />
+<path d="M337 172l10 -3v6z M508 172l-10 3v-6z" fill="#204857" stroke="#204857" stroke-width="1" />
+<text x="422.5" y="202" fill="#204857" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="500">1.5 m</text>
+</svg>

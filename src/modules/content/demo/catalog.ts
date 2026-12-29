@@ -2,6 +2,7 @@ import type { Catalog, Paper } from "../schema";
 import { questions } from "./questions";
 import { chapters, topics, exercises } from "../lessons";
 import { recallQuestions } from "../recall2027";
+import { focusedQuestions } from "../pilot";
 import volumes from "./volumes.json";
 
 const course = { id: "engineering-mechanics", name: "工程力学" };
@@ -14,7 +15,7 @@ export const catalog: Catalog = {
   course,
   chapters,
   topics,
-  questions: [...questions, ...exercises, ...recallQuestions],
+  questions: [...questions, ...exercises, ...recallQuestions, ...focusedQuestions],
   papers: Object.values(volumes)
     .sort((a, b) => b.year - a.year)
     .map((volume): Paper => {

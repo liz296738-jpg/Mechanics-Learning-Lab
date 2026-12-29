@@ -1,4 +1,6 @@
-# 力学研习室 V0.4.2 静态部署与迁移
+# 力学研习室 V0.4.3 静态部署与迁移
+
+V0.4.3 通过已有的 `/practice/` 页面提供专题入口，查询参数分别为 `?focus=beam`、`?focus=shaft` 和 `?focus=column`。无需增加重写规则或环境变量。部署时保留 `public/mechanics/pilot-*.svg` 与原有资源。
 
 ## 设计与兼容
 
@@ -19,7 +21,7 @@
 
 1. 解压 ZIP，进入内含 `package.json`、`pnpm-lock.yaml` 和 `render.yaml` 的目录，把目录内文件放到目标仓库根目录，包含 `.node-version` 等隐藏配置。不要把 ZIP、外层资料文件夹、测试生成的下载记录或部署产物上传到仓库。
 2. 原始本机仓库检查时位于 `main`，尚无提交、没有 remote，文件均未跟踪。此次在独立工作目录初始化 `feature/static-deployment`，未提交、推送、创建线上分支或替换原站。ZIP 不携带 Git 历史。线上分支状态由交接人以 GitHub 实际记录为准。
-3. 在目标仓库的新克隆中，从已核对的基线创建或切换至 `feature/static-deployment`，先检查 `git status --short --branch` 和 `git diff`。如该分支已存在，先核对差异，不要强制推送。评审[文件变更](CHANGES-0.4.2.md)后提交。尤其注意下面两个旧入口必须完成重命名，否则覆盖式复制会留下重复路由。
+3. 在目标仓库的新克隆中，从已核对的基线创建或切换至 `feature/static-deployment`，先检查 `git status --short --branch` 和 `git diff`。如该分支已存在，先核对差异，不要强制推送。评审[本版变更](CHANGES-0.4.3.md)和[上版变更](CHANGES-0.4.2.md)后提交。尤其注意下面两个旧入口必须完成重命名，否则覆盖式复制会留下重复路由。
 
 | 先前的文件 | 静态部署分支对应文件 |
 | --- | --- |

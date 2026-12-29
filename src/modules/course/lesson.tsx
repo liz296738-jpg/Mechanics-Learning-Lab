@@ -12,6 +12,7 @@ import { useStudy } from "@/modules/study/provider";
 import { completeTopic, visitTopic } from "@/modules/learning";
 import { TopicRecall } from "../exams/recall";
 import { recallOf } from "../content/recall2027";
+import { focusSets, focusUrl } from "../content/pilot";
 import { LessonExams } from "../exams/lesson-exams";
 import { relatedExams } from "../exams/related";
 import { Workbook } from "./workbook";
@@ -36,6 +37,7 @@ export function Lesson({ id }: { id: string }) {
   if (!t) return <Empty title="未找到知识点" />;
   const chapter = chapters.find((c) => c.id === t.chapterId)!;
   const ids = questions.filter((q) => !recallOf(q.id) && q.topicIds.includes(id)).map((q) => q.id);
+  const sets = focusSets.filter((set) => set.questions.some((q) => q.topicIds[0] === id));
   const done = learning.completed.includes(id);
   const next = topics[index + 1];
   const count = relatedExams(t.page).length;
@@ -107,6 +109,13 @@ export function Lesson({ id }: { id: string }) {
         <TopicRecall topic={t.id} />
         <h3>巩固练习</h3>
         <p className="muted text-sm">围绕本节知识点练习，提交后查看详解与作答记录。</p>
+        {sets.map((set) => (
+          <Link key={set.id} href={focusUrl(set)} className="text-link mt-3">
+            <LinkLabel>
+              {set.title} · 专题强化 {set.questions.length} 题
+            </LinkLabel>
+          </Link>
+        ))}
         <div className="actions mt-7">
           <button className="btn" disabled={!ready || !ids.length} onClick={() => start(ids, id)}>
             开始练习（{ids.length} 题）

@@ -5,6 +5,7 @@ import { catalog } from "../src/modules/content";
 import { lessonDrawing, questionDrawing } from "../src/modules/content/diagrams";
 import recall from "../src/modules/content/recall2027/drawings.json";
 import manifest from "../src/modules/content/lessons/diagrams.json";
+import { focusedQuestions, focusedDrawings } from "../src/modules/content/pilot";
 
 test("概念图、例题图、巩固题图逐节覆盖，同节三图各自独立", () => {
   const used = new Set<string>();
@@ -23,7 +24,10 @@ test("概念图、例题图、巩固题图逐节覆盖，同节三图各自独�
     assert.ok(diagram || q.figure, q.id);
     if (diagram) used.add(diagram.src);
   }
-  assert.equal(used.size, Object.keys(manifest).length + Object.keys(recall).length);
+  assert.equal(
+    used.size,
+    Object.keys(manifest).length + Object.keys(recall).length + focusedQuestions.length,
+  );
   assert.equal(questionDrawing({ id: "40-example" }), undefined);
   assert.equal(questionDrawing({ id: "__proto__" }), undefined);
   assert.match(lessonDrawing(40, "example")!.alt, /悬臂梁.*3 kN.*2 m/);
@@ -40,7 +44,10 @@ test("原创 SVG 与索引、TikZ 图名和替代文本一致，无嵌入图像�
       ),
     );
   assert.deepEqual(markers.map(([k]) => k).sort(), names.sort());
-  assert.deepEqual(readdirSync("public/mechanics").sort(), names.map((k) => k + ".svg").sort());
+  assert.deepEqual(
+    readdirSync("public/mechanics").sort(),
+    [...names, ...Object.keys(focusedDrawings)].map((k) => k + ".svg").sort(),
+  );
   const descriptions = new Map(markers);
   for (const [key, { alt, width, height }] of Object.entries(manifest)) {
     assert.equal(alt, descriptions.get(key));
