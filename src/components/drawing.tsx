@@ -49,7 +49,7 @@ function Enlarged({
   );
 }
 
-type Props = { label: "概念图" | "例题图" | "练习图" } & (
+type Props = { label: "概念图" | "例题图" | "练习图" | "解答图" } & (
   { image: DrawingData; children?: never } | { image?: never; children: ReactNode }
 );
 

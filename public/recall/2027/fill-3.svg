@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180">
+ <defs>
+ <marker id="arr" viewBox="0 0 10 8" refX="9" refY="4" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path d="M0 0L10 4L0 8L2 4Z" fill="#df7c39"/></marker>
+ <marker id="tip" viewBox="0 0 10 8" refX="9" refY="4" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path d="M0 0L10 4L0 8L2 4Z" fill="#214654"/></marker>
+ <style>text{font-family:Georgia,serif;fill:#214654;text-anchor:middle;font-size:18px;font-style:italic}.s{fill:#d8f2ec;stroke:#214654;stroke-width:2}.axes{fill:none;stroke:#65828b;stroke-width:1;stroke-dasharray:10 4 2 4}.size{fill:none;stroke:#214654;stroke-width:1.3;marker-end:url(#tip)}.f{fill:none;stroke:#df7c39;stroke-width:2.7;marker-end:url(#arr)}.txt{font-style:normal;font-family:'Microsoft YaHei',sans-serif;font-size:15px}</style>
+ </defs>
+<circle class="s" cx="103" cy="88" r="34"/><circle class="s" cx="344" cy="88" r="68"/>
+<path class="axes" d="M52 88H154M103 38V138M260 88H430M344 6V170"/>
+<path class="size" d="M103 88L127 64"/><path class="size" d="M344 88L392 40"/>
+<text x="94" y="74">r</text><text x="360" y="52">2r</text>
+<path class="f" d="M176 88H237"/>
+</svg>

@@ -15,11 +15,11 @@ export function MarkingExample() {
     <details className={styles.example}>
       <summary>
         <BookOpenCheck size={19} />
-        逐步评分样例
-        <span className="tag">独立静态示例</span>
+        分步评分示范
+        <span className="tag">简支梁</span>
       </summary>
       <p className="muted text-sm mb-4">
-        这份原创示例展示未来的反馈形式，与左侧或上方的作答无关。评分仅供演示，待教师复核。
+        下面用一道简支梁例题说明如何给解题步骤分配分值。分数只对应这份例题答案。
       </p>
       <h3>简支梁的竖向反力</h3>
       <p className="mt-2">忽略自重，跨度 4 m 的简支梁跨中受 12 kN 竖向集中力。求两端竖向反力。</p>
@@ -27,11 +27,11 @@ export function MarkingExample() {
         <Figure kind="beam" />
       </div>
       <div className={styles.inset}>
-        <strong>样例作答</strong>
+        <strong>例题作答</strong>
         <Rich>{"$4R_B=12\\times2$，$R_A+R_B=12$。所以 $R_A=R_B=6$，均向上。"}</Rich>
       </div>
       <div className="flex justify-between items-center mt-5">
-        <strong>示例评分</strong>
+        <strong>例题评分</strong>
         <strong className="accent">9 / 10 分</strong>
       </div>
       {steps.map(([title, points, note]) => (

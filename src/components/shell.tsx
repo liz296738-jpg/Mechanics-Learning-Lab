@@ -27,6 +27,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useStudy } from "@/modules/study/provider";
+import { recallOf, recallPath } from "@/modules/content/recall2027";
 import { stats } from "@/modules/learning";
 
 const studyLinks = [
@@ -36,7 +37,7 @@ const studyLinks = [
   { url: "/practice", label: "专项练习", icon: BookOpenCheck },
   { url: "/papers", label: "历年真题", icon: FileText },
   { url: "/formulas", label: "公式背诵", icon: Layers3 },
-  { url: "/grading", label: "AI 模拟批改", icon: ClipboardPenLine },
+  { url: "/grading", label: "作答自评", icon: ClipboardPenLine },
 ];
 const personalLinks = [
   { url: "/mistakes", label: "错题本", icon: BookMarked },
@@ -44,7 +45,8 @@ const personalLinks = [
   { url: "/records", label: "学习记录", icon: History },
 ];
 const adminLink = { url: "/admin", label: "内容管理", icon: Database };
-const links = [...studyLinks, ...personalLinks, adminLink];
+const internal = process.env.NODE_ENV === "development";
+const links = [...studyLinks, ...personalLinks, ...(internal ? [adminLink] : [])];
 const quickNav = links.filter((l) =>
   ["/", "/analysis", "/course", "/practice", "/mistakes"].includes(l.url),
 );
@@ -85,7 +87,17 @@ function SearchBox({ close }: { close: () => void }) {
   const topics = catalog.topics.filter((t) =>
     [t.title, t.summary, t.body].join("").toLowerCase().includes(key),
   );
-  const matches = questions.filter((q) => q.stem.toLowerCase().includes(key));
+  const showRecall =
+    !!key &&
+    ["2027 年 819 工程力学", "考生回忆重构卷", "回忆版", "2027年", "819_2027"].some((s) =>
+      s.includes(key),
+    );
+  const matches = questions.filter((q) => {
+    const item = recallOf(q.id);
+    return (
+      q.stem.toLowerCase().includes(key) || Boolean(item && (showRecall || item.title.includes(key)))
+    );
+  });
   return (
     <Dialog title="搜索知识点与题目" close={close}>
       <input
@@ -103,6 +115,12 @@ function SearchBox({ close }: { close: () => void }) {
             在公式库中查找<span className="truncate">“{query.trim()}”</span>
           </Link>
         )}
+        {showRecall && (
+          <Link href={recallPath} onClick={close}>
+            <FileText size={17} />
+            2027 年 819 工程力学 · 回忆重构卷
+          </Link>
+        )}
         {topics.map((t) => (
           <Link key={t.id} href={"/topics/" + t.id} onClick={close}>
             <BookOpen size={17} />
@@ -118,7 +136,9 @@ function SearchBox({ close }: { close: () => void }) {
             }}
           >
             <ClipboardList size={17} />
-            <span className="truncate">{q.stem}</span>
+            <span className="truncate">
+              {recallOf(q.id) ? "2027 年 · " + recallOf(q.id)?.title : q.stem}
+            </span>
           </button>
         ))}
         {!topics.length && !matches.length && (
@@ -130,18 +150,26 @@ function SearchBox({ close }: { close: () => void }) {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const path = usePathname();
+  const path = usePathname().replace(/\/$/, "") || "/";
   const [modal, setModal] = useState<"help" | "search" | "user" | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [compact, setCompact] = useState(false);
   const { learning, warning } = useStudy();
   const pending = stats(learning).pending;
-  const key = path.startsWith("/topics/") ? "/course" : path.startsWith("/review/") ? "/practice" : path;
+  const key = path.startsWith("/papers/")
+    ? "/papers"
+    : path.startsWith("/topics/")
+      ? "/course"
+      : path === "/review" || path.startsWith("/review/")
+        ? "/practice"
+        : path;
   const title =
     key !== path
-      ? key === "/course"
-        ? "知识点学习"
-        : "答案解析"
+      ? key === "/papers"
+        ? "2027 年回忆重构卷"
+        : key === "/course"
+          ? "知识点学习"
+          : "答案解析"
       : links.find((l) => l.url === path)?.label;
   const close = () => {
     setModal(null);
@@ -191,7 +219,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="nav-section">个人学习</div>
           {personalLinks.map(navLink)}
           <div className="nav-end">
-            {navLink(adminLink)}
+            {internal && navLink(adminLink)}
             <button
               title="使用帮助"
               onClick={() => {
@@ -235,12 +263,12 @@ export function Shell({ children }: { children: ReactNode }) {
             <button
               className="visitor flex items-center gap-2.5"
               onClick={() => setModal("user")}
-              aria-label="本地访客"
+              aria-label="我的学习"
             >
               <span className="avatar">
                 <GraduationCap size={21} />
               </span>
-              <span>本地访客</span>
+              <span>我的学习</span>
               <ChevronDown size={15} />
             </button>
           </div>
@@ -262,25 +290,25 @@ export function Shell({ children }: { children: ReactNode }) {
         <Dialog title="使用帮助" close={close}>
           <div className="prose-note">
             <p>
-              在课程目录按章节或关键词找知识点。学完可选真题自练或巩固练习。点击“开始练习”会把本节记为已学，交卷后可看解析。真题自评独立保存，在专项练习里可筛选“再练一次”。
+              从课程目录按章节或关键词查找知识点。学完可查看关联真题的考点、原卷题号与分值，再做配套练习。开始配套练习时，本节会记为已学。
             </p>
             <p>填空、简答、计算和作图可在纸上作答，再对照参考解答自评。只有客观题计入正确率。</p>
             <p>
               考情分析按已收录的考试年份统计。点击年份或知识点可查看题号、分值与考法。公式背诵可翻卡自评，使用“只看待复习”集中温习。
             </p>
-            <p>原创内容仍待教师复核。AI 模拟批改仅可本机预览，未接入在线服务。</p>
+            <p>在作答自评中核对解题步骤、公式与单位。对照练习解析时，可回到原题修改思路。</p>
           </div>
         </Dialog>
       )}
       {modal === "user" && (
-        <Dialog title="本地访客" close={close}>
+        <Dialog title="我的学习" close={close}>
           <div className="prose-note">
             <p className="flex items-center gap-2">
               <UserRound size={18} />
               个人学习记录保存在当前浏览器。
             </p>
             <p>
-              清除网站数据或退出隐私窗口会删除记录。此版本没有云端账号与同步功能，请勿在共享设备上填写敏感信息。
+              请在同一设备和浏览器内继续学习。清除网站数据或关闭隐私窗口会删除记录，请勿在共享设备上填写敏感信息。
             </p>
             <Link className="text-link inline-flex items-center gap-2" href="/records" onClick={close}>
               查看学习记录

@@ -141,7 +141,7 @@ export function ContentDesk() {
           导入与审核（{imports.length}）
         </button>
         <button aria-pressed={view === "builtIn"} onClick={() => setView("builtIn")}>
-          内置演示（{catalog.questions.length}）
+          内置练习（{catalog.questions.length}）
         </button>
       </div>
       <div className="stack">
@@ -149,7 +149,7 @@ export function ContentDesk() {
           imports.length ? (
             imports.map((item) => <ItemReview key={item.question.id} item={item} />)
           ) : (
-            <p className="panel item muted">暂无导入记录。可以载入示例，体验审核、试用和撤回。</p>
+            <p className="panel item muted">暂无导入记录。可载入示例查看题目格式。</p>
           )
         ) : (
           catalog.questions.map((q) => (

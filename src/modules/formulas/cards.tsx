@@ -15,7 +15,7 @@ import { assess, currentIndex, navigate, type Move, type Recall } from "./deck";
 import styles from "./deck.module.css";
 
 function Source({ card }: { card: FormulaCard }) {
-  return <small className="muted">讲义第 {card.pages} 页 · 待人工复核</small>;
+  return <small className="muted">讲义第 {card.pages} 页</small>;
 }
 
 function Explanation({ card }: { card: FormulaCard }) {

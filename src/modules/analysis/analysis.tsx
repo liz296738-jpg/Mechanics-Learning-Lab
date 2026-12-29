@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { recallPath } from "../content/recall2027";
 import { Fragment, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CalendarRange, CircleHelp, Info } from "lucide-react";
@@ -48,7 +50,7 @@ function Report({ initial }: { initial?: string }) {
         <div>
           <h1>考情分析</h1>
           <p>
-            {catalog.school.name} · {catalog.course.name}　<span>已收录至 {all.at(-1)} 年</span>
+            {catalog.school.name} · {catalog.course.name}　<span>统计样本截至 {all.at(-1)} 年</span>
           </p>
         </div>
         <div className={styles.filters}>
@@ -104,10 +106,18 @@ function Report({ initial }: { initial?: string }) {
           统计口径
         </button>
       </div>
+      {code === catalog.subject.code && (
+        <div className="text-sm muted">
+          <Link className="text-link" href={recallPath}>
+            2027 年回忆重构卷 ↗
+          </Link>
+          {"　"}填空 3 题、选择 4 题、计算 5 题，单独练习，不计入考情统计。
+        </div>
+      )}
       {!!inferred.length && (
         <label className={styles.alert}>
           <Info size={16} />
-          {inferred.map((p) => p.year + " " + p.section + " 卷").join("、")}年份据索引推定，待核验。
+          {inferred.map((p) => p.year + " " + p.section + " 卷").join("、")}年份据索引推定。
           <span>
             <input type="checkbox" checked={omit} onChange={(e) => setOmit(e.target.checked)} /> 排除此卷
           </span>

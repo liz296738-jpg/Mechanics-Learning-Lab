@@ -51,7 +51,7 @@ function useRecall() {
 }
 
 function setMode(lookup: boolean) {
-  window.history.replaceState(null, "", lookup ? "/formulas?q=" : "/formulas");
+  window.history.replaceState(null, "", window.location.pathname + (lookup ? "?q=" : ""));
 }
 
 export function FormulaTrainer() {

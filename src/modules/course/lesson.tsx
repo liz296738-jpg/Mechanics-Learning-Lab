@@ -10,6 +10,8 @@ import { Drawing } from "@/components/drawing";
 import { lessonDrawing } from "@/modules/content/diagrams";
 import { useStudy } from "@/modules/study/provider";
 import { completeTopic, visitTopic } from "@/modules/learning";
+import { TopicRecall } from "../exams/recall";
+import { recallOf } from "../content/recall2027";
 import { LessonExams } from "../exams/lesson-exams";
 import { relatedExams } from "../exams/related";
 import { Workbook } from "./workbook";
@@ -33,7 +35,7 @@ export function Lesson({ id }: { id: string }) {
   }, [ready, t, learn]);
   if (!t) return <Empty title="未找到知识点" />;
   const chapter = chapters.find((c) => c.id === t.chapterId)!;
-  const ids = questions.filter((q) => q.topicIds.includes(id)).map((q) => q.id);
+  const ids = questions.filter((q) => !recallOf(q.id) && q.topicIds.includes(id)).map((q) => q.id);
   const done = learning.completed.includes(id);
   const next = topics[index + 1];
   const count = relatedExams(t.page).length;
@@ -44,7 +46,7 @@ export function Lesson({ id }: { id: string }) {
       <Back href={"/course#" + chapter.id}>课程目录　/　{chapter.title}</Back>
       <article className="panel article">
         <div className="actions justify-between">
-          <span className="tag">讲义第 {t.page} 页 · 待复核</span>
+          <span className="tag">讲义第 {t.page} 页</span>
           <a className="text-link" href="#topic-practice">
             {count ? count + " 道关联真题" : "配套练习"} <ArrowRight size={16} />
           </a>
@@ -102,8 +104,9 @@ export function Lesson({ id }: { id: string }) {
       <section id="topic-practice" className="panel article mt-5 scroll-mt-5">
         <h2 className="first-title mb-4!">配套练习</h2>
         <LessonExams key={t.id} page={t.page} />
+        <TopicRecall topic={t.id} />
         <h3>巩固练习</h3>
-        <p className="muted text-sm">原创与本机试用题，提交后查看详解并记录练习结果。</p>
+        <p className="muted text-sm">围绕本节知识点练习，提交后查看详解与作答记录。</p>
         <div className="actions mt-7">
           <button className="btn" disabled={!ready || !ids.length} onClick={() => start(ids, id)}>
             开始练习（{ids.length} 题）

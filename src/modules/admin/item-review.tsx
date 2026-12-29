@@ -11,7 +11,7 @@ const labels = {
   pending: "待审核",
   trial: "本机试用中",
   withdrawn: "已撤回",
-  builtIn: "内置演示 · 待复核",
+  builtIn: "内置练习",
 };
 
 export function ItemReview({ item }: { item: LocalItem | { question: Question; status: "builtIn" } }) {
@@ -41,7 +41,8 @@ export function ItemReview({ item }: { item: LocalItem | { question: Question; s
         {q.id} · {questionTypeLabels[q.type]}
       </summary>
       <p className="muted text-sm mb-3">
-        {q.source} · v{q.version} · {difficultyLabels[q.difficulty]} · {q.score} 分 ·{" "}
+        {q.source} · v{q.version} · {difficultyLabels[q.difficulty]} ·{" "}
+        {q.score == null ? "未标分值" : q.score + " 分"} ·{" "}
         {q.aiAssisted === true
           ? "AI 辅助"
           : q.aiAssisted === false

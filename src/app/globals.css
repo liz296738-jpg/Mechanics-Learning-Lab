@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
 @import "./shell.css";
 @import "./dashboard.css";
 @import "./study.css";

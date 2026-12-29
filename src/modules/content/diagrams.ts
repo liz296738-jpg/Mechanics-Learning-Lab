@@ -1,5 +1,6 @@
 import { catalog } from "./demo/catalog";
 import type { Question } from "./schema";
+import recallDrawings from "./recall2027/drawings.json";
 import manifest from "./lessons/diagrams.json";
 
 type Entry = { alt: string; width: number; height: number };
@@ -16,6 +17,7 @@ export function lessonDrawing(page: number | undefined, kind: "concept" | "examp
 
 // Only bundled questions can select paths from the compiled drawing index.
 const questionImages = new Map(catalog.questions.map(({ id }) => [id, lookup(id)]));
+for (const [id, drawing] of Object.entries(recallDrawings)) questionImages.set(id, drawing);
 for (const { id, page } of catalog.topics) {
   questionImages.set("drill-" + id, lessonDrawing(page, "drill"));
 }

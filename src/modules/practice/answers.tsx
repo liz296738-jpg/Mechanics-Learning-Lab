@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { recallOf, recallPath } from "../content/recall2027";
 import { useState } from "react";
 import { Bookmark, Check } from "lucide-react";
 import { useStudy } from "@/modules/study/provider";
@@ -24,11 +26,20 @@ export function Favorite({ id }: { id: string }) {
 }
 
 export function QuestionHeading({ question: q }: { question: Question }) {
+  const recall = recallOf(q.id);
   return (
     <div className="flex items-center justify-between gap-3 mb-5">
-      <div className="flex items-center gap-2 text-sm muted">
+      <div className="flex items-center gap-2 text-sm muted flex-wrap">
         <span className="tag">{questionTypeLabels[q.type]}</span>
-        {difficultyLabels[q.difficulty]} · {q.score} 分
+        {recall ? (
+          <Link href={recallPath} className="text-link">
+            2027 回忆重构卷 · {recall.number}
+          </Link>
+        ) : (
+          <>
+            {difficultyLabels[q.difficulty]} · {q.score} 分
+          </>
+        )}
       </div>
       <Favorite id={q.id} />
     </div>

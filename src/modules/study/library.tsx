@@ -1,4 +1,6 @@
 "use client";
+
+import { reviewHref } from "@/modules/practice/review-link";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Bookmark, BookMarked, RefreshCcw } from "lucide-react";
@@ -100,7 +102,7 @@ export function Library({ mode }: { mode: "mistakes" | "favorites" }) {
                     </button>
                   )}
                   {last && (
-                    <Link className="text-link" href={"/review/" + last.id}>
+                    <Link className="text-link" href={reviewHref(last.id)}>
                       上次解析
                     </Link>
                   )}

@@ -41,7 +41,7 @@ export function Method({ close }: { close: () => void }) {
       <div className={styles.method}>
         <h3>哪些题目参与统计？</h3>
         <p>
-          数据来自《历年真题逐题详解》的题目索引和详解索引，按卷次与原题号匹配题面和解析，逐卷对照试卷清单核对题数和总分。页码指汇编扫描页，题图跨页时另列。参考解答仍待人工复核。
+          数据来自《历年真题逐题详解》的题目索引和详解索引，按卷次与原题号匹配题面和解析，逐卷对照试卷清单核对题数和总分。页码指汇编扫描页，题图跨页时另列。历史频率仅供复习参考，不能用于预测下一次考试。
         </p>
         <h3>如何理解“近 5 年”？</h3>
         <p>
@@ -200,7 +200,7 @@ export function Breakdown({
                       {q.detail}
                       {q.note && (
                         <details className={styles.correction}>
-                          <summary>校对备注</summary>
+                          <summary>原卷说明</summary>
                           {q.note}
                         </details>
                       )}

@@ -1,6 +1,7 @@
 """在已启动的网站上运行。每种屏幕使用独立的临时浏览器环境。"""
 
 import os
+import re
 
 from playwright.sync_api import Browser, Page, expect, sync_playwright
 
@@ -55,13 +56,13 @@ def exercise(browser: Browser, width: int, height: int) -> None:
     button("收藏").click()
     expect(button("已收藏")).to_have_attribute("aria-pressed", "true")
     main.get_by_role("link", name="查看错题本").click()
-    expect(page).to_have_url(BASE_URL + "/mistakes")
+    expect(page).to_have_url(re.compile(re.escape(BASE_URL) + r"/mistakes/?$"))
     button("重新练习").click()
     answer("垂直斜面向外", "回答正确")
     expect(main.get_by_text("已掌握", exact=True)).to_be_visible()
 
     main.get_by_role("link", name="完成练习").click()
-    records = main.locator('a[href^="/review/"]')
+    records = main.locator('a[href^="/review?id="], a[href^="/review/?id="]')
     expect(records).to_have_count(2)
     page.reload(wait_until="networkidle")
     expect(records).to_have_count(2)

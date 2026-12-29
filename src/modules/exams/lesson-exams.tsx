@@ -35,7 +35,7 @@ export function LessonExams({ page }: { page?: number }) {
         <p className="text-sm muted">
           {available
             ? "先作答再核对详解。自评独立保存，不计入客观正确率。"
-            : "当前显示考点和原卷位置。本机导入详解后可逐题自练。"}
+            : "点击题号查看对应试卷的考点与分值。下方可做配套练习。"}
         </p>
         {shown.map((q, i) => {
           const body = (
@@ -47,8 +47,8 @@ export function LessonExams({ page }: { page?: number }) {
                 </b>
                 <small>
                   {q.paper.code} {q.paper.code !== catalog.subject.code ? "历史对照 · " : " · "}
-                  {q.paper.inferred && "年份待核 · "}
-                  {q.note && "有校对备注 · "}
+                  {q.paper.inferred && "年份据索引推定 · "}
+                  {q.note && "附原卷说明 · "}
                   {q.detail}
                 </small>
               </div>

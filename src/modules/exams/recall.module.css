@@ -1,0 +1,251 @@
+.link,
+.cover,
+.progress,
+.sectionHeader,
+.row,
+.tools,
+.topic button,
+.action,
+.last,
+.title a,
+.counts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.link {
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid #cde6df;
+  background: linear-gradient(106deg, #f6fcfa, #e9f7f3);
+  color: var(--deep);
+}
+.link:hover {
+  border-color: var(--teal);
+  background: var(--pale);
+}
+.linkText,
+.title {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.linkText small,
+.cover p,
+.last,
+.title a,
+.sectionHeader small {
+  color: #526d73;
+  font-size: 14px;
+  font-weight: 400;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  color: #087e73;
+  background: #d9f2eb;
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+.action {
+  margin-left: auto;
+  gap: 4px;
+  font-size: 14px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.page {
+  max-width: 1040px;
+  margin: auto;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cover {
+  padding: clamp(20px, 3vw, 36px);
+  background:
+    radial-gradient(#087e7314 1px, transparent 1px) 0 0 / 17px 17px,
+    linear-gradient(106deg, #f8fdfc, #e0f3ee);
+  border: 1px solid #cde6df;
+  border-radius: 18px;
+  align-items: center;
+  gap: 30px;
+  justify-content: space-between;
+}
+.eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+}
+.cover h1 {
+  font-size: clamp(24px, 2.35vw, 34px);
+  margin: 10px 0 16px;
+  letter-spacing: 0.01em;
+}
+.counts {
+  gap: 18px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #3c5b60;
+}
+.counts span + span {
+  border-left: 1px solid #bfd6d2;
+  padding-left: 18px;
+}
+.counts b {
+  font-size: 17px;
+  color: var(--deep);
+  margin-left: 3px;
+}
+.cover p {
+  max-width: 540px;
+  line-height: 1.85;
+}
+.progress {
+  width: 29%;
+  min-width: 222px;
+  background: #ffffffee;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 20px;
+  border: 1px solid #d7ebe5;
+  border-radius: 13px;
+}
+.progress b {
+  font-size: 16px;
+}
+.progress span {
+  color: var(--teal);
+  font-size: 14px;
+}
+.progress button,
+.progress a {
+  font-size: 14px;
+  min-height: 34px;
+}
+.section {
+  padding: 6px clamp(16px, 2vw, 28px);
+}
+.sectionHeader {
+  justify-content: space-between;
+  min-height: 65px;
+}
+.sectionHeader small {
+  padding-left: 8px;
+}
+.row,
+.topic button {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.title button {
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 600;
+  min-height: 30px;
+}
+.title button:hover,
+.title a:hover,
+.last:hover,
+.topic button:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+.title a,
+.last {
+  gap: 5px;
+  font-size: 13px;
+}
+.num {
+  color: var(--teal);
+  min-width: 42px;
+  align-self: flex-start;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.tools {
+  margin-left: auto;
+  flex-shrink: 0;
+  gap: 20px;
+}
+.tools button,
+.sectionHeader button,
+.last {
+  min-height: 40px;
+}
+.topic {
+  margin: 20px 0;
+}
+.topic button {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 15px;
+}
+.topic > a {
+  margin-bottom: 9px;
+}
+@media (max-width: 860px) {
+  .cover {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .progress {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+  .cover p {
+    max-width: none;
+  }
+}
+@media (max-width: 590px) {
+  .link {
+    padding: 15px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .linkText {
+    width: 100%;
+  }
+  .icon {
+    display: none;
+  }
+  .action {
+    margin: 0;
+  }
+  .tools {
+    gap: 8px;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+  }
+  .last {
+    min-height: 26px;
+  }
+  .num {
+    min-width: 27px;
+    font-size: 13px;
+  }
+  .row {
+    gap: 7px;
+  }
+  .counts {
+    gap: 10px;
+  }
+  .counts span + span {
+    padding-left: 10px;
+  }
+  .title button {
+    font-size: 15px;
+  }
+  .cover .description :global(.btn) {
+    font-size: 14px;
+    padding: 9px 10px;
+  }
+}

@@ -26,6 +26,8 @@ import { stats } from "@/modules/learning";
 import { ChapterIcon } from "./chapter-icon";
 import { Progress } from "@/components/ui";
 import { AnswerForm } from "@/modules/practice/answers";
+import { RecallLink } from "../exams/recall";
+import { recallOf } from "../content/recall2027";
 import { questionTypeLabels } from "@/modules/content";
 
 function Metric({
@@ -62,7 +64,7 @@ function Metric({
 function QuickQuestion() {
   const { catalog } = useStudy();
   const [index, setIndex] = useState(0);
-  const choices = catalog.questions.filter((q) => q.options.length && !q.figure);
+  const choices = catalog.questions.filter((q) => q.options.length && !q.figure && !recallOf(q.id));
   const q = choices[index];
   return (
     <section className="panel quick">
@@ -79,7 +81,7 @@ function QuickQuestion() {
       <div className="flex gap-2 items-center mb-3 text-xs">
         <span className="tag">{questionTypeLabels[q.type]}</span>
         <span className="muted">
-          {catalog.topics.find((t) => t.id === q.topicIds[0])?.title} · 原创演示
+          {catalog.topics.find((t) => t.id === q.topicIds[0])?.title} · 原创练习
         </span>
       </div>
       <AnswerForm question={q} key={q.id} small />
@@ -152,11 +154,12 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
         <Link href="/grading">
           <ClipboardPenLine />
           <span>
-            AI 模拟批改<small>预览批改流程</small>
+            作答自评<small>对照解析检查步骤</small>
           </span>
           <ChevronRight />
         </Link>
       </nav>
+      <RecallLink compact />
       <section className="panel metrics" aria-label="学习概览">
         <Metric
           icon={BookOpen}
@@ -203,7 +206,7 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
               <ChevronRight size={16} />
             </Link>
           </div>
-          {chapters.slice(0, 4).map((c) => {
+          {chapters.slice(0, 6).map((c) => {
             const lessons = topics.filter((t) => t.chapterId === c.id);
             const n = lessons.filter((t) => learning.completed.includes(t.id)).length;
             const count = questions.filter((q) => lessons.some((t) => q.topicIds.includes(t.id))).length;
@@ -239,9 +242,9 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
         </section>
         <QuickQuestion />
       </div>
-      <div className="demo-foot">
+      <div className="study-foot">
         <CircleCheckBig size={14} />
-        本地演示 · 学习记录仅保存在当前浏览器，教学内容待人工复核
+        学习记录保存在当前浏览器，请在此设备上继续学习。
       </div>
     </div>
   );

@@ -49,7 +49,7 @@ export const questionSchema = z
     topicIds: z.array(identifier).min(1).max(20).refine(unique, "关联的知识点不能重复"),
     type: questionType,
     difficulty,
-    score: z.number().positive().max(1000).multipleOf(0.01, "分值最多保留两位小数"),
+    score: z.number().positive().max(1000).multipleOf(0.01, "分值最多保留两位小数").nullable(),
     stem: text(4000),
     figure: figure.optional(),
     options: z.array(text(500)).max(8).refine(unique, "选项不能重复"),
@@ -57,7 +57,11 @@ export const questionSchema = z
     explanation: text(8000),
     source: text(300),
   })
-  .superRefine(({ type, options, answer }, ctx) => {
+  .superRefine(({ id, score, type, options, answer }, ctx) => {
+    // The supplied reconstruction omits scores. Preserve the numeric requirement for ordinary imports.
+    if (score === null && !/^recall-2027-(fill-[1-3]|choice-[1-4]|calc-[1-5])$/.test(id)) {
+      ctx.addIssue({ code: "custom", path: ["score"], message: "练习题分值不能为空" });
+    }
     const error = (field: "options" | "answer", message: string) =>
       ctx.addIssue({ code: "custom", path: [field], message });
     if (type === "single" || type === "multiple" || type === "boolean") {

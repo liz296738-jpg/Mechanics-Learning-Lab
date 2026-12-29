@@ -1,14 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookMarked, Check, RefreshCcw, X } from "lucide-react";
 import { Back, Empty, Loading } from "@/components/ui";
+import { SolutionDiagram } from "@/modules/exams/solution-diagram";
+import { recallOf, recallPath, recallPDF } from "@/modules/content/recall2027";
 import { Rich } from "@/components/markdown";
 import { useStudy } from "@/modules/study/provider";
 import { addMistake, isObjective, rate } from "@/modules/learning";
 import { QuestionBody, QuestionHeading } from "./answers";
 
-export function Review({ id }: { id: string }) {
+export function ReviewById() {
+  const ids = useSearchParams().getAll("id");
+  return <Review id={ids.length === 1 ? ids[0] : ""} />;
+}
+
+function Review({ id }: { id: string }) {
   const { learning, questions, catalog, imports, run, learn, ready, start } = useStudy();
   if (!ready) return <Loading />;
   const a = learning.attempts.find((row) => row.id === id);
@@ -28,6 +36,7 @@ export function Review({ id }: { id: string }) {
   const inRun = run && run.submitted.at(-1) === id;
   const next = inRun && run.submitted.length < run.ids.length;
   const objective = isObjective(q);
+  const recall = recallOf(q.id);
   return (
     <div className="reading">
       <Back href="/records">学习记录</Back>
@@ -83,6 +92,7 @@ export function Review({ id }: { id: string }) {
             <Rich>{q.answer.join("、")}</Rich>
           </div>
         </div>
+        <SolutionDiagram id={q.id} />
         <Rich>{q.explanation}</Rich>
         {!objective && result === null && (
           <div className="actions mt-4">
@@ -106,12 +116,26 @@ export function Review({ id }: { id: string }) {
             ))}
           {active && (
             <Link className="text-link" href={"/grading?attempt=" + encodeURIComponent(a.id)}>
-              AI 模拟批改预览 ↗
+              作答自评 ↗
             </Link>
           )}
         </div>
         <p className="muted text-xs mt-4">
-          {q.source} · v{q.version}
+          {q.source}
+          {recall && (
+            <>
+              {" "}
+              · 本站参考解析　
+              <a
+                className="text-link"
+                href={recallPDF + "#page=" + recall.page}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                查看题目 PDF ↗
+              </a>
+            </>
+          )}
           {!active && " · 已撤回，仅保留历史解析"}
         </p>
         <div className="rule" />
@@ -122,7 +146,16 @@ export function Review({ id }: { id: string }) {
               <ArrowRight size={17} />
             </Link>
           ) : (
-            <Link className="btn" href={inRun ? "/records" : "/practice"}>
+            <Link
+              className="btn"
+              href={
+                recall && inRun && run.ids.every((id) => recallOf(id))
+                  ? recallPath
+                  : inRun
+                    ? "/records"
+                    : "/practice"
+              }
+            >
               {inRun ? "完成练习" : "更多练习"}
               <ArrowRight size={17} />
             </Link>

@@ -127,7 +127,7 @@ function Question({ q, close }: { q: Occurrence; close: () => void }) {
         <section ref={solution} className={styles.solution}>
           <div className={styles.conclusion}>
             <h3>
-              参考结论 <span>教学参考 · 待复核</span>
+              参考结论 <span>解题参考</span>
             </h3>
             <Rich>{data.answer}</Rich>
           </div>
@@ -215,9 +215,9 @@ export function ExamReader({ rows, start, close }: ReaderProps) {
             <h2>
               {paperLabel(q.paper)} · {q.paper.code} {q.paper.title.replace(/ [AB] 卷$/, "")}
             </h2>
-            <small>真题自练 · 参考解答待复核</small>
+            <small>真题自练 · 分步解析</small>
           </div>
-          <button className="icon-btn" aria-label="关闭真题预览" onClick={close}>
+          <button className="icon-btn" aria-label="关闭真题自练" onClick={close}>
             <X size={21} />
           </button>
         </header>

@@ -1,5 +1,7 @@
 "use client";
 
+import { RecallLink } from "@/modules/exams/recall";
+import { recallGroups } from "@/modules/content/recall2027";
 import { useState } from "react";
 import Link from "next/link";
 import { FileText, ChartNoAxesCombined } from "lucide-react";
@@ -20,6 +22,10 @@ export default function Papers() {
   const [kind, setKind] = useState("");
   const [reader, setReader] = useState<Occurrence[]>([]);
   const available = usePreviewAvailable();
+  const hasRecall =
+    (!year || year === "y2027") &&
+    (!code || code === subject.code) &&
+    (!kind || recallGroups.some((g) => g.label === kind));
   const kinds = [...new Set(papers.flatMap((p) => Object.keys(p.counts)))];
   const rows = byYear(papers, year).filter(
     (p) => (!code || code === p.code) && (!kind || p.counts[kind] > 0),
@@ -47,7 +53,10 @@ export default function Papers() {
             label="年份"
             value={year}
             onChange={setYear}
-            options={yearOptions(papers, "全部年份")}
+            options={Object.assign(
+              { "": "全部年份", y2027: "2027 年 · 回忆重构" },
+              yearOptions(papers, "全部年份"),
+            )}
           />
           <Select
             label="包含题型"
@@ -56,20 +65,27 @@ export default function Papers() {
             options={{ "": "全部题型", ...Object.fromEntries(kinds.map((k) => [k, k + "题"])) }}
           />
         </div>
-        <p className="muted text-sm">
-          共 {rows.length} 份试卷，{rows.reduce((n, p) => n + (kind ? p.counts[kind] : p.total), 0)}{" "}
-          道题。
-          {available
-            ? "先独立作答，再查看分步详解。真题自评与正式成绩分开。"
-            : "题面与解析待复核和授权，当前仅展示逐题索引。"}
-        </p>
+        {year !== "y2027" && (
+          <p className="muted text-sm">
+            历年索引共 {rows.length} 份试卷，
+            {rows.reduce((n, p) => n + (kind ? p.counts[kind] : p.total), 0)} 道题。
+            {available
+              ? "先独立作答，再查看分步详解。真题自评与正式成绩分开。"
+              : "可按卷查阅题号、考点与分值。索引不含原卷题面和解答。"}
+          </p>
+        )}
       </section>
-      {!rows.length ? (
+      {hasRecall && (
+        <div className="mb-5">
+          <RecallLink />
+        </div>
+      )}
+      {!rows.length && !hasRecall ? (
         <Empty
           title="未收录符合条件的试卷"
           text="可以调整科目、年份或题型。"
           href="/practice"
-          action="练习原创题"
+          action="前往专项练习"
         />
       ) : (
         <div className="papers">
@@ -79,7 +95,9 @@ export default function Papers() {
                 <span className="tile">
                   <FileText size={22} />
                 </span>
-                <span className="tag">待核验</span>
+                <span className="tag">
+                  {p.inferred ? "年份据索引推定" : p.code === subject.code ? "试卷索引" : "历史对照"}
+                </span>
               </div>
               <h2>
                 {p.year} 年 · {p.code} {p.title}

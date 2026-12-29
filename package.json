@@ -1,6 +1,6 @@
 {
   "name": "mechanics-platform",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "engines": {
@@ -9,6 +9,9 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
+    "build:static": "node scripts/build-static.mjs && pnpm verify:static",
+    "verify:static": "node scripts/verify-static.mjs",
+    "preview:static": "node scripts/preview-static.mjs",
     "start": "next start",
     "lint": "eslint src tests",
     "format": "prettier --write src tests/*.ts next.config.ts eslint.config.mjs postcss.config.mjs",

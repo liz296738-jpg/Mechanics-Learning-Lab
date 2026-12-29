@@ -6,8 +6,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "力学研习室", template: "%s · 力学研习室" },
-  description: "按知识点学习工程力学，完成配套练习和错题订正。",
-  robots: { index: false, follow: false },
+  description:
+    "面向西南科技大学 819 工程力学备考，查阅历年考情与真题索引，学习理论力学和材料力学，完成专项练习、公式复习与错题订正。",
+  applicationName: "力学研习室",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

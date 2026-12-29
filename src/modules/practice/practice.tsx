@@ -9,7 +9,7 @@ import { useStudy } from "@/modules/study/provider";
 import { difficultyLabels, questionTypeLabels } from "@/modules/content";
 import { filterQuestions, shuffle, type PracticeFilter } from "@/modules/learning";
 import { AnswerForm, QuestionHeading } from "./answers";
-import { yearOptions, byYear } from "@/modules/content/papers";
+import { recallOf, recallPath } from "@/modules/content/recall2027";
 import { usePreviewAvailable } from "../exams/use-preview";
 import { ExamSetup } from "../exams/setup";
 
@@ -18,7 +18,7 @@ const labels = (list: { id: string; title: string }[]) =>
 
 function Setup() {
   const {
-    catalog: { topics, chapters, papers },
+    catalog: { topics, chapters },
     learning,
     run,
     start,
@@ -29,7 +29,7 @@ function Setup() {
   const [type, setType] = useState("");
   const [level, setLevel] = useState("");
   const [status, setStatus] = useState("");
-  const [year, setYear] = useState("");
+  const [source, setSource] = useState("");
   const [random, setRandom] = useState(false);
   const [exam, setExam] = useState(false);
   const available = usePreviewAvailable();
@@ -39,7 +39,9 @@ function Setup() {
     type,
     difficulty: level,
     status: (status || undefined) as PracticeFilter["status"],
-    questionIds: year ? byYear(papers, year).flatMap((p) => p.questionIds) : undefined,
+    questionIds: source
+      ? questions.filter((q) => Boolean(recallOf(q.id)) === (source === "recall")).map((q) => q.id)
+      : undefined,
   });
   return (
     <div className="reading">
@@ -105,15 +107,18 @@ function Setup() {
                 favorite: "已收藏",
               }}
             />
-            {!available && (
-              <Select
-                label="考试年份"
-                value={year}
-                onChange={setYear}
-                options={yearOptions(papers, "不限（含原创题）")}
-              />
-            )}
+            <Select
+              label="题目来源"
+              value={source}
+              onChange={setSource}
+              options={{ "": "全部来源", practice: "巩固练习", recall: "2027 年回忆重构卷" }}
+            />
           </div>
+          {source === "recall" && (
+            <Link className="text-link mt-3" href={recallPath}>
+              查看 2027 年回忆重构卷与配套解析 ↗
+            </Link>
+          )}
           <h2>练习顺序</h2>
           <div className="actions">
             <button className="btn secondary" aria-pressed={!random} onClick={() => setRandom(false)}>
@@ -127,11 +132,9 @@ function Setup() {
           </div>
           <div className="rule" />
           <p className="muted">
-            {year && !byYear(papers, year).some((p) => p.questionIds.length)
-              ? "该年份仅有试卷索引，暂无已核验可练习的真题。"
-              : matches.length
-                ? "原创与本机试用题。主观题提交后自行评价。"
-                : "没有符合条件的题目，试试调整筛选范围。"}
+            {matches.length
+              ? "客观题自动判分，主观题可对照解析自评。"
+              : "没有符合条件的题目，试试调整筛选范围。"}
           </p>
           <button
             className="btn mt-5"
@@ -185,7 +188,7 @@ export function Practice() {
       <section className="panel article">
         <QuestionHeading question={q} />
         <AnswerForm question={q} runId={runId} key={runId + q.id} />
-        <p className="muted text-xs mt-5">{q.source} · 仅供本机试用</p>
+        <p className="muted text-xs mt-5">{q.source}</p>
       </section>
     </div>
   );

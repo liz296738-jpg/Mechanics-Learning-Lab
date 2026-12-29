@@ -78,6 +78,6 @@ export const exercises: Question[] = lessons.map(
     options: [],
     answer: [answer],
     explanation,
-    source: "原创配套练习 · 对应讲义第 " + page + " 页 · 待人工复核",
+    source: "原创配套练习 · 对应讲义第 " + page + " 页",
   }),
 );

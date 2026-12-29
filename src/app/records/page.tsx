@@ -1,10 +1,13 @@
 "use client";
 
+import { reviewHref } from "@/modules/practice/review-link";
+
 import Link from "next/link";
 import { ArrowRight, History } from "lucide-react";
 import { Empty, Loading, PageHeading } from "@/components/ui";
 import { Rich } from "@/components/markdown";
 import { useStudy } from "@/modules/study/provider";
+import { TransferProgress } from "@/modules/study/transfer";
 import { stats } from "@/modules/learning";
 
 export default function Records() {
@@ -78,7 +81,7 @@ export default function Records() {
           {[...learning.attempts].reverse().map((a) => {
             const result = a.correct ?? a.selfRated;
             return (
-              <Link className="panel item record" key={a.id} href={"/review/" + a.id}>
+              <Link className="panel item record" key={a.id} href={reviewHref(a.id)}>
                 <div className="min-w-0">
                   <Rich>{questions.get(a.questionId)?.stem ?? "题目版本不可用"}</Rich>
                   <small className="muted">
@@ -95,6 +98,7 @@ export default function Records() {
           })}
         </div>
       )}
+      <TransferProgress />
     </>
   );
 }

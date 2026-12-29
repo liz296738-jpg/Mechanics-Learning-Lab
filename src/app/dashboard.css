@@ -180,7 +180,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1.53fr) minmax(336px, 1fr);
   gap: 22px;
-  align-items: start;
 }
 .home-columns .panel {
   padding: 23px 25px 8px;
@@ -304,7 +303,43 @@
   margin-top: 18px;
   min-height: 42px;
 }
-.demo-foot {
+@media (width > 800px) {
+  .home-columns .panel,
+  .quick .mini-form {
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter-preview {
+    flex: 1 0 auto;
+    min-height: 96px;
+  }
+  .chapter-text h3 span {
+    display: inline-block;
+    min-width: 2em;
+  }
+  .quick .mini-form {
+    flex: 1 0 auto;
+    gap: 12px;
+  }
+  .quick .drawing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 2 0 auto;
+    margin: 0;
+  }
+  .quick .options {
+    flex: 1 0 auto;
+    grid-auto-rows: 1fr;
+    margin-top: 0;
+  }
+  .quick .mini-form > .muted {
+    margin-top: 0;
+  }
+  .quick .submit {
+    margin-top: 4px;
+  }
+}
+.study-foot {
   display: flex;
   justify-content: center;
   gap: 7px;
@@ -355,6 +390,9 @@
   .home-columns {
     grid-template-columns: 1fr;
     gap: 15px;
+  }
+  .chapter-preview:nth-of-type(n + 5) {
+    display: none;
   }
   .home {
     gap: 15px;
@@ -483,7 +521,7 @@
   .chapter-progress {
     display: none;
   }
-  .demo-foot {
+  .study-foot {
     padding: 0 10px;
     font-size: 11px;
   }

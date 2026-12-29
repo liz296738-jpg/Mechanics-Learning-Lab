@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="180" viewBox="0 0 480 180">
+ <defs>
+ <marker id="arr" viewBox="0 0 10 8" refX="9" refY="4" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path d="M0 0L10 4L0 8L2 4Z" fill="#df7c39"/></marker>
+ <marker id="tip" viewBox="0 0 10 8" refX="9" refY="4" orient="auto-start-reverse" markerWidth="6" markerHeight="6"><path d="M0 0L10 4L0 8L2 4Z" fill="#214654"/></marker>
+ <style>text{font-family:Georgia,serif;fill:#214654;text-anchor:middle;font-size:18px;font-style:italic}.s{fill:#d8f2ec;stroke:#214654;stroke-width:2}.axes{fill:none;stroke:#65828b;stroke-width:1;stroke-dasharray:10 4 2 4}.size{fill:none;stroke:#214654;stroke-width:1.3;marker-end:url(#tip)}.f{fill:none;stroke:#df7c39;stroke-width:2.7;marker-end:url(#arr)}.txt{font-style:normal;font-family:'Microsoft YaHei',sans-serif;font-size:15px}</style>
+ </defs>
+<path class="s" d="M153 49H235V131H153Z"/><path class="f" d="M153 90H101"/><path class="f" d="M235 90H287"/><path class="f" d="M194 49V9"/><path class="f" d="M194 131V171"/><text x="81" y="96">σ₁</text><text x="308" y="96">σ₁</text><text x="218" y="25">σ₂</text><text x="218" y="164">σ₂</text><text x="400" y="78">σ₁ = σ₂</text><text x="400" y="112">σ₃ = 0</text>
+</svg>

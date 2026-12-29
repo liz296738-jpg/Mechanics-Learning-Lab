@@ -1,4 +1,4 @@
-"""考试统计、公式卡与本机批改预览，使用独立浏览器上下文。"""
+"""考试统计、公式卡与本机作答自评，使用独立浏览器上下文。"""
 import re
 from urllib.parse import urlparse
 from playwright.sync_api import expect, sync_playwright
@@ -106,29 +106,33 @@ def verify(browser, width):
     expect(annual.locator("tbody tr")).to_have_count(19)
     page.keyboard.press("Escape")
     goto("/grading")
-    expect(main.get_by_label("个人 API 密钥")).to_be_disabled()
+    expect(main.get_by_label("个人 API 密钥")).to_have_count(0)
     pick("选择题目", "")
     main.get_by_label("题干", exact=True).fill("计算水平梁的支座反力。")
-    main.get_by_label("我的作答").fill("仅用于预览，不写入历史。")
-    button("预览提交内容").click()
-    expect(button("提交批改（未开放）")).to_be_disabled()
-    expect(main).to_contain_text("仅用于预览")
-    main.get_by_text("逐步评分样例", exact=False).last.click()
+    main.get_by_label("我的作答").fill("自评草稿，不写入历史。")
+    button("开始自评").click()
+    expect(main.get_by_role("heading", name="核对解题过程")).to_be_visible()
+    main.get_by_role("checkbox",name=re.compile("题意与已知条件")).check()
+    expect(main).to_contain_text("已核对 1 / 4")
+    button("重新核对").click()
+    expect(main).to_contain_text("已核对 0 / 4")
+    expect(main).to_contain_text("自评草稿")
+    main.get_by_text("分步评分示范", exact=False).last.click()
     expect(main.get_by_text("9 / 10 分", exact=True)).to_be_visible()
-    assert "仅用于预览" not in page.evaluate("JSON.stringify(localStorage)")
+    assert "自评草稿" not in page.evaluate("JSON.stringify(localStorage)")
     goto("/practice")
     pick("题型", "calculation")
     main.get_by_role("button", name=re.compile("开始练习")).click()
     main.locator("textarea").fill("先隔离左段，取拉为正。")
     button("提交并查看解析").click()
-    main.get_by_role("link", name=re.compile("AI 模拟批改预览")).click()
+    main.get_by_role("link", name=re.compile("作答自评")).click()
     expect(main.get_by_label("我的作答")).to_have_value("先隔离左段，取拉为正。")
     expect(main).to_contain_text("来自学习记录")
     check_width(page)
     assert not errors, errors
     assert not remote, remote
     page.close()
-    print(f"{width}px 考情图表与分卷、公式背诵、批改预览、本机数据和外发检查通过", flush=True)
+    print(f"{width}px 考情图表与分卷、公式背诵、作答自评、本机数据和外发检查通过", flush=True)
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import type { Occurrence } from "../analysis/model";
 import type { Preview } from "./schema";
 
 async function read<T>(search: string, signal: AbortSignal): Promise<T> {
+  if (process.env.NODE_ENV !== "development") throw new Error("本机题库未启用");
   const response = await fetch("/api/exam-preview" + search, {
     signal,
     headers: { "X-Exam-Preview": "1" },
@@ -37,6 +38,7 @@ export function usePreview(q: Occurrence) {
   const key = String(q.paper.year) + (q.paper.section ?? "");
   const search = "?paper=" + key + "&item=" + q.ordinal;
   useEffect(() => {
+    if (process.env.NODE_ENV !== "development") return;
     const abort = new AbortController();
     read<Preview>(search, abort.signal)
       .then((item) => {

@@ -1,12 +1,16 @@
 "use client";
 
+import { reviewHref } from "@/modules/practice/review-link";
+
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Eye, LockKeyhole, ShieldCheck, Undo2 } from "lucide-react";
+import { Eye, ListChecks, ShieldCheck, Undo2 } from "lucide-react";
 import { Back, Empty, Loading, PageHeading, Select } from "@/components/ui";
 import { Rich } from "@/components/markdown";
 import { useStudy } from "@/modules/study/provider";
 import { questionTypeLabels, type Question } from "@/modules/content";
+import { SolutionDiagram } from "../exams/solution-diagram";
+import { recallOf } from "../content/recall2027";
 import { QuestionBody } from "@/modules/practice/answers";
 import { questionDrawing } from "@/modules/content/diagrams";
 import { fromAttempt, looksSensitive, previewPayload } from "./preview";
@@ -44,11 +48,11 @@ export function Grading() {
 
   return (
     <div className={styles.page}>
-      {record && <Back href={"/review/" + id}>返回本题解析</Back>}
-      <PageHeading title="AI 模拟老师批改" subtitle="整理作答过程，核对提交内容，查看逐步评分样例。">
+      {record && id && <Back href={reviewHref(id)}>返回本题解析</Back>}
+      <PageHeading title="作答自评" subtitle="写下解题过程，逐项核对思路和结果。">
         <span className="tag gap-1.5">
           <ShieldCheck size={15} />
-          本机预览 · 无调用费用
+          作答仅在当前页面处理
         </span>
       </PageHeading>
       <div className={styles.layout}>
@@ -67,7 +71,7 @@ export function Grading() {
                 ["", "自行输入题干"],
                 ...questions.map((q, i) => [
                   q.id,
-                  `${i + 1}. ${questionTypeLabels[q.type]} · ${catalog.topics.find((t) => t.id === q.topicIds[0])?.title ?? q.id}`,
+                  `${i + 1}. ${questionTypeLabels[q.type]} · ${recallOf(q.id) ? "2027 回忆卷 · " + recallOf(q.id)?.title : (catalog.topics.find((t) => t.id === q.topicIds[0])?.title ?? q.id)}`,
                 ]),
               ])}
             />
@@ -79,29 +83,55 @@ export function Grading() {
           />
         </section>
         <aside className="grid gap-5 content-start min-w-0">
-          <section className={"panel " + styles.card}>
-            <h2 className="flex items-center gap-2">
-              <LockKeyhole size={18} className="accent" />
-              服务设置
-            </h2>
-            <div className="flex justify-between items-center mt-5 mb-4">
-              <strong>DeepSeek</strong>
-              <span className="tag">默认服务 · 未接入</span>
-            </div>
-            <label className="field">
-              个人 API 密钥
-              <input disabled autoComplete="off" value="" readOnly placeholder="预览阶段禁止输入密钥" />
-            </label>
-            <p className="muted text-sm mt-3">
-              未来由学生自备 API 密钥，费用由学生个人账户承担。平台不提供共享密钥，不代付调用费用。
-            </p>
-          </section>
+          <Checklist key={record ? id : choice} />
           <section className={"panel " + styles.card}>
             <MarkingExample />
           </section>
         </aside>
       </div>
     </div>
+  );
+}
+
+const checks = [
+  ["题意与已知条件", "明确研究对象，标出已知量和待求量。"],
+  ["力学模型与方向", "核对约束、荷载、坐标和正负号。"],
+  ["公式与适用条件", "检查方程与边界条件，确认公式适用。"],
+  ["计算与结论", "复算关键数值，核对单位、方向和量级。"],
+];
+
+function Checklist() {
+  const [done, setDone] = useState<string[]>([]);
+  return (
+    <section className={"panel " + styles.card}>
+      <h2 className="flex items-center gap-2">
+        <ListChecks size={19} className="accent" />
+        解题检查表
+        <span className="tag ml-auto" aria-live="polite">
+          已核对 {done.length} / {checks.length}
+        </span>
+      </h2>
+      {checks.map(([label, note]) => (
+        <label className={styles.check} key={label}>
+          <input
+            type="checkbox"
+            checked={done.includes(label)}
+            onChange={() =>
+              setDone((list) =>
+                list.includes(label) ? list.filter((item) => item !== label) : [...list, label],
+              )
+            }
+          />
+          <span>
+            <strong>{label}</strong>
+            <small>{note}</small>
+          </span>
+        </label>
+      ))}
+      <button className="text-link" disabled={!done.length} onClick={() => setDone([])}>
+        重新核对
+      </button>
+    </section>
   );
 }
 
@@ -119,31 +149,31 @@ function Editor({ question, saved }: { question?: Question; saved?: string }) {
 
   const draft = previewPayload(question ?? { stem, options: [] }, answer);
   const sensitive = question && [question.stem, ...question.options].some(looksSensitive);
-  if (sensitive) return <p className="notice mt-4">题面可能含有密钥，无法预览。请先检查原题。</p>;
+  if (sensitive) return <p className="notice mt-4">题面可能含有密钥，请检查原题。</p>;
 
   if (checking && draft)
     return (
       <div className="mt-5" aria-live="polite">
-        <h2>核对拟发送内容</h2>
+        <h2>核对解题过程</h2>
         <p className="muted text-sm mt-2 mb-4">
-          以下文字仅在本机显示。未来只拟发送题面、选项和本次作答，不含图像、参考解答、用户信息或其他学习记录。
+          按检查表逐项核对，有遗漏时可返回修改。本页自评不计入练习成绩。
         </p>
         <div className={styles.inset}>
           <h3>题面</h3>
-          <p>{[draft.stem, ...draft.options].join("\n")}</p>
+          {question ? <QuestionBody question={question} /> : <p>{draft.stem}</p>}
+          {draft.options.map((opt) => (
+            <Rich key={opt}>{opt}</Rich>
+          ))}
           <h3 className="mt-4">我的作答</h3>
           <p>{draft.solution}</p>
         </div>
         {question && (question.figure || questionDrawing(question)) && (
-          <p className="notice mt-3">示意图不会随文字发送。请在解题过程中补充必要的受力和尺寸信息。</p>
+          <p className="notice mt-3">请对照原图检查受力方向、支座条件和尺寸信息。</p>
         )}
         <div className="actions mt-5">
           <button className="btn secondary" onClick={() => setChecking(false)}>
             <Undo2 size={16} />
             返回编辑
-          </button>
-          <button className="btn" disabled>
-            提交批改（未开放）
           </button>
         </div>
         {question && <Reference question={question} />}
@@ -202,7 +232,7 @@ function Editor({ question, saved }: { question?: Question; saved?: string }) {
       )}
       <button className="btn" disabled={!draft || warning} onClick={() => setChecking(true)}>
         <Eye size={18} />
-        预览提交内容
+        开始自评
       </button>
       {question && <Reference question={question} />}
     </div>
@@ -212,9 +242,10 @@ function Editor({ question, saved }: { question?: Question; saved?: string }) {
 function Reference({ question }: { question: Question }) {
   return (
     <details className={styles.reference}>
-      <summary>核对本地参考解析</summary>
+      <summary>查看参考解析</summary>
       <strong>参考答案</strong>
       <Rich>{question.answer.join("、")}</Rich>
+      <SolutionDiagram id={question.id} />
       <Rich>{question.explanation}</Rich>
       <p className="muted text-xs mt-3">{question.source} · 仅供对照</p>
     </details>

@@ -1,6 +1,6 @@
 import type { Question } from "../schema";
 
-const original = { version: 1, aiAssisted: true, source: "原创演示题 · 待人工复核" };
+const original = { version: 1, aiAssisted: true, source: "原创练习" };
 
 export const questions: Question[] = [
   {

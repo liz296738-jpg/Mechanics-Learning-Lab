@@ -18,9 +18,29 @@
 .card select {
   text-overflow: ellipsis;
 }
-.card input:disabled {
-  background: var(--paper);
-  cursor: not-allowed;
+.card .check {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 4px;
+  accent-color: var(--accent, #087e73);
+  flex: none;
+}
+.check small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted, #526974);
+  line-height: 1.7;
+}
+.check + button {
+  margin-top: 14px;
 }
 .card textarea {
   resize: vertical;

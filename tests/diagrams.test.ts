@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { catalog } from "../src/modules/content";
 import { lessonDrawing, questionDrawing } from "../src/modules/content/diagrams";
+import recall from "../src/modules/content/recall2027/drawings.json";
 import manifest from "../src/modules/content/lessons/diagrams.json";
 
 test("概念图、例题图、巩固题图逐节覆盖，同节三图各自独立", () => {
@@ -22,7 +23,7 @@ test("概念图、例题图、巩固题图逐节覆盖，同节三图各自独�
     assert.ok(diagram || q.figure, q.id);
     if (diagram) used.add(diagram.src);
   }
-  assert.equal(used.size, Object.keys(manifest).length);
+  assert.equal(used.size, Object.keys(manifest).length + Object.keys(recall).length);
   assert.equal(questionDrawing({ id: "40-example" }), undefined);
   assert.equal(questionDrawing({ id: "__proto__" }), undefined);
   assert.match(lessonDrawing(40, "example")!.alt, /悬臂梁.*3 kN.*2 m/);

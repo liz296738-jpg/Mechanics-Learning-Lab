@@ -1,5 +1,7 @@
 "use client";
 
+import { reviewHref } from "@/modules/practice/review-link";
+
 import {
   createContext,
   useCallback,
@@ -98,7 +100,7 @@ function useStudyService(repository: StudyRepository) {
   function answer(questionId: string, values: string[], runId?: string) {
     const id = createId();
     change((s) => recordAnswer(s, questionId, values, id, new Date().toISOString(), runId));
-    router.push("/review/" + id);
+    router.push(reviewHref(id));
   }
   return { ...state, ready, catalog, questions, warning, change, learn, start, answer };
 }
