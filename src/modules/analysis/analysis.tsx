@@ -5,6 +5,7 @@ import { recallPath } from "../content/recall2027";
 import { Fragment, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CalendarRange, CircleHelp, Info } from "lucide-react";
+import { LinkLabel } from "@/components/ui";
 import { catalog } from "../content";
 import { archive } from "./archive";
 import { groupPapers, yearsOf, windowYears, type Basis, type Occurrence } from "./model";
@@ -109,7 +110,7 @@ function Report({ initial }: { initial?: string }) {
       {code === catalog.subject.code && (
         <div className="text-sm muted">
           <Link className="text-link" href={recallPath}>
-            2027 年回忆重构卷 ↗
+            <LinkLabel>2027 年回忆重构卷</LinkLabel>
           </Link>
           {"　"}填空 3 题、选择 4 题、计算 5 题，单独练习，不计入考情统计。
         </div>

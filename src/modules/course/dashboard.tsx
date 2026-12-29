@@ -26,7 +26,6 @@ import { stats } from "@/modules/learning";
 import { ChapterIcon } from "./chapter-icon";
 import { Progress } from "@/components/ui";
 import { AnswerForm } from "@/modules/practice/answers";
-import { RecallLink } from "../exams/recall";
 import { recallOf } from "../content/recall2027";
 import { questionTypeLabels } from "@/modules/content";
 
@@ -159,7 +158,6 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
           <ChevronRight />
         </Link>
       </nav>
-      <RecallLink compact />
       <section className="panel metrics" aria-label="学习概览">
         <Metric
           icon={BookOpen}

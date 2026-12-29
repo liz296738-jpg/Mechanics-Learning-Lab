@@ -15,7 +15,7 @@ import {
 import { Back, Progress } from "@/components/ui";
 import styles from "./recall.module.css";
 
-export function RecallLink({ compact = false }: { compact?: boolean }) {
+export function RecallLink() {
   return (
     <Link href={recallPath} className={styles.link}>
       <span className={styles.icon}>
@@ -23,7 +23,7 @@ export function RecallLink({ compact = false }: { compact?: boolean }) {
       </span>
       <span className={styles.linkText}>
         <strong>2027 年 819 工程力学 · 回忆重构卷</strong>
-        {!compact && <small>考生回忆整理，共 12 题。独立练习，不计入历年真题统计。</small>}
+        <small>考生回忆整理，共 12 题。独立练习，不计入历年真题统计。</small>
       </span>
       <span className={styles.action}>
         查看试卷

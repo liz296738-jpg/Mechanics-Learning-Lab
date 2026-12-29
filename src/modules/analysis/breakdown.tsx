@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
+import { LinkLabel } from "@/components/ui";
 import { useModal } from "@/components/use-modal";
 import { ExamReader } from "../exams/reader";
-import { usePreviewAvailable } from "../exams/use-preview";
 import { X, FileText } from "lucide-react";
 import Link from "next/link";
 import { revisionTerms } from "./revision";
@@ -82,7 +82,6 @@ export function Breakdown({
   const [paperId, setPaper] = useState(annual ? (detail.paperId ?? "") : "");
   const [kind, setKind] = useState("");
   const [reader, setReader] = useState<number | null>(null);
-  const available = usePreviewAvailable();
   const options = sample.papers.filter((p) => p.year === year);
   const rows = annual
     ? sample.items.filter((q) => q.paper.year === year && (!paperId || q.paper.id === paperId))
@@ -131,13 +130,13 @@ export function Breakdown({
       <p className={styles.lead}>
         {papers.length} 份试卷 · {rows.length} 道题 · 合计 {summary.total} 分
       </p>
-      {available && <p className={styles.note}>点击题号练习真题、查看题图和参考解答。</p>}
+      <p className={styles.note}>点击题号练习真题、查看题图和参考解答。</p>
       {!annual && revisionTerms[detail.topic] && (
         <Link
           className="text-link mt-2"
           href={"/formulas?q=" + encodeURIComponent(revisionTerms[detail.topic])}
         >
-          复习相关公式 · {revisionTerms[detail.topic]} ↗
+          <LinkLabel>复习相关公式 · {revisionTerms[detail.topic]}</LinkLabel>
         </Link>
       )}
       <div className={styles.pills}>
@@ -182,18 +181,11 @@ export function Breakdown({
                 {matches.map((q) => (
                   <tr key={q.kind + q.number}>
                     <td>
-                      {available ? (
-                        <button
-                          className={styles.openItem}
-                          onClick={() => setReader(visible.indexOf(q))}
-                        >
-                          {q.kind} {q.number} ↗
-                        </button>
-                      ) : (
-                        <>
+                      <button className={styles.openItem} onClick={() => setReader(visible.indexOf(q))}>
+                        <LinkLabel>
                           {q.kind} {q.number}
-                        </>
-                      )}
+                        </LinkLabel>
+                      </button>
                     </td>
                     <td>{q.topic}</td>
                     <td>

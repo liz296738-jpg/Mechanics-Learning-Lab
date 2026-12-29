@@ -4,13 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, ListOrdered, Shuffle } from "lucide-react";
-import { Back, Empty, Loading, PageHeading, Progress, Select } from "@/components/ui";
+import { Back, Empty, LinkLabel, Loading, PageHeading, Progress, Select } from "@/components/ui";
 import { useStudy } from "@/modules/study/provider";
 import { difficultyLabels, questionTypeLabels } from "@/modules/content";
 import { filterQuestions, shuffle, type PracticeFilter } from "@/modules/learning";
 import { AnswerForm, QuestionHeading } from "./answers";
 import { recallOf, recallPath } from "@/modules/content/recall2027";
-import { usePreviewAvailable } from "../exams/use-preview";
 import { ExamSetup } from "../exams/setup";
 
 const labels = (list: { id: string; title: string }[]) =>
@@ -32,7 +31,6 @@ function Setup() {
   const [source, setSource] = useState("");
   const [random, setRandom] = useState(false);
   const [exam, setExam] = useState(false);
-  const available = usePreviewAvailable();
   const lessons = topics.filter((t) => !chapter || t.chapterId === chapter);
   const matches = filterQuestions(questions, learning, {
     topicIds: topic ? [topic] : lessons.map((t) => t.id),
@@ -46,22 +44,20 @@ function Setup() {
   return (
     <div className="reading">
       <PageHeading title="专项练习" subtitle="选择练习范围和顺序，按自己的节奏作答。" />
-      {available && (
-        <div className="actions mb-5">
-          <button className="btn secondary" aria-pressed={!exam} onClick={() => setExam(false)}>
-            巩固练习
-          </button>
-          <button className="btn secondary" aria-pressed={exam} onClick={() => setExam(true)}>
-            历年真题自练
-          </button>
-        </div>
-      )}
+      <div className="actions mb-5">
+        <button className="btn secondary" aria-pressed={!exam} onClick={() => setExam(false)}>
+          巩固练习
+        </button>
+        <button className="btn secondary" aria-pressed={exam} onClick={() => setExam(true)}>
+          历年真题自练
+        </button>
+      </div>
       {run && run.ids.length > run.submitted.length && (
         <Link className="resume" href={"/practice?run=" + run.id}>
           继续上次练习 · 已答 {run.submitted.length} / {run.ids.length} 题<ArrowRight size={17} />
         </Link>
       )}
-      {exam && available ? (
+      {exam ? (
         <ExamSetup />
       ) : (
         <section className="panel article">
@@ -116,7 +112,7 @@ function Setup() {
           </div>
           {source === "recall" && (
             <Link className="text-link mt-3" href={recallPath}>
-              查看 2027 年回忆重构卷与配套解析 ↗
+              <LinkLabel>查看 2027 年回忆重构卷与配套解析</LinkLabel>
             </Link>
           )}
           <h2>练习顺序</h2>

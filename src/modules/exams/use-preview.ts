@@ -1,53 +1,46 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Occurrence } from "../analysis/model";
+import type { ExamPaper, Occurrence } from "../analysis/model";
 import type { Preview } from "./schema";
+import { paperSource, readPaper } from "./published";
 
-async function read<T>(search: string, signal: AbortSignal): Promise<T> {
-  if (process.env.NODE_ENV !== "development") throw new Error("本机题库未启用");
-  const response = await fetch("/api/exam-preview" + search, {
-    signal,
-    headers: { "X-Exam-Preview": "1" },
-    cache: "no-store",
-    mode: "same-origin",
-  });
-  if (!response.ok) throw new Error("本机题解暂不可用");
-  return response.json();
+// Share one request between questions from the same volume. Failed requests can be retried.
+const volumes = new Map<string, Promise<Preview[]>>();
+function loadPaper(paper: ExamPaper) {
+  const url = paperSource(paper);
+  const saved = volumes.get(url);
+  if (saved) return saved;
+  const request = fetch(url, { mode: "same-origin" })
+    .then(async (response) => {
+      if (!response.ok) throw new Error("试卷读取失败");
+      return readPaper(paper, await response.json());
+    })
+    .catch((error) => {
+      volumes.delete(url);
+      throw error;
+    });
+  volumes.set(url, request);
+  return request;
 }
 
-export function usePreviewAvailable() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    if (process.env.NODE_ENV !== "development") return;
-    const abort = new AbortController();
-    read<{ ready: boolean }>("", abort.signal)
-      .then((result) => {
-        if (!abort.signal.aborted) setReady(result.ready);
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) setReady(false);
-      });
-    return () => abort.abort();
-  }, []);
-  return ready;
-}
-
-export function usePreview(q: Occurrence) {
+export function usePreview({ paper, ordinal }: Occurrence, supplied?: Preview) {
   const [result, setResult] = useState<Preview | null>();
-  const key = String(q.paper.year) + (q.paper.section ?? "");
-  const search = "?paper=" + key + "&item=" + q.ordinal;
   useEffect(() => {
-    if (process.env.NODE_ENV !== "development") return;
-    const abort = new AbortController();
-    read<Preview>(search, abort.signal)
-      .then((item) => {
-        if (!abort.signal.aborted) setResult(item);
-      })
-      .catch(() => {
-        if (!abort.signal.aborted) setResult(null);
-      });
-    return () => abort.abort();
-  }, [search]);
-  return result;
+    if (supplied) return;
+    let active = true;
+    loadPaper(paper).then(
+      (rows) => {
+        if (active) setResult(rows[ordinal - 1] ?? null);
+      },
+      () => {
+        if (active) setResult(null);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [paper, ordinal, supplied]);
+  // The reader keys the question component by paper and ordinal, clearing previous answers.
+  return supplied ?? result;
 }

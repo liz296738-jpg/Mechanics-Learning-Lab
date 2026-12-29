@@ -166,7 +166,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const title =
     key !== path
       ? key === "/papers"
-        ? "2027 年回忆重构卷"
+        ? path === recallPath
+          ? "2027 年回忆重构卷"
+          : "历年真题"
         : key === "/course"
           ? "知识点学习"
           : "答案解析"
@@ -191,6 +193,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Link
         key={url}
         href={url}
+        className={url === "/course" ? "course-link" : undefined}
         title={label}
         onClick={close}
         aria-current={key === url ? "page" : undefined}

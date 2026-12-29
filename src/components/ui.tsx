@@ -1,6 +1,16 @@
 import Link from "next/link";
-import { ArrowLeft, ChevronRight, BookOpen, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronRight, BookOpen, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+
+export function LinkLabel({ children, external = false }: { children: ReactNode; external?: boolean }) {
+  const Icon = external ? ArrowUpRight : ChevronRight;
+  return (
+    <span className="inline-flex min-w-0 items-center gap-1">
+      <span>{children}</span>
+      <Icon size={16} aria-hidden="true" />
+    </span>
+  );
+}
 
 export function PageHeading({
   title,

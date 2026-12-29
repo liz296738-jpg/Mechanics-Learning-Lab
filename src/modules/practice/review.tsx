@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookMarked, Check, RefreshCcw, X } from "lucide-react";
-import { Back, Empty, Loading } from "@/components/ui";
+import { Back, Empty, LinkLabel, Loading } from "@/components/ui";
 import { SolutionDiagram } from "@/modules/exams/solution-diagram";
 import { recallOf, recallPath, recallPDF } from "@/modules/content/recall2027";
 import { Rich } from "@/components/markdown";
@@ -111,12 +111,12 @@ function Review({ id }: { id: string }) {
             .filter((t) => q.topicIds.includes(t.id))
             .map((t) => (
               <Link key={t.id} className="text-link" href={"/topics/" + t.id}>
-                {t.title} ↗
+                <LinkLabel>{t.title}</LinkLabel>
               </Link>
             ))}
           {active && (
             <Link className="text-link" href={"/grading?attempt=" + encodeURIComponent(a.id)}>
-              作答自评 ↗
+              <LinkLabel>作答自评</LinkLabel>
             </Link>
           )}
         </div>
@@ -132,7 +132,7 @@ function Review({ id }: { id: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                查看题目 PDF ↗
+                <LinkLabel external>查看题目 PDF</LinkLabel>
               </a>
             </>
           )}

@@ -1,19 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { catalog } from "../content";
 import { relatedExams } from "./related";
 import { ExamReader } from "./reader";
-import { usePreviewAvailable } from "./use-preview";
 import styles from "./lesson-exams.module.css";
 
 export function LessonExams({ page }: { page?: number }) {
   const rows = relatedExams(page);
   const [start, setStart] = useState<number | null>(null);
   const [all, setAll] = useState(false);
-  const available = usePreviewAvailable();
   if (!rows.length)
     return (
       <p className="muted text-sm">
@@ -26,17 +23,11 @@ export function LessonExams({ page }: { page?: number }) {
       <section className={styles.list} aria-label="关联历年真题">
         <div className={styles.header}>
           <h3>历年真题 · {rows.length} 道</h3>
-          {available && (
-            <button className="btn" onClick={() => setStart(0)}>
-              真题自练 <ArrowRight size={16} />
-            </button>
-          )}
+          <button className="btn" onClick={() => setStart(0)}>
+            真题自练 <ArrowRight size={16} />
+          </button>
         </div>
-        <p className="text-sm muted">
-          {available
-            ? "先作答再核对详解。自评独立保存，不计入客观正确率。"
-            : "点击题号查看对应试卷的考点与分值。下方可做配套练习。"}
-        </p>
+        <p className="text-sm muted">先作答再核对详解。自评独立保存，不计入客观正确率。</p>
         {shown.map((q, i) => {
           const body = (
             <>
@@ -57,14 +48,10 @@ export function LessonExams({ page }: { page?: number }) {
             </>
           );
           const key = q.paper.id + q.number;
-          return available ? (
+          return (
             <button key={key} className={styles.entry} onClick={() => setStart(i)}>
               {body}
             </button>
-          ) : (
-            <Link key={key} className={styles.entry} href={"/analysis?paper=" + q.paper.id}>
-              {body}
-            </Link>
           );
         })}
         {rows.length > 3 && (

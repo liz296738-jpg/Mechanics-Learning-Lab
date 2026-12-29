@@ -2,26 +2,46 @@
 
 import { RecallLink } from "@/modules/exams/recall";
 import { recallGroups } from "@/modules/content/recall2027";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { FileText, ChartNoAxesCombined } from "lucide-react";
-import { Empty, PageHeading, Select } from "@/components/ui";
+import { BookOpen, FileText, ChartNoAxesCombined, PenLine } from "lucide-react";
+import { Empty, LinkLabel, PageHeading, Select } from "@/components/ui";
 import { useStudy } from "@/modules/study/provider";
 import { yearOptions, byYear } from "@/modules/content/papers";
 import { archive } from "@/modules/analysis/archive";
 import { groupPapers, type Occurrence } from "@/modules/analysis/model";
 import { ExamReader } from "@/modules/exams/reader";
-import { usePreviewAvailable } from "@/modules/exams/use-preview";
+import { paperKey } from "@/modules/exams/published";
+import styles from "./papers.module.css";
 
 export default function Papers() {
+  return (
+    <Suspense fallback={<PaperList />}>
+      <FilteredList />
+    </Suspense>
+  );
+}
+
+function FilteredList() {
+  const search = useSearchParams();
+  return <PaperList query={search.toString()} />;
+}
+
+function PaperList({ query = "" }: { query?: string }) {
   const {
     catalog: { papers, school, subject },
   } = useStudy();
-  const [code, setCode] = useState("");
-  const [year, setYear] = useState("");
-  const [kind, setKind] = useState("");
+  const search = new URLSearchParams(query);
+  const code = search.get("code") ?? "";
+  const year = search.get("year") ?? "";
+  const kind = search.get("kind") ?? "";
+  const filter = (key: string) => (value: string) => {
+    if (value) search.set(key, value);
+    else search.delete(key);
+    window.history.replaceState(null, "", window.location.pathname + (search.size ? "?" + search : ""));
+  };
   const [reader, setReader] = useState<Occurrence[]>([]);
-  const available = usePreviewAvailable();
   const hasRecall =
     (!year || year === "y2027") &&
     (!code || code === subject.code) &&
@@ -32,7 +52,7 @@ export default function Papers() {
   );
   return (
     <>
-      <PageHeading title="历年真题" subtitle={school.name + " · 试卷索引"}>
+      <PageHeading title="历年真题" subtitle={school.name + " · 工程力学"}>
         <Link href="/analysis" className="btn secondary">
           <ChartNoAxesCombined size={18} />
           考情分析
@@ -43,7 +63,7 @@ export default function Papers() {
           <Select
             label="考试科目"
             value={code}
-            onChange={setCode}
+            onChange={filter("code")}
             options={{
               "": "全部科目",
               ...Object.fromEntries(papers.map((p) => [p.code, p.code + " " + subject.name])),
@@ -52,7 +72,7 @@ export default function Papers() {
           <Select
             label="年份"
             value={year}
-            onChange={setYear}
+            onChange={filter("year")}
             options={Object.assign(
               { "": "全部年份", y2027: "2027 年 · 回忆重构" },
               yearOptions(papers, "全部年份"),
@@ -61,17 +81,15 @@ export default function Papers() {
           <Select
             label="包含题型"
             value={kind}
-            onChange={setKind}
+            onChange={filter("kind")}
             options={{ "": "全部题型", ...Object.fromEntries(kinds.map((k) => [k, k + "题"])) }}
           />
         </div>
         {year !== "y2027" && (
           <p className="muted text-sm">
-            历年索引共 {rows.length} 份试卷，
+            {year && rows.length ? rows[0].year : "2011–2022"} 年 · 共 {rows.length} 份试卷，
             {rows.reduce((n, p) => n + (kind ? p.counts[kind] : p.total), 0)} 道题。
-            {available
-              ? "先独立作答，再查看分步详解。真题自评与正式成绩分开。"
-              : "可按卷查阅题号、考点与分值。索引不含原卷题面和解答。"}
+            {kind && "自练仅包含所选题型，原卷保留全部题目。"}
           </p>
         )}
       </section>
@@ -96,45 +114,52 @@ export default function Papers() {
                   <FileText size={22} />
                 </span>
                 <span className="tag">
-                  {p.inferred ? "年份据索引推定" : p.code === subject.code ? "试卷索引" : "历史对照"}
+                  {p.inferred ? "年份据索引推定" : p.code === subject.code ? "历年真题" : "历史对照"}
                 </span>
               </div>
               <h2>
-                {p.year} 年 · {p.code} {p.title}
+                <Link href={"/papers/" + paperKey(p)} prefetch={false}>
+                  {p.year} 年 · {p.code} {p.title}
+                </Link>
               </h2>
               <p className="text-sm muted mt-2">
                 {p.total} 道题 · 卷面 {p.score} 分{kind && " · " + kind + "题 " + p.counts[kind] + " 道"}
               </p>
-              <div className="actions mt-4">
-                {available && (
-                  <button
-                    className="btn"
-                    onClick={() =>
-                      setReader(
-                        groupPapers(archive.filter((a) => a.id === p.id)).items.filter(
-                          (q) => !kind || q.kind === kind,
-                        ),
-                      )
-                    }
-                  >
-                    练习{kind ? kind + "题" : "真题"}与查答案
-                  </button>
-                )}
-                <Link className="text-link" href={"/analysis?paper=" + p.id}>
-                  查看逐题考点 ↗
+              <div className={styles.actions}>
+                <Link href={"/papers/" + paperKey(p)} className="btn" prefetch={false}>
+                  <BookOpen size={17} aria-hidden="true" />
+                  查看原卷
                 </Link>
+                <button
+                  className="btn secondary"
+                  onClick={() =>
+                    setReader(
+                      groupPapers(archive.filter((a) => a.id === p.id)).items.filter(
+                        (q) => !kind || q.kind === kind,
+                      ),
+                    )
+                  }
+                >
+                  <PenLine size={16} aria-hidden="true" />
+                  {kind ? kind + "题自练" : "真题自练"}
+                </button>
               </div>
-              <details className="mt-4 text-sm">
-                <summary>查看题型与索引来源</summary>
-                <p className="mb-2">
-                  {Object.entries(p.counts)
-                    .filter(([, count]) => count > 0)
-                    .map(([name, count]) => name + " " + count + " 道")
-                    .join(" · ")}
-                </p>
-                <p>{p.source}</p>
-                <p className="muted mt-1">{p.note}</p>
-              </details>
+              <div className={styles.tools}>
+                <Link className="text-link" href={"/analysis?paper=" + p.id}>
+                  <LinkLabel>查看逐题考点</LinkLabel>
+                </Link>
+                <details className="text-sm">
+                  <summary>题型与来源</summary>
+                  <p className="mb-2">
+                    {Object.entries(p.counts)
+                      .filter(([, count]) => count > 0)
+                      .map(([name, count]) => name + " " + count + " 道")
+                      .join(" · ")}
+                  </p>
+                  <p>{p.source}</p>
+                  <p className="muted mt-1">{p.note}</p>
+                </details>
+              </div>
             </section>
           ))}
         </div>

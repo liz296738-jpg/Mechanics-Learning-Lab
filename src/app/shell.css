@@ -267,6 +267,28 @@ dialog::backdrop,
     color: var(--teal);
     font-weight: 650;
   }
+  .mobile-nav a[aria-current]::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    width: 24px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: currentColor;
+  }
+  .mobile-nav .course-link > svg {
+    width: 40px;
+    height: 28px;
+    padding: 3px 9px;
+    margin-block: -4px;
+    border-radius: 10px;
+    color: var(--teal);
+    background: #d8f2ec;
+  }
+  .mobile-nav .course-link[aria-current] > svg {
+    color: #fff;
+    background: var(--teal);
+  }
   /* 练习时保留顶栏抽屉与返回选题，让出屏幕底部给公式和提交按钮。 */
   .stage:has(.run-progress) + .mobile-nav {
     display: none;

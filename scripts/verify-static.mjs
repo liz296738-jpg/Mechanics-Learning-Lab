@@ -5,6 +5,9 @@ import { join, relative, sep } from "node:path";
 import { require } from "tsx/cjs/api";
 
 const { catalog } = require("../src/modules/content/demo/catalog.ts", import.meta.url);
+const { archive } = require("../src/modules/analysis/archive.ts", import.meta.url);
+const { paperKey, paperSource, readPaper } = require("../src/modules/exams/published.ts", import.meta
+  .url);
 const { recallPDF } = require("../src/modules/content/recall2027/index.ts", import.meta.url);
 const readJSON = (name) => JSON.parse(readFileSync(name, "utf8"));
 const diagrams = readJSON("src/modules/content/lessons/diagrams.json");
@@ -30,6 +33,25 @@ const resources = new Set([
   recallPDF.slice(1),
 ]);
 const files = filesUnder("out");
+const paperPages = new Set();
+let questions = 0;
+for (const paper of archive) {
+  const path = paperSource(paper).slice(1);
+  const rows = readPaper(paper, readJSON("public/" + path));
+  resources.add(path);
+  questions += rows.length;
+  for (const row of rows) {
+    for (const src of [row.figure, row.diagram]) if (src) resources.add(src.slice(1));
+  }
+  const page = "papers/" + paperKey(paper);
+  paperPages.add(page);
+  const html = readFileSync("out/" + page + "/index.html", "utf8");
+  for (const row of paper.items)
+    assert(html.includes('id="q-' + row.ordinal + '"'), "原卷题目预渲染不完整 " + page);
+}
+assert.equal(paperPages.size, 16);
+assert.equal(questions, 292);
+assert.equal([...resources].filter((path) => path.startsWith("exam-papers/")).length, 254);
 for (const path of filesUnder("public")) assert(resources.has(path), "未登记的公开文件 " + path);
 for (const path of resources) {
   const original = readFileSync("public/" + path);
@@ -48,6 +70,7 @@ const pages = new Set([
   "mistakes",
   "papers",
   "papers/2027",
+  ...paperPages,
   "practice",
   "records",
   "review",
@@ -57,7 +80,11 @@ const documents = new Set(["404.html", "404/index.html", "icon.svg"]);
 for (const page of [...pages, "_not-found"]) {
   const prefix = page ? page + "/" : "";
   // Next 16.5 emits separate tree and page segments used when navigating between routes.
-  const segment = page.startsWith("topics/") ? "topics/$d$id" : page;
+  const segment = page.startsWith("topics/")
+    ? "topics/$d$id"
+    : paperPages.has(page)
+      ? "papers/$d$id"
+      : page;
   const nested = segment ? "__next." + segment + "/__PAGE__.txt" : "__next.__PAGE__.txt";
   const flat = nested.replaceAll("/", ".");
   for (const file of ["index.html", "index.txt", "__next._tree.txt", flat]) {
@@ -120,6 +147,8 @@ for (const ext of [".css", ".js"]) {
 console.log("静态发布检查通过", {
   pages: pages.size,
   topics: topics.size,
+  originalPapers: paperPages.size,
+  questions,
   publicAssets: resources.size,
   fonts: fonts.length,
   files: files.size,

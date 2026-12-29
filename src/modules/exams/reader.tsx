@@ -9,6 +9,8 @@ import { BookOpen, ChevronLeft, ChevronRight, Eye, EyeOff, X, ZoomIn, ZoomOut } 
 import { useModal } from "@/components/use-modal";
 import { Rich } from "@/components/markdown";
 import { paperLabel, type Occurrence } from "../analysis/model";
+import { LinkLabel } from "@/components/ui";
+import type { Preview } from "./schema";
 import { usePreview } from "./use-preview";
 import styles from "./reader.module.css";
 
@@ -29,8 +31,60 @@ function Illustration({ src, label }: { src: string; label: string }) {
   );
 }
 
-function Question({ q, close }: { q: Occurrence; close: () => void }) {
-  const data = usePreview(q);
+type ExamPart = { q: Occurrence; data: Preview };
+
+export function ExamStem({ q, data }: ExamPart) {
+  return (
+    <>
+      <Rich>
+        {data.stem
+          .split("\n")
+          .filter(
+            (line) =>
+              !line.startsWith("【原卷说明】") || !q.note.includes(line.slice("【原卷说明】".length)),
+          )
+          .join("\n\n")}
+      </Rich>
+      {data.figure && (
+        <Illustration
+          src={data.figure}
+          label={q.kind === "选择" && !data.options.length ? "题图与选项" : "原卷题图"}
+        />
+      )}
+    </>
+  );
+}
+
+export function ExamExplanation({ q, data }: ExamPart) {
+  return (
+    <>
+      <div className={styles.conclusion}>
+        <h3>
+          参考结论 <span>解题参考</span>
+        </h3>
+        <Rich>{data.answer}</Rich>
+      </div>
+      <h3>解题思路</h3>
+      {data.steps.map((step, i) => (
+        <div className={styles.step} key={i}>
+          {data.steps.length > 1 && <span>{i + 1}</span>}
+          <Rich>{step}</Rich>
+        </div>
+      ))}
+      {data.diagram && <Illustration src={data.diagram} label="解答配图" />}
+      {data.diagramMissing && <p className="notice">本题暂缺解答配图。</p>}
+      {data.comparison && (
+        <div>
+          <h3>{q.kind === "判断" ? "举例检验" : "选项辨析"}</h3>
+          <Rich>{data.comparison}</Rich>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Question({ q, close, supplied }: { q: Occurrence; close: () => void; supplied?: Preview }) {
+  const data = usePreview(q, supplied);
   const [show, setShow] = useState(false);
   const [attempt, setAttempt] = useState("");
   const [rating, setRating] = useState(() => readRating(q));
@@ -47,13 +101,13 @@ function Question({ q, close }: { q: Occurrence; close: () => void }) {
   if (data === undefined)
     return (
       <p role="status" className="p-6 muted">
-        正在读取本机题解…
+        正在加载真题…
       </p>
     );
   if (!data)
     return (
       <p role="alert" className="notice m-5">
-        本题资料暂不可用，请检查本机导入记录。
+        本题未能加载，请检查网络后重新打开。
       </p>
     );
   return (
@@ -69,26 +123,12 @@ function Question({ q, close }: { q: Occurrence; close: () => void }) {
       </div>
       {q.paper.inferred && <p className="notice">{q.paper.note}</p>}
       {q.note && <p className="notice">{q.note}</p>}
-      <Rich>
-        {data.stem
-          .split("\n")
-          .filter(
-            (line) =>
-              !line.startsWith("【原卷说明】") || !q.note.includes(line.slice("【原卷说明】".length)),
-          )
-          .join("\n\n")}
-      </Rich>
-      {data.figure && (
-        <Illustration
-          src={data.figure}
-          label={q.kind === "选择" && !data.options.length ? "题图与选项" : "原卷题图"}
-        />
-      )}
+      <ExamStem data={data} q={q} />
       {data.options.length > 0 || q.kind === "判断" ? (
         <div className={styles.options} role="group" aria-label="选择作答">
-          {(data.options.length ? data.options : ["正确", "错误"]).map((option) => (
+          {(data.options.length ? data.options : ["正确", "错误"]).map((option, position) => (
             <button
-              key={option}
+              key={position}
               type="button"
               aria-pressed={attempt === option}
               disabled={show}
@@ -125,27 +165,7 @@ function Question({ q, close }: { q: Occurrence; close: () => void }) {
       </button>
       {show && (
         <section ref={solution} className={styles.solution}>
-          <div className={styles.conclusion}>
-            <h3>
-              参考结论 <span>解题参考</span>
-            </h3>
-            <Rich>{data.answer}</Rich>
-          </div>
-          <h3>解题思路</h3>
-          {data.steps.map((step, i) => (
-            <div className={styles.step} key={i}>
-              {data.steps.length > 1 && <span>{i + 1}</span>}
-              <Rich>{step}</Rich>
-            </div>
-          ))}
-          {data.diagram && <Illustration src={data.diagram} label="解答配图" />}
-          {data.diagramMissing && <p className="notice">本机未生成这道题的解答配图。</p>}
-          {data.comparison && (
-            <div>
-              <h3>{q.kind === "判断" ? "举例检验" : "选项辨析"}</h3>
-              <Rich>{data.comparison}</Rich>
-            </div>
-          )}
+          <ExamExplanation data={data} q={q} />
           <div className={styles.book}>
             <BookOpen size={17} />
             <div>
@@ -162,7 +182,7 @@ function Question({ q, close }: { q: Occurrence; close: () => void }) {
                     className="text-link"
                     prefetch={false}
                   >
-                    {t.title} ↗
+                    <LinkLabel>{t.title}</LinkLabel>
                   </Link>
                 ))}
               </div>
@@ -190,9 +210,9 @@ function Question({ q, close }: { q: Occurrence; close: () => void }) {
   );
 }
 
-type ReaderProps = { rows: Occurrence[]; start: number; close: () => void };
+type ReaderProps = { rows: Occurrence[]; start: number; close: () => void; volume?: Preview[] };
 
-export function ExamReader({ rows, start, close }: ReaderProps) {
+export function ExamReader({ rows, start, close, volume }: ReaderProps) {
   const dialog = useModal();
   const [index, setIndex] = useState(start);
   const q = rows[index];
@@ -221,7 +241,12 @@ export function ExamReader({ rows, start, close }: ReaderProps) {
             <X size={21} />
           </button>
         </header>
-        <Question key={q.paper.id + "-" + q.ordinal} q={q} close={close} />
+        <Question
+          key={q.paper.id + "-" + q.ordinal}
+          q={q}
+          close={close}
+          supplied={volume?.[q.ordinal - 1]}
+        />
         <footer>
           <button className="btn secondary" disabled={!index} onClick={() => setIndex(index - 1)}>
             <ChevronLeft size={17} />

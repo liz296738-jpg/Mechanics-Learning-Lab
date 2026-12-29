@@ -1,0 +1,35 @@
+.actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 18px 0 14px;
+}
+.actions > :is(button, a) {
+  padding-inline: 4px;
+  gap: 6px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.tools a,
+.tools summary {
+  padding-block: 6px;
+}
+.tools summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+.tools details[open] {
+  width: 100%;
+}
+@media (max-width: 360px) {
+  .actions > :is(button, a) {
+    gap: 4px;
+  }
+}

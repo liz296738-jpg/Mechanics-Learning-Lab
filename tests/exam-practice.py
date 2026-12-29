@@ -1,4 +1,4 @@
-"""已导入本机题库时检查知识点、原题、自评和专项练习。"""
+"""在公开版本检查知识点、原题、自评和专项练习。"""
 from playwright.sync_api import expect, sync_playwright
 from browser import BASE_URL, check_width
 
@@ -46,7 +46,7 @@ def verify(browser, width):
     expect(dialog).to_contain_text("计算题 · 七")
     page.keyboard.press("Escape")
     page.goto(BASE_URL + "/analysis?paper=swust-819-2022", wait_until="networkidle")
-    main.get_by_role("button", name="计算 六 ↗").click()
+    main.get_by_role("button", name="计算 六").click()
     dialog.get_by_role("button", name="查看参考解答").click()
     expect(dialog.get_by_role("img", name="解答配图")).to_be_attached()
     assert dialog.evaluate("d=>Array.from(d.querySelectorAll('img')).every(i=>i.naturalWidth>0)")
@@ -55,7 +55,7 @@ def verify(browser, width):
     page.keyboard.press("Escape")
     page.goto(BASE_URL + "/papers", wait_until="networkidle")
     main.get_by_label("包含题型").select_option("选择")
-    main.get_by_role("button", name="练习选择题与查答案").first.click()
+    main.get_by_role("button", name="选择题自练").first.click()
     dialog.get_by_role("group", name="选择作答").get_by_role("button").first.click()
     dialog.get_by_role("button", name="查看参考解答").click()
     expect(dialog).to_contain_text("选项辨析")

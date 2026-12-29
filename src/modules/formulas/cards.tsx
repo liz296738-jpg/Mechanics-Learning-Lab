@@ -160,7 +160,7 @@ export function Flashcard({
           <ArrowRight size={17} />
         </button>
       </div>
-      <p className={styles.keys}>空格键翻面　·　← → 切换卡片</p>
+      <p className={styles.keys}>空格键翻面　·　左右方向键切换卡片</p>
     </>
   );
 }

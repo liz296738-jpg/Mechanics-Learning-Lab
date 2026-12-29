@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Lightbulb } from "lucide-react";
-import { Back, Empty } from "@/components/ui";
+import { Back, Empty, LinkLabel } from "@/components/ui";
 import { Rich } from "@/components/markdown";
 import { Figure } from "@/components/figure";
 import { Drawing } from "@/components/drawing";
@@ -79,7 +79,7 @@ export function Lesson({ id }: { id: string }) {
         <Rich>{t.condition}</Rich>
         {chapter.label !== "导学" && chapter.label !== "综合" && (
           <Link className="text-link mt-3" href={"/formulas?q=" + encodeURIComponent(chapter.title)}>
-            复习本章公式 ↗
+            <LinkLabel>复习本章公式</LinkLabel>
           </Link>
         )}
         <h2>例题与解法</h2>

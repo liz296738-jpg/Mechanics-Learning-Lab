@@ -15,7 +15,7 @@ const entry = z.tuple([
   z.string(),
 ]);
 
-// 只含统计与关联信息。真题题面和解答通过本机适配器单独读取。
+// 只含统计与关联信息。授权题面和详解按卷单独加载。
 export function readArchive(raw: unknown): ExamPaper[] {
   const records = z.record(z.string(), z.array(entry)).parse(raw);
   const result = catalog.papers.map((paper) => {

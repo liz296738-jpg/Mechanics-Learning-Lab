@@ -93,6 +93,7 @@
 .image button[aria-pressed="true"] img {
   max-height: none;
   max-width: none;
+  min-width: clamp(580px, 60vw, 1050px);
 }
 .image button span {
   display: grid;
