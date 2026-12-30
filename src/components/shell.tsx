@@ -1,5 +1,6 @@
 "use client";
 
+import { patternName } from "@/modules/content/practice-labels";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,7 +28,6 @@ import {
   UserRound,
 } from "lucide-react";
 import { useStudy } from "@/modules/study/provider";
-import { recallOf, recallPath } from "@/modules/content/recall2027";
 import { stats } from "@/modules/learning";
 
 const studyLinks = [
@@ -35,7 +35,7 @@ const studyLinks = [
   { url: "/analysis", label: "考情分析", icon: ChartNoAxesCombined },
   { url: "/course", label: "课程学习", icon: BookOpen },
   { url: "/practice", label: "专项练习", icon: BookOpenCheck },
-  { url: "/papers", label: "历年真题", icon: FileText },
+  { url: "/papers", label: patternName, icon: FileText },
   { url: "/formulas", label: "公式背诵", icon: Layers3 },
   { url: "/grading", label: "作答自评", icon: ClipboardPenLine },
 ];
@@ -87,17 +87,7 @@ function SearchBox({ close }: { close: () => void }) {
   const topics = catalog.topics.filter((t) =>
     [t.title, t.summary, t.body].join("").toLowerCase().includes(key),
   );
-  const showRecall =
-    !!key &&
-    ["2027 年 819 工程力学", "考生回忆重构卷", "回忆版", "2027年", "819_2027"].some((s) =>
-      s.includes(key),
-    );
-  const matches = questions.filter((q) => {
-    const item = recallOf(q.id);
-    return (
-      q.stem.toLowerCase().includes(key) || Boolean(item && (showRecall || item.title.includes(key)))
-    );
-  });
+  const matches = questions.filter((q) => (q.stem + " " + q.source).toLowerCase().includes(key));
   return (
     <Dialog title="搜索知识点与题目" close={close}>
       <input
@@ -115,12 +105,6 @@ function SearchBox({ close }: { close: () => void }) {
             在公式库中查找<span className="truncate">“{query.trim()}”</span>
           </Link>
         )}
-        {showRecall && (
-          <Link href={recallPath} onClick={close}>
-            <FileText size={17} />
-            2027 年 819 工程力学 · 回忆重构卷
-          </Link>
-        )}
         {topics.map((t) => (
           <Link key={t.id} href={"/topics/" + t.id} onClick={close}>
             <BookOpen size={17} />
@@ -136,9 +120,7 @@ function SearchBox({ close }: { close: () => void }) {
             }}
           >
             <ClipboardList size={17} />
-            <span className="truncate">
-              {recallOf(q.id) ? "2027 年 · " + recallOf(q.id)?.title : q.stem}
-            </span>
+            <span className="truncate">{q.stem}</span>
           </button>
         ))}
         {!topics.length && !matches.length && (
@@ -166,9 +148,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const title =
     key !== path
       ? key === "/papers"
-        ? path === recallPath
-          ? "2027 年回忆重构卷"
-          : "历年真题"
+        ? patternName
         : key === "/course"
           ? "知识点学习"
           : "答案解析"
@@ -293,11 +273,13 @@ export function Shell({ children }: { children: ReactNode }) {
         <Dialog title="使用帮助" close={close}>
           <div className="prose-note">
             <p>
-              从课程目录按章节或关键词查找知识点。学完可查看关联真题的考点、原卷题号与分值，再做配套练习。开始配套练习时，本节会记为已学。
+              课程目录列出每节的{patternName}和拓展练习题数。{patternName}
+              围绕历年考点编写，拓展练习用于巩固知识和专题强化。开始本节练习时，本节会记为已学。
             </p>
+            <p>今日任务按设备日期更新。标记学完、完成今日复习或从本节开始配套练习可计入知识点。必做题提交后计数，公式卡点击“记住了”或“再复习”后计数。同一项每天只计一次。</p>
             <p>填空、简答、计算和作图可在纸上作答，再对照参考解答自评。只有客观题计入正确率。</p>
             <p>
-              考情分析按已收录的考试年份统计。点击年份或知识点可查看题号、分值与考法。公式背诵可翻卡自评，使用“只看待复习”集中温习。
+              考情分析按已收录的考试年份统计。点击年份或知识点可查看题型、题量和分值。公式背诵可翻卡自评，使用“只看待复习”集中温习。
             </p>
             <p>在作答自评中核对解题步骤、公式与单位。对照练习解析时，可回到原题修改思路。</p>
           </div>

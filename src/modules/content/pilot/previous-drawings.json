@@ -1,0 +1,157 @@
+{
+  "select-statics-01": {
+    "width": 480,
+    "height": 220,
+    "alt": "偏心力系的等效作用线示意图"
+  },
+  "select-statics-02": {
+    "width": 480,
+    "height": 220,
+    "alt": "对称焊缝的长度设计示意图"
+  },
+  "select-statics-03": {
+    "width": 480,
+    "height": 220,
+    "alt": "斜杆支承外伸平台示意图"
+  },
+  "select-statics-04": {
+    "width": 480,
+    "height": 220,
+    "alt": "内铰梁的分体平衡示意图"
+  },
+  "select-statics-05": {
+    "width": 480,
+    "height": 220,
+    "alt": "斜拉托架的销轴与孔壁示意图"
+  },
+  "select-axial-01": {
+    "width": 480,
+    "height": 220,
+    "alt": "自重与顶部荷载示意图"
+  },
+  "select-axial-02": {
+    "width": 480,
+    "height": 220,
+    "alt": "阶梯杆的位移反转示意图"
+  },
+  "select-axial-02-solution": {
+    "width": 480,
+    "height": 220,
+    "alt": "阶梯杆的位移反转解答图"
+  },
+  "select-axial-04": {
+    "width": 480,
+    "height": 220,
+    "alt": "三杆共同承载示意图"
+  },
+  "select-axial-05": {
+    "width": 480,
+    "height": 220,
+    "alt": "复合杆升温与内力示意图"
+  },
+  "select-shaft-01": {
+    "width": 480,
+    "height": 220,
+    "alt": "中间输入的功率分流示意图"
+  },
+  "select-shaft-02": {
+    "width": 480,
+    "height": 220,
+    "alt": "平键与轴的共同限载示意图"
+  },
+  "select-shaft-03": {
+    "width": 480,
+    "height": 220,
+    "alt": "两端固定轴的反力分配示意图"
+  },
+  "select-shaft-04": {
+    "width": 480,
+    "height": 220,
+    "alt": "空实组合轴的双重约束示意图"
+  },
+  "select-shaft-05": {
+    "width": 480,
+    "height": 220,
+    "alt": "带轮轴的弯扭联合设计示意图"
+  },
+  "select-beam-01": {
+    "width": 480,
+    "height": 220,
+    "alt": "集中力偶与弯矩突跳示意图"
+  },
+  "select-beam-01-solution": {
+    "width": 480,
+    "height": 220,
+    "alt": "集中力偶与弯矩突跳解答图"
+  },
+  "select-beam-02": {
+    "width": 480,
+    "height": 220,
+    "alt": "积分法与自由端转角示意图"
+  },
+  "select-beam-03": {
+    "width": 480,
+    "height": 220,
+    "alt": "均布载荷下的中间极值示意图"
+  },
+  "select-beam-04": {
+    "width": 480,
+    "height": 220,
+    "alt": "T 形截面与拉压异强示意图"
+  },
+  "select-beam-05": {
+    "width": 480,
+    "height": 220,
+    "alt": "撑杆式悬臂的反弯点示意图"
+  },
+  "select-stress-02": {
+    "width": 480,
+    "height": 220,
+    "alt": "面内极值与空间极值示意图"
+  },
+  "select-stress-03": {
+    "width": 480,
+    "height": 220,
+    "alt": "工字梁的翼缘与腹板示意图"
+  },
+  "select-stress-04": {
+    "width": 480,
+    "height": 220,
+    "alt": "斜弯曲的四角应力示意图"
+  },
+  "select-stress-05": {
+    "width": 480,
+    "height": 220,
+    "alt": "偏心受压的核心与限载示意图"
+  },
+  "select-column-01": {
+    "width": 480,
+    "height": 220,
+    "alt": "端部导向与有效长度示意图"
+  },
+  "select-column-02": {
+    "width": 480,
+    "height": 220,
+    "alt": "中柔度杆的公式选择示意图"
+  },
+  "select-column-03": {
+    "width": 480,
+    "height": 220,
+    "alt": "单向侧撑能提高多少示意图"
+  },
+  "select-column-04": {
+    "width": 480,
+    "height": 220,
+    "alt": "热膨胀诱发失稳示意图"
+  },
+  "select-column-05": {
+    "width": 480,
+    "height": 220,
+    "alt": "支撑平台的双重限载示意图"
+  },
+  "select-axial-03": {
+    "width": 480,
+    "height": 220,
+    "alt": "两杆节点的位移投影示意图"
+  }
+}

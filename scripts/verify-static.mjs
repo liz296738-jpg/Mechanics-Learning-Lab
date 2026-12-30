@@ -6,13 +6,12 @@ import { require } from "tsx/cjs/api";
 
 const { catalog } = require("../src/modules/content/demo/catalog.ts", import.meta.url);
 const { focusedDrawings } = require("../src/modules/content/pilot/index.ts", import.meta.url);
+const { focusedDrawings: previous } = require("../src/modules/content/pilot/legacy.ts", import.meta.url);
 const { archive } = require("../src/modules/analysis/archive.ts", import.meta.url);
-const { paperKey, paperSource, readPaper } = require("../src/modules/exams/published.ts", import.meta
-  .url);
-const { recallPDF } = require("../src/modules/content/recall2027/index.ts", import.meta.url);
+const { patterns } = require("../src/modules/content/patterns/index.ts", import.meta.url);
 const readJSON = (name) => JSON.parse(readFileSync(name, "utf8"));
 const diagrams = readJSON("src/modules/content/lessons/diagrams.json");
-const recall = readJSON("src/modules/content/recall2027/drawings.json");
+const patternDrawings = readJSON("src/modules/content/patterns/drawings.json");
 
 function filesUnder(dir) {
   const files = new Set();
@@ -29,31 +28,22 @@ const resources = new Set([
   "examples/questions.json",
   "examples/topics.json",
   ...Object.keys(diagrams).map((id) => "mechanics/" + id + ".svg"),
+  ...Object.keys(readJSON("src/modules/content/pilot/previous-drawings.json")).map((id) => "mechanics/" + id + ".svg"),
+  ...Object.keys(previous).map((id) => "mechanics/" + id + ".svg"),
   ...Object.keys(focusedDrawings).map((id) => "mechanics/" + id + ".svg"),
-  ...Object.values(recall).map(({ src }) => src.slice(1)),
-  ...[1, 3, 4].map((n) => "recall/2027/solution-" + n + ".svg"),
-  recallPDF.slice(1),
+  ...Object.keys(patternDrawings).map((id) => "mechanics/" + id + ".svg"),
 ]);
 const files = filesUnder("out");
-const paperPages = new Set();
-let questions = 0;
-for (const paper of archive) {
-  const path = paperSource(paper).slice(1);
-  const rows = readPaper(paper, readJSON("public/" + path));
-  resources.add(path);
-  questions += rows.length;
-  for (const row of rows) {
-    for (const src of [row.figure, row.diagram]) if (src) resources.add(src.slice(1));
-  }
-  const page = "papers/" + paperKey(paper);
-  paperPages.add(page);
-  const html = readFileSync("out/" + page + "/index.html", "utf8");
-  for (const row of paper.items)
-    assert(html.includes('id="q-' + row.ordinal + '"'), "原卷题目预渲染不完整 " + page);
-}
-assert.equal(paperPages.size, 16);
-assert.equal(questions, 292);
-assert.equal([...resources].filter((path) => path.startsWith("exam-papers/")).length, 254);
+assert.equal(archive.length, 16);
+assert.equal(patterns.length, 304);
+assert.equal(catalog.questions.length, 340);
+assert.equal(catalog.questions.filter(q => q.id.startsWith("select-")).length, 36);
+assert.equal(new Set(patterns.map((row) => row.id)).size, 304);
+for (const path of files)
+  assert(
+    !/^(?:papers\/[0-9]|recall\/|exam-papers\/)|\.(?:pdf|png|zip|tex)$/i.test(path),
+    "不可发布的资料 " + path,
+  );
 for (const path of filesUnder("public")) assert(resources.has(path), "未登记的公开文件 " + path);
 for (const path of resources) {
   const original = readFileSync("public/" + path);
@@ -71,8 +61,7 @@ const pages = new Set([
   "grading",
   "mistakes",
   "papers",
-  "papers/2027",
-  ...paperPages,
+
   "practice",
   "records",
   "review",
@@ -82,11 +71,7 @@ const documents = new Set(["404.html", "404/index.html", "icon.svg"]);
 for (const page of [...pages, "_not-found"]) {
   const prefix = page ? page + "/" : "";
   // Next 16.5 emits separate tree and page segments used when navigating between routes.
-  const segment = page.startsWith("topics/")
-    ? "topics/$d$id"
-    : paperPages.has(page)
-      ? "papers/$d$id"
-      : page;
+  const segment = page.startsWith("topics/") ? "topics/$d$id" : page;
   const nested = segment ? "__next." + segment + "/__PAGE__.txt" : "__next.__PAGE__.txt";
   const flat = nested.replaceAll("/", ".");
   for (const file of ["index.html", "index.txt", "__next._tree.txt", flat]) {
@@ -124,7 +109,7 @@ for (const path of files) {
   assert(text.trim(), "文件为空 " + path);
   // Report only the filename. Never write matched secret text to build logs.
   const privateData =
-    /\/api\/exam-preview|["']\/admin\b|\.mechanics-platform|[a-z]:[\\/]+Users[\\/]|\/Users\/[^/]+\/|postgres(?:ql)?:\/\/|-----BEGIN [\w ]*PRIVATE KEY-----|sourceMappingURL=/i;
+    /exam-papers\/|recall\/2027|回忆重构卷|查看原卷|历年真题|\/api\/exam-preview|["']\/admin\b|\.mechanics-platform|[a-z]:[\\/]+Users[\\/]|\/Users\/[^/]+\/|postgres(?:ql)?:\/\/|-----BEGIN [\w ]*PRIVATE KEY-----|sourceMappingURL=/i;
   assert(!privateData.test(text), "疑似包含私有路径、凭据或源映射 " + path);
   if (path.endsWith(".html")) {
     for (const [, url] of text.matchAll(/<(?:link|script|img|a)\b[^>]*?\s(?:src|href)="([^"]+)"/gi)) {
@@ -149,8 +134,8 @@ for (const ext of [".css", ".js"]) {
 console.log("静态发布检查通过", {
   pages: pages.size,
   topics: topics.size,
-  originalPapers: paperPages.size,
-  questions,
+  trainingItems: patterns.length,
+  questions: catalog.questions.length,
   publicAssets: resources.size,
   fonts: fonts.length,
   files: files.size,

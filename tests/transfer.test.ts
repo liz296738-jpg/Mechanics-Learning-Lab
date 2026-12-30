@@ -10,7 +10,7 @@ import { rate, toggleFavorite } from "../src/modules/learning";
 import { beginRun, recordAnswer } from "../src/modules/study/actions";
 
 const at = "2026-01-11T10:00:00Z";
-const q = catalog.questions.find((q) => q.id === "normal-direction")!;
+const q = catalog.questions.find((q) => q.id === "select-base-01")!;
 const open = catalog.questions.find((q) => q.type === "calculation")!;
 const first = "2cf58f26-c1a9-4642-96d1-2b0016fbbe2f";
 const second = "8ad376e5-f5c1-414e-8a27-dd3ac39aeb2b";

@@ -1,0 +1,630 @@
+[
+  {
+    "id": "select-statics-01",
+    "topicIds": [
+      "force-system",
+      "moment",
+      "reduction",
+      "solution-path"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "水平杆以左端 O 为原点。在 $x=1,3\\,\\mathrm m$ 处分别受向下 $12$、向上 $4\\,\\mathrm{kN}$ 的力，另加逆时针 $6\\,\\mathrm{kN\\cdot m}$ 力偶。用一个力替代并说明作用线能否穿过杆身。",
+    "options": [],
+    "answer": [
+      "向下 $8\\,\\mathrm{kN}$，作用线在 O 左边 $0.75\\,\\mathrm m$，不穿过杆身。"
+    ],
+    "explanation": "**1.** 取向上和逆时针为正，$R_y=-12+4=-8$ kN。\n\n**2.** 对 O 取矩，$M_O=-12(1)+4(3)+6=6$ kN·m。\n\n**3.** 等效要求 $-8x=6$，故 $x=-0.75$ m。对右端复核，$8(3.75)=30=12(2)+6$。\n\n**易错点**　合力作用线可以落在杆件延长线上。若只能在 O 施力，必须保留附加力偶。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-statics-02",
+    "topicIds": [
+      "fillet-weld",
+      "allowable",
+      "model-units"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "钢板宽 $80$、厚 $8\\,\\mathrm{mm}$，两侧对称纵向角焊缝传递轴向拉力 $84\\,\\mathrm{kN}$。焊脚 $6\\,\\mathrm{mm}$，焊喉取 $0.7$ 倍焊脚，每条有效长度比实际短 $12\\,\\mathrm{mm}$。许用切应力 $90$、板许用拉应力 $150\\,\\mathrm{MPa}$。求每条实际长度最小整毫米值并校核板。",
+    "options": [],
+    "answer": [
+      "每条至少 $124\\,\\mathrm{mm}$，板应力 $131.25\\,\\mathrm{MPa}$，满足。"
+    ],
+    "explanation": "**1.** 对称受力使单缝分担 $42000$ N，喉厚 $4.2$ mm。\n\n**2.** $42000/[4.2(l-12)]\\le90$，解得 $l\\ge123.11\\ldots$ mm。取 $124$ 时切应力约 $89.29$ MPa。\n\n**3.** 板无孔，$\\sigma=84000/(80\\times8)=131.25$ MPa，小于许用值。\n\n**易错点**　先求有效长度，再把两端的长度损失加回。向下取整会超限。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-statics-03",
+    "topicIds": [
+      "isolation",
+      "projection",
+      "reactions",
+      "internal-hinge",
+      "allowable"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "水平平台左端 C 铰支，距 C 为 $3\\,\\mathrm m$ 的 B 与墙下方的 A 用两端铰接轻杆连接，杆与水平夹角 $30^\\circ$。全长 $4\\,\\mathrm m$ 上均布向下载荷 $6\\,\\mathrm{kN/m}$。求杆力和 C 的反力，并按压应力限值 $100\\,\\mathrm{MPa}$ 求杆最小面积。仅作强度初选。",
+    "options": [],
+    "answer": [
+      "杆受压 $32\\,\\mathrm{kN}$，C 向左 $16\\sqrt3\\,\\mathrm{kN}$、向上 $8\\,\\mathrm{kN}$，面积至少 $320\\,\\mathrm{mm^2}$。"
+    ],
+    "explanation": "**1.** 平台单独受力。均布力等效为 $24$ kN，距 C 为 $2$ m。对 C 取矩得 $3B_y=48$。\n\n**2.** $B_y=16$ kN 向上，AB 推平台，$N=16/\\sin30^\\circ=32$ kN。水平分量向右，$C_x=-32\\cos30^\\circ$，$C_y=24-16$。\n\n**3.** $A_{\\min}=32000/100$。若为细长杆还须作稳定验算。\n\n**易错点**　B 是内铰，不能添加反力偶。合力作用点按整段载荷确定。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-statics-04",
+    "topicIds": [
+      "reactions",
+      "internal-hinge",
+      "section",
+      "beam-critical-cuts"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "水平梁左端 A 固定，右端 B 为竖向滚动支座。内铰 C 将梁分为 $2$ m 和 $3$ m 两段，仅右段受 $8\\,\\mathrm{kN/m}$ 向下均布载荷。求全部外反力和 C 两侧传力，并找最大绝对弯矩。",
+    "options": [],
+    "answer": [
+      "A、B 均向上 $12$ kN，A 另有逆时针 $24$ kN·m 反力偶。C 对右段向上、对左段向下各 $12$ kN。水平力皆零。最大绝对弯矩 $24$ kN·m 在 A。"
+    ],
+    "explanation": "**1.** 取 CB 段，对 C 取矩得 $3B_y=24(1.5)$，竖向平衡得 $C_y=12$。\n\n**2.** AC 作为悬臂受端部向下 $12$ kN，故 $A_y=12$，$M_A^{反}=12(2)=24$。\n\n**3.** AC 的内弯矩由 $-24$ 线性升到零。CB 跨中正弯矩 $8(3^2)/8=9$，比较绝对值得控制截面。\n\n**易错点**　内铰处弯矩为零，剪力仍然可以传递。支座反力偶与梁内端弯矩要区分。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-statics-05",
+    "topicIds": [
+      "isolation",
+      "reactions",
+      "pin-shear",
+      "bearing",
+      "integrated-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "水平轻梁 AB 在 A 用叉耳销铰接，B 由与梁成 $30^\\circ$ 的斜索 BC 拉住。跨中向下 $40\\,\\mathrm{kN}$。A 销双剪，中板厚 $10$ mm、两侧耳板各厚 $6$ mm，许用剪应力 $80$ MPa、许用挤压应力 $160$ MPa。求索力和满足两条件的最小整数销径。",
+    "options": [],
+    "answer": [
+      "索力及 A 的合反力均为 $40$ kN，销径至少 $25$ mm，中板挤压控制。"
+    ],
+    "explanation": "**1.** 对 A 取矩，$T\\sin30^\\circ=20$ kN。$A_x=T\\cos30^\\circ$，$A_y=20$，合成得 $R_A=40$ kN。\n\n**2.** 双剪要求 $d\\ge\\sqrt{2(40000)/(80\\pi)}=17.84$ mm。\n\n**3.** 中板要求 $d\\ge40000/(10\\times160)=25$ mm。两耳要求 $d\\ge40000/(12\\times160)=20.83$ mm。取三者最大值。\n\n**易错点**　销钉承受的是合反力。中板只有一个承压投影面，不能随双剪再乘二。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-axial-01",
+    "topicIds": [
+      "axial-force",
+      "stress",
+      "elongation",
+      "model-units"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "等截面短柱高 $6$ m，面积 $0.01\\,\\mathrm{m^2}$，容重 $78\\,\\mathrm{kN/m^3}$，顶端另压 $120$ kN，$E=200$ GPa。只考虑轴向变形。求轴力函数、底端压应力和总缩短量。",
+    "options": [],
+    "answer": [
+      "自顶向下 $x$ 以 m 计，$N=-(120+0.78x)$ kN。底端压应力 $12.468$ MPa，缩短 $0.36702$ mm。"
+    ],
+    "explanation": "**1.** 截取上部，单位长度重 $78(0.01)=0.78$ kN/m，截面承受顶载与上方自重。\n\n**2.** 底端内力绝对值 $124.68$ kN，除以 $10000$ 平方毫米得压应力。\n\n**3.** 轴力随深度线性变化，平均压力 $122.34$ kN。$\\Delta=122340(6000)/(200000\\times10000)$ mm。\n\n**易错点**　整柱自重只在底部完全计入。把全部自重移到顶端会高估缩短量。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-axial-02",
+    "topicIds": [
+      "axial-force",
+      "stress",
+      "elongation",
+      "diagram-checklist"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "drawing",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "左端固定的轴向杆 AB、BC 各长 $1$ m，面积分别为 $400,160\\,\\mathrm{mm^2}$。B 向左受 $60$ kN，C 向右受 $20$ kN，$E=200$ GPa。画轴力图，求 B、C 位移和最大绝对正应力。",
+    "options": [],
+    "answer": [
+      "AB 压 $40$ kN，BC 拉 $20$ kN。取右正，$u_B=-0.5$ mm，$u_C=+0.125$ mm。最大绝对应力 $125$ MPa 在 BC。"
+    ],
+    "explanation": "**1.** 从右截取，BC 轴力为 $+20$，跨过 B 后为 $20-60=-40$ kN。\n\n**2.** $u_B=-40000(1000)/(200000\\times400)=-0.5$ mm。BC 伸长 $20000(1000)/(200000\\times160)=0.625$ mm，两段相加得 C 位移。\n\n**3.** 两段应力分别为 $-100,+125$ MPa，内力较小的一段应力更大。\n\n**易错点**　分段伸长要带符号相加。C 的位移不等于 BC 自身伸长。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-axial-04",
+    "topicIds": [
+      "joint-shift",
+      "axial-compatibility",
+      "elongation",
+      "solution-path"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "三根相同 $EA=200\\,\\mathrm{MN}$ 的铰接拉杆共接一个下节点。中杆竖直长 $4$ m，斜杆对称、各长 $5$ m，三上铰在同一水平线上。下节点受 $114$ kN 竖直向下力。求三杆内力及节点下沉。",
+    "options": [],
+    "answer": [
+      "中杆约 $56.32$ kN，两侧各 $36.05$ kN，均受拉。节点下沉约 $1.1265$ mm。"
+    ],
+    "explanation": "**1.** 由对称性，节点只下移。设下沉为 $\\delta$，斜杆伸长 $0.8\\delta$。\n\n**2.** 杆力之比 $N_s/N_v=(0.8/5)/(1/4)=0.64$。竖向平衡给 $N_v+2(0.8)N_s=114$ kN。\n\n**3.** 解得 $N_v=114/2.024$ kN，再由 $\\delta=N_v L_v/(EA)$ 算位移。代回两侧投影复核竖向合力。\n\n**易错点**　斜杆既要投影位移，又要投影内力，两次投影的物理含义不同。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-axial-05",
+    "topicIds": [
+      "axial-compatibility",
+      "stress",
+      "elongation",
+      "validity-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "钢套、铜芯等长 $500$ mm，两端与可自由移动的刚板连接，初始无应力。面积分别为 $300,600\\,\\mathrm{mm^2}$，弹性模量 $200,100$ GPa，线膨胀系数分别为 $12,18$（单位 $10^{-6}/^\\circ\\mathrm C$）。整体升温 $80^\\circ\\mathrm C$，求共同伸长及两材料应力。",
+    "options": [],
+    "answer": [
+      "伸长 $0.6$ mm。钢套受拉 $48$ MPa，铜芯受压 $24$ MPa。"
+    ],
+    "explanation": "**1.** 无外轴力，$N_s+N_c=0$。刚板使两者总应变同为 $\\varepsilon$。\n\n**2.** 代入 $N_i=E_iA_i(\\varepsilon-\\alpha_i\\Delta T)$。因两者 $EA$ 相同，$\\varepsilon=(12+18)10^{-6}(80)/2=0.0012$。\n\n**3.** 钢应力 $200000(0.0012-0.00096)=48$ MPa，铜应力 $100000(0.0012-0.00144)=-24$ MPa。相应内力为 $\\pm14.4$ kN。\n\n**易错点**　两端刚板可以整体移动。协调条件是总伸长相同，不能设总伸长为零。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-shaft-01",
+    "topicIds": [
+      "transmission-torque",
+      "circular-shaft-shear",
+      "diagram-checklist"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "single",
+    "difficulty": "medium",
+    "score": 5,
+    "stem": "实心等径轴以 $600\\,\\mathrm{r/min}$ 匀速转动，B 输入 $15$ kW，A、C 分别输出 $6,9$ kW，忽略损失。取向右外扭矩为正，截取左段时右切面内扭矩向右为正。轴径 $30$ mm。内扭矩及最大切应力哪组正确？",
+    "options": [
+      "同号，45.03 MPa",
+      "异号，27.02 MPa",
+      "同号，27.02 MPa",
+      "异号，18.01 MPa"
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "**1.** 角速度 $\\omega=2\\pi n/60=20\\pi$ rad/s。A、B、C 的外扭矩依次为 $-95.49,+238.73,-143.24$ N·m。\n\n**2.** 截面内扭矩为左侧外扭矩之和的相反数，故 $T_{AB}=95.49$，$T_{BC}=-143.24$ N·m。\n\n**3.** $\\tau_{\\max}=16(143240)/(\\pi\\,30^3)=27.02$ MPa。\n\nAB 为正，BC 为负，较大绝对值位于 BC。\n\n**易错点**　输入功率在两侧分流，不能把输入扭矩直接当作全轴最大内扭矩。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-shaft-02",
+    "topicIds": [
+      "bearing",
+      "transmission-torque",
+      "circular-shaft-shear",
+      "integrated-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "直径 $40$ mm 的实心轴用单个平键传递扭矩。键宽 $12$、高 $8$、有效长 $40$ mm。按半键高承压，键许用剪应力 $70$ MPa、许用挤压应力 $120$ MPa，轴许用切应力 $50$ MPa。忽略键槽削弱，求许可扭矩。",
+    "options": [],
+    "answer": [
+      "挤压控制，许可扭矩 $384\\,\\mathrm{N\\cdot m}$。"
+    ],
+    "explanation": "**1.** 设切向力 $F=2T/d$。键剪切允许 $F\\le70(12)(40)=33600$ N，挤压允许 $F\\le120(4)(40)=19200$ N。\n\n**2.** 两条件换算为扭矩上限分别为 $672,384$ N·m。\n\n**3.** 轴本身允许 $T\\le50\\pi(40^3)/16=628319$ N·mm。三者取小，工作时轴切应力约 $30.56$ MPa。\n\n**易错点**　切向力的力臂为半径。挤压面积用有效承压高度，剪切面积用键宽。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-shaft-03",
+    "topicIds": [
+      "fixed-shaft-reactions",
+      "relative-twist",
+      "circular-shaft-shear",
+      "axial-compatibility"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "等径实心轴 A、C 固定，B 处施加沿轴向右的扭矩 $720$ N·m。$AB=0.5$ m，$BC=1$ m，$d=40$ mm，$G=80$ GPa。求两端反力偶、B 的转角和最大切应力。",
+    "options": [],
+    "answer": [
+      "$M_A=-480$、$M_C=-240$ N·m。B 转角约 $0.01194$ rad，AB 表面切应力最大，约 $38.20$ MPa。"
+    ],
+    "explanation": "**1.** 两端反力偶同向抵抗外扭矩。以大小 $X,Y$ 表示，平衡给 $X+Y=720$。\n\n**2.** 从两端分别算到 B，转角一致，$0.5X=Y$。解得 $X=480,Y=240$。\n\n**3.** $J=\\pi40^4/32$，$\\theta_B=480000(500)/(80000J)$，$\\tau_{\\max}=480000(20)/J$。两段沿轴正向的扭转角之和为零。\n\n**易错点**　两端固定只限定总相对转角，B 可以转动。较短段分配的扭矩更大。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-shaft-04",
+    "topicIds": [
+      "transmission-torque",
+      "shaft-diameter",
+      "relative-twist",
+      "strength-rigidity",
+      "solution-path"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "B 输入 $800$ N·m，A、C 各输出 $300,500$ N·m。AB 空心，内外径比 $0.6$，BC 实心。$G=80$ GPa，许用切应力 $60$ MPa，单位长度转角限值 $1^\\circ/\\mathrm m$。分别选最小整毫米外径，求 C 相对 A 的转角。取右向扭矩为正，忽略过渡段。",
+    "options": [],
+    "answer": [
+      "AB 外径 $40$ mm，BC 直径 $44$ mm。$\\theta_C-\\theta_A\\approx-0.384^\\circ$。两段均由刚度控制。"
+    ],
+    "explanation": "**1.** 由左段平衡，内扭矩为 $+300,-500$ N·m。设 $k=1-\\alpha^4$，实心段取 $\\alpha=0$，则 $J=\\pi kD^4/32$。\n\n**2.** 按 N、mm 计，强度下限 $(16\\lvert T\\rvert/(60\\pi k))^{1/3}$ 分别为 $30.81,34.88$ mm。刚度下限 $[32\\lvert T\\rvert/(80000\\pi k\\cdot\\pi/180000)]^{1/4}$ 分别为 $39.82,43.70$ mm。\n\n**3.** 取整后用 $T/(GJ)$ 换算得 $+0.98219,-0.97318$ 度每米，合成 $0.6(0.98219)-0.97318$ 度。\n\n**易错点**　先把每米的度数换算成每毫米的弧度。两段转角应按符号叠加。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-shaft-05",
+    "topicIds": [
+      "combined-torsion-strength",
+      "failure-criteria",
+      "bending-section-modulus",
+      "stress-element",
+      "integrated-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "轴承 A、B 简支，跨中带轮受向下合力 $P=2$ kN，并向左半轴传递 $T=300$ N·m，左端外扭矩与之平衡。实心圆轴直径 $40$ mm，许用相当应力 $90$ MPa。找危险点，按第三、第四强度理论分别校核，并按第三理论选整毫米直径。",
+    "options": [],
+    "answer": [
+      "跨中紧靠带轮左侧截面的上、下缘危险。第三理论约 $92.80$ MPa，第四理论约 $89.68$ MPa。按第三理论取 $41$ mm。"
+    ],
+    "explanation": "**1.** 支反力各 $1$ kN，最大弯矩 $PL/4=500$ N·m。左邻截面同时传扭，外缘弯曲正应力最大，横向剪力在上、下缘的切应力为零。\n\n**2.** $\\sigma=32(500000)/(\\pi40^3)=79.58$ MPa，$\\tau=16(300000)/(\\pi40^3)=23.87$ MPa。\n\n**3.** 分别算 $\\sqrt{\\sigma^2+4\\tau^2}$ 和 $\\sqrt{\\sigma^2+3\\tau^2}$。按第三理论 $d\\ge40(92.80/90)^{1/3}\\approx40.41$ mm。\n\n**易错点**　扭矩在带轮处突变。左右极限截面的弯矩相同，扭矩不同。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-beam-01",
+    "topicIds": [
+      "section",
+      "point-load-segments",
+      "beam-critical-cuts",
+      "beam-load-derivatives",
+      "diagram-checklist"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "drawing",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "长 $6$ m 的简支梁，距 A 两米有向下集中力 $12$ kN，距 A 四米有顺时针力偶 $6$ kN·m。画剪力图、弯矩图并找最大弯矩。正弯矩使下缘受拉，$V=dM/dx$（连续段）。",
+    "options": [],
+    "answer": [
+      "$A_y=7,B_y=5$ kN。剪力先 $+7$ 后 $-5$ kN。弯矩依次为 $0,14,4,10,0$ kN·m，最大值在距 A 两米处。"
+    ],
+    "explanation": "**1.** 对 A 取矩得 $6B_y=12(2)+6$。竖向平衡得 $A_y=7$。\n\n**2.** 以 A 为原点，前段 $M=7x$，中段 $M=7x-12(x-2)$，末段再加 $6$。剪力在 $x=2$ 处下降 $12$，在 $x=4$ 处不变。\n\n**3.** $M(4^-)=4$，$M(4^+)=10$。末段斜率 $-5$，到 B 恰降到零。比较各端值可定峰值。\n\n**易错点**　力偶对弯矩图产生跳跃，集中力对剪力图产生跳跃。图中跳跃处的竖线只连接左右极限。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-beam-02",
+    "topicIds": [
+      "beam-deflection-curve",
+      "deflection-integration",
+      "neutral-axis-curvature",
+      "boundary-strategies"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "悬臂梁 A 固定，B 受向下 $6$ kN 和逆时针 $4$ kN·m 力偶。长 $2$ m，$EI=2000\\,\\mathrm{kN\\cdot m^2}$。取向上为正，$EIw''=M$。用积分法求自由端转角、挠度和曲率变号位置。",
+    "options": [],
+    "answer": [
+      "$\\theta_B=-0.002$ rad，$w_B=-4$ mm，距 A 为 $4/3$ m 处曲率变号。"
+    ],
+    "explanation": "**1.** 由右段荷载，距 A 为 $x$ 处 $M=4-6(2-x)=6x-8$，故零弯矩点为 $x=4/3$。\n\n**2.** 积分并用 $w'(0)=w(0)=0$，得 $EIw'=3x^2-8x$，$EIw=x^3-4x^2$。\n\n**3.** 代 $x=2$ 得上述结果。用端力和力偶叠加复核，$EIw_B=-6(2^3)/3+4(2^2)/2=-8$。\n\n**易错点**　自由端施加了集中力偶，端弯矩不能设为零。曲率变号处也未必是挠度极值点。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-beam-03",
+    "topicIds": [
+      "beam-load-derivatives",
+      "beam-uniform-extrema",
+      "beam-deflection-curve",
+      "deflection-integration",
+      "bending-section-modulus"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "简支梁跨度 $4$ m，全跨均布向下载荷 $12$ kN/m。$EI=4000$ kN·m²，$W=180\\,\\mathrm{cm^3}$。求最大弯矩及最大挠度，按许用应力 $140$ MPa 与挠度限值 $L/400$ 判断能否采用。忽略剪切变形。",
+    "options": [],
+    "answer": [
+      "跨中 $M_{\\max}=24$ kN·m，应力 $133.33$ MPa 合格。跨中挠度恰为 $10$ mm，达到允许上限，可采用。"
+    ],
+    "explanation": "**1.** 反力各为 $24$ kN，$V=24-12x$，$M=24x-6x^2$。剪力在 $x=2$ 变号，弯矩在此取峰值。\n\n**2.** 取向上正，$EIw'=12x^2-2x^3+C$。对称性给 $w'(2)=0$，解得 $C=-32$。再由 $w(0)=0$ 得 $EIw=4x^3-x^4/2-32x$。\n\n**3.** 代跨中得 $-40/4000$ m。$\\sigma=24\\times10^6/(180\\times10^3)$ MPa。两项均未超限。\n\n**易错点**　挠度用绝对值比较。弯矩的极值条件和挠度的极值条件需要分别建立。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-beam-04",
+    "topicIds": [
+      "first-moment-centroid",
+      "section-inertia-radius",
+      "parallel-axis-tee",
+      "unequal-edge-stresses",
+      "bending-section-modulus",
+      "edge-envelope"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "简支梁跨中受向下 $12$ kN。倒 T 形截面底翼缘 $120\\times20$ mm，腹板在翼缘上方，厚 $20$ mm、净高 $100$ mm。跨长 $2$ m，许用拉、压应力分别为 $45,90$ MPa。求形心、形心水平轴惯性矩与许可跨中力。",
+    "options": [],
+    "answer": [
+      "形心距底 $37.27$ mm，$I\\approx5.674\\times10^6\\,\\mathrm{mm^4}$。现载下底拉约 $39.41$ MPa，顶压约 $87.48$ MPa。许可力约 $12.35$ kN，顶压控制。"
+    ],
+    "explanation": "**1.** 自底量，$\\bar y=(2400\\times10+2000\\times70)/4400$。\n\n**2.** 两矩形移轴相加，$I=120(20^3)/12+20(100^3)/12+2400(\\bar y-10)^2+2000(70-\\bar y)^2$。\n\n**3.** $M=PL/4=6$ kN·m。用 $My/I$ 分别代 $\\bar y$ 和 $120-\\bar y$。将当前载荷乘 $\\min(45/39.41,90/87.48)$ 得许可值。\n\n**易错点**　腹板高度不含底翼缘。两边许用应力不同，必须比较各自的利用率。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-beam-05",
+    "topicIds": [
+      "beam-uniform-extrema",
+      "deflection-superposition",
+      "beam-redundant-support",
+      "boundary-strategies",
+      "axial-compatibility"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "等截面梁左端固支，右端 B 为无沉降竖向滚动支座。$L=4$ m，$q=8$ kN/m 全跨向下。用力法求反力，再求反弯点和最大正弯矩。忽略剪切变形。",
+    "options": [],
+    "answer": [
+      "$B_y=12$ kN，$A_y=20$ kN，A 端反力偶逆时针 $16$ kN·m。反弯点距 A 为 $1$ m，最大正弯矩 $9$ kN·m 在距 A 为 $2.5$ m 处。"
+    ],
+    "explanation": "**1.** 释放 B。兼容条件 $qL^4/(8EI)-B_yL^3/(3EI)=0$，得 $B_y=3qL/8$。\n\n**2.** 其余反力由整体平衡求得。内弯矩 $M(x)=-16+20x-4x^2$，令其为零得 $x=1,4$ m。\n\n**3.** 只有内点 $1$ m 处变号。$V=20-8x$ 给峰值位置 $2.5$ m，代回得 $9$。最大绝对值则为固端的 $16$。\n\n**易错点**　B 处只限制竖向位移，不限制转角。支点处弯矩为零不等于跨内反弯点。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-stress-02",
+    "topicIds": [
+      "stress-element",
+      "inclined-plane-stress",
+      "mohr-circle-extremes",
+      "failure-criteria"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "平面应力 $\\sigma_x=80$、$\\sigma_y=20$、$\\tau_{xy}=30$ MPa，正 x 面切应力向上。求最大面内主应力的法线方位、面内与空间最大切应力，并按第三理论校核 $[\\sigma]=95$ MPa。",
+    "options": [],
+    "answer": [
+      "法线由 x 轴逆时针转 $22.5^\\circ$。面内最大切应力 $42.43$ MPa，空间最大 $46.21$ MPa。第三理论相当应力 $92.43$ MPa，合格。"
+    ],
+    "explanation": "**1.** 圆心 $C=(80+20)/2=50$，半径 $R=\\sqrt{30^2+30^2}=30\\sqrt2$ MPa。\n\n**2.** $2\\theta=\\operatorname{atan2}(60,60)=45^\\circ$。面内主值 $50\\pm30\\sqrt2$ 都为正。\n\n**3.** 第三个主值为零，故空间最大切应力为 $(50+30\\sqrt2)/2$，第三理论取其两倍。\n\n**易错点**　面内最小主应力大于零，排序时不能遗漏厚度方向的零应力。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-stress-03",
+    "topicIds": [
+      "shear-first-moment",
+      "shear-section-choice",
+      "steel-section-tables",
+      "bending-section-modulus",
+      "stress-element",
+      "integrated-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "工字梁跨度 $2$ m，两个 $90$ kN 集中力各距最近支座 $0.5$ m。强轴 z 的截面表数据为 $I_z=4000\\,\\mathrm{cm^4}$、$W_z=320\\,\\mathrm{cm^3}$，中性轴以上面积对 z 的静矩 $S_z=180\\,\\mathrm{cm^3}$，腹板厚 $8$ mm。按 $[\\sigma]=150$ MPa、$[\\tau]=45$ MPa 分别校核，并求每个力的许可值。",
+    "options": [],
+    "answer": [
+      "最大正应力 $140.625$ MPa 合格，最大切应力 $50.625$ MPa 超限。每个力最多 $80$ kN。"
+    ],
+    "explanation": "**1.** 两反力均为 $90$ kN，外段最大剪力 $90$ kN，两力间纯弯曲，$M=45$ kN·m。\n\n**2.** $\\sigma=M/W_z=45\\times10^6/320000$。中性轴处 $\\tau=VS_z/(I_z t)=90000(180000)/(4\\times10^7\\times8)$。\n\n**3.** 独立放缩得正应力限载 $96$ kN，切应力限载 $90(45/50.625)=80$ kN，取小值。\n\n**易错点**　静矩和截面系数虽然同为三次方量纲，不能互换。腹板切应力公式中的宽度取腹板厚。",
+    "source": "讲义模型改编题"
+  },
+  {
+    "id": "select-stress-04",
+    "topicIds": [
+      "biaxial-bending",
+      "bending-section-modulus",
+      "edge-envelope",
+      "integrated-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "矩形悬臂梁长 $1$ m，宽 $100$ mm 沿 z，高 $150$ mm 沿 y，自由端向下 $6$ kN、向右 $8$ kN。求固端最大拉压应力和中性轴方程，取向上 y 正、向右 z 正。载荷过形心，不计局部应力。",
+    "options": [],
+    "answer": [
+      "左上角拉 $48$ MPa，右下角压 $48$ MPa。中性轴为 $y=3z$。"
+    ],
+    "explanation": "**1.** $I_z=100(150^3)/12=28.125\\times10^6$，$I_y=150(100^3)/12=12.5\\times10^6$，单位为 $\\mathrm{mm^4}$。\n\n**2.** 向下力使上缘受拉，向右力使左缘受拉。$\\sigma=6\\times10^6 y/I_z-8\\times10^6 z/I_y$，坐标用 mm。\n\n**3.** 取 $y=\\pm75$、$z=\\pm50$，两项极值为 $16,32$ MPa，同号处叠加，另两角为 $\\pm16$ MPa。置零得中性轴。\n\n**易错点**　两主轴的惯性矩不同，不能直接用合弯矩除一个截面系数。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-stress-05",
+    "topicIds": [
+      "axial-force-and-bending",
+      "no-tension-core",
+      "unequal-edge-stresses",
+      "edge-envelope",
+      "solution-path"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "矩形短柱宽 $180$ mm、高 $120$ mm。压力垂直截面向内，沿宽度偏心 $e=24$ mm。材料不许受拉，许用压应力 $12$ MPa。求无拉应力的偏心上限、许可压力及该压力下另一边缘应力。忽略二阶效应。",
+    "options": [],
+    "answer": [
+      "$e_{\\max}=30$ mm，许可压力 $144$ kN。远侧仍受压，约 $1.33$ MPa。"
+    ],
+    "explanation": "**1.** 压力作用线沿宽度偏移，取 $A=21600$ 平方毫米，$W=120(180^2)/6$ 立方毫米。\n\n**2.** 以压力大小计，近远缘分别为 $(P/A)(1\\pm6e/180)$。远侧非负要求 $e\\le30$ mm。\n\n**3.** 现有 $6e/180=0.8$，近缘限制 $1.8P/A\\le12$，故 $P\\le144000$ N。远缘为 $0.2P/A$。\n\n**易错点**　偏心方向决定抗弯尺寸。若越出核心，单独减小非零压力也无法消除拉应力。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-column-01",
+    "topicIds": [
+      "pinned-column-buckling",
+      "effective-length-slenderness",
+      "buckling-regimes",
+      "validity-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "长 $2$ m、直径 $40$ mm 的实心圆杆。下端铰支，上端为可沿轴向滑动的铰，限制横移。$E=200$ GPa，比例极限 $200$ MPa。判断能否用欧拉公式，并求两倍安全系数下的许可压力。",
+    "options": [],
+    "answer": [
+      "两端铰支，柔度 $200$，可用欧拉公式。临界力 $62.01$ kN，许可压力 $31.01$ kN。"
+    ],
+    "explanation": "**1.** 上端允许转角且横向位移为零，$\\mu=1$。$i=d/4=10$ mm，$\\lambda=\\mu L/i=200$。\n\n**2.** $\\lambda_p=\\pi\\sqrt{200000/200}=99.35$，该杆满足弹性屈曲条件。\n\n**3.** $I=\\pi40^4/64$，$P_{cr}=\\pi^2EI/2000^2=62013$ N。许可压力为临界力除以 $2$。\n\n**易错点**　沿轴向能滑动并不意味着横向自由。若真为自由端，边界条件就变了。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-column-02",
+    "topicIds": [
+      "effective-length-slenderness",
+      "buckling-regimes",
+      "buckling-safety-factor",
+      "validity-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "medium",
+    "score": 12,
+    "stem": "两端铰支矩形压杆长 $720$ mm，截面 $60\\times30$ mm。已知当 $\\lambda\\ge100$ 用欧拉公式，当 $60\\le\\lambda<100$ 用 $\\sigma_{cr}=304-1.12\\lambda$（MPa）。轴压 $180$ kN，要求安全系数 $2.2$。判断稳定性。",
+    "options": [],
+    "answer": [
+      "$\\lambda=83.14$，$\\sigma_{cr}\\approx210.88$ MPa，实际安全系数约 $2.109$，不满足。"
+    ],
+    "explanation": "**1.** 两方向约束相同，按小惯性半径 $i=30/\\sqrt{12}$ mm 算，$\\lambda=720/i$。\n\n**2.** 柔度落在经验直线段，$\\sigma_{cr}=304-1.12(83.14)$。\n\n**3.** $P_{cr}=210.88(1800)\\approx379.6$ kN，$n=379.6/180=2.109$。许可压力约 $172.54$ kN。\n\n**易错点**　先按两方向约束求柔度。没有进入弹性屈曲区时不能直接套用欧拉公式。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-column-03",
+    "topicIds": [
+      "pinned-column-buckling",
+      "effective-length-slenderness",
+      "section-inertia-radius",
+      "buckling-safety-factor"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "两铰杆长 $4$ m，矩形截面 $60\\times30$ mm，$E=200$ GPa。中点增设理想侧撑，只阻止弱轴弯曲产生的横移，不限制转角。比较加撑前后的临界力，判断加撑后哪一向先失稳。弹性屈曲适用下限为 $\\lambda=100$。",
+    "options": [],
+    "answer": [
+      "加撑前 $16.65$ kN，加撑后 $66.62$ kN，提高到原来的四倍。两个方向的理论临界力相同。"
+    ],
+    "explanation": "**1.** $I_{\\min}=60(30^3)/12=135000$，$I_{\\max}=540000$，单位为 $\\mathrm{mm^4}$。加撑前弱向以 $4000$ mm 计算。\n\n**2.** 加撑后弱向为两个半波，计算长度 $2000$ mm。强向仍用 $4000$ mm。两向柔度均为 $230.94$，可用欧拉公式。\n\n**3.** 分别比较 $\\pi^2EI/L_e^2$。弱向增为四倍，强向不变，恰好相等。\n\n**易错点**　中点侧撑与杆身内铰不同，杆身保持连续，只约束指定方向。另一方向计算长度不变。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-column-04",
+    "topicIds": [
+      "axial-compatibility",
+      "pinned-column-buckling",
+      "buckling-regimes",
+      "validity-checks",
+      "boundary-strategies"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "两端无轴向位移的铰支圆杆，长 $3$ m，直径 $60$ mm，初始无应力。$E=200$ GPa，线膨胀系数 $12\\times10^{-6}/^\\circ\\mathrm C$，比例极限 $200$ MPa。求理想弹性屈曲温升及升温 $15^\\circ\\mathrm C$ 时的稳定安全系数。",
+    "options": [],
+    "answer": [
+      "$\\Delta T_{cr}=20.56^\\circ\\mathrm C$，升温 $15^\\circ\\mathrm C$ 时安全系数约 $1.37$。"
+    ],
+    "explanation": "**1.** 屈曲前总伸长为零，$\\sigma=-E\\alpha\\Delta T$。$i=15$ mm，$\\lambda=3000/15=200$。\n\n**2.** $\\sigma_{cr}=\\pi^2E/200^2=49.35$ MPa，小于比例极限，可用欧拉值。\n\n**3.** 令 $E\\alpha\\Delta T_{cr}=\\sigma_{cr}$ 得温升。工作压应力 $200000(12\\times10^{-6})(15)=36$ MPa，故 $n=49.35/36$。\n\n**易错点**　铰支允许转动。是否产生热压力取决于轴向位移能否释放。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-column-05",
+    "topicIds": [
+      "strength-rigidity",
+      "isolation",
+      "reactions",
+      "pinned-column-buckling",
+      "buckling-safety-factor",
+      "integrated-checks"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "梁 AD 在 A 铰支，在 B 由竖直两端铰接压杆 BC 支承，D 受向下 $P$。$AB=3$ m，$BD=2$ m。杆长 $2$ m，实心直径 $40$ mm，$E=200$ GPa，按欧拉计算，稳定安全系数取 $2$。梁 $W=180\\,\\mathrm{cm^3}$，许用弯曲应力 $150$ MPa。忽略自重。求两条件下的许可外载和相应 A 处反力。",
+    "options": [],
+    "answer": [
+      "梁控制，$P_{\\rm allow}=13.5$ kN，A 对梁竖直向下 $9$ kN，水平反力为零。"
+    ],
+    "explanation": "**1.** 对 A 取矩，$3N=5P$，$A_y=P-N=-2P/3$。压杆两端只传力。\n\n**2.** 压杆 $P_{cr}=\\pi^2 E(\\pi d^4/64)/L^2=62.01$ kN，故 $P\\le(3/5)(62.01/2)=18.60$ kN。\n\n**3.** 梁在 B 处负弯矩绝对值最大，为 $2P$ kN·m（$P$ 以 kN 计）。许用弯矩 $150(180000)/10^6=27$ kN·m，得 $P\\le13.5$ kN。取较小值并代回。\n\n**易错点**　B 是支杆与连续梁的铰接点，梁本身没有断开。B 截面的弯矩不必为零。",
+    "source": "教材模型改编题"
+  },
+  {
+    "id": "select-axial-03",
+    "topicIds": [
+      "isolation",
+      "joint-shift",
+      "joint-projection",
+      "elongation",
+      "allowable"
+    ],
+    "version": 1,
+    "aiAssisted": true,
+    "type": "calculation",
+    "difficulty": "hard",
+    "score": 16,
+    "stem": "两轻杆 AB、CB 在 B 铰接。固定铰 A 在 C 正上方 $3$ m，B 在 C 右侧 $4$ m。B 受向下 $24$ kN。两杆截面积均为 $500\\,\\mathrm{mm^2}$，$E=200$ GPa。求杆力、节点位移，并按 $90$ MPa 许用拉应力求 AB 最小直径。忽略失稳。",
+    "options": [],
+    "answer": [
+      "AB 拉 $40$ kN，CB 压 $32$ kN。B 向左 $1.28$ mm、向下 $5.04$ mm。AB 理论最小直径 $23.79$ mm，整毫米取 $24$ mm。"
+    ],
+    "explanation": "**1.** AB 方向为 $(-4/5,3/5)$。节点平衡给 $N_{AB}=24/(3/5)=40$ kN，$N_{CB}=-32$ kN。\n\n**2.** 按原截面，$\\Delta_{AB}=2$ mm，$\\Delta_{CB}=-1.28$ mm。取向右、向上为正，$u=-1.28$，$0.8u-0.6v=2$，得 $v=-5.04$。\n\n**3.** 圆杆 $d\\ge\\sqrt{4(40000)/(90\\pi)}$ mm，向上取整后复核应力 $88.42$ MPa。\n\n**易错点**　投影用固定端指向活动端的单位向量。计算原结构位移时不要提前改变截面。",
+    "source": "讲义模型改编题"
+  }
+]

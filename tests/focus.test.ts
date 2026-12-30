@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { retired } from "../src/modules/content/retired";
 import { catalog } from "../src/modules/content";
 import {
   focusFor,
@@ -8,10 +9,11 @@ import {
   focusSets,
   focusedDrawings,
   focusedQuestions,
+  foundations,
 } from "../src/modules/content/pilot";
 import { questionDrawing, solutionDrawing } from "../src/modules/content/diagrams";
 import { filterQuestions, emptyLearning, isObjective, rate, submit } from "../src/modules/learning";
-import { recallOf } from "../src/modules/content/recall2027";
+import { patternFor } from "../src/modules/content/patterns";
 
 test("齿轮轴图中危险直径平行于横向合力，中性轴与之垂直", () => {
   const svg = readFileSync("public/mechanics/pilot-shaft-10-solution.svg", "utf8");
@@ -31,22 +33,26 @@ test("齿轮轴图中危险直径平行于横向合力，中性轴与之垂直",
   assert.ok(Math.abs(nx * dx + ny * dy) < 1e-8);
 });
 
-test("三个原创专项按难度排序，题面唯一，可按知识点查找，未混入回忆卷", () => {
+test("六个综合专题按难度排序，题面唯一，可按知识点查找，未混入必做题", () => {
   const ids = focusedQuestions.map((q) => q.id);
   assert.equal(new Set(ids).size, 30);
   assert.equal(new Set(catalog.questions.map((q) => q.stem.trim())).size, catalog.questions.length);
   const state = emptyLearning();
   for (const set of focusSets) {
-    assert.equal(set.questions.length, 10);
-    assert.equal(set.titles.length, 10);
-    assert.equal(new Set(set.titles).size, 10);
+    assert.equal(set.questions.length, 5);
+    assert.equal(set.titles.length, 5);
+    assert.equal(new Set(set.titles).size, 5);
     assert.equal(focusRun(set.questions.map((q) => q.id)), set);
     const levels = set.questions.map((q) => q.difficulty);
-    assert.deepEqual(levels, ["easy", "easy", ...Array(5).fill("medium"), "hard", "hard", "hard"]);
+    assert.deepEqual(levels, ["medium", "medium", "hard", "hard", "hard"]);
     set.questions.forEach((q, i) => {
-      assert.equal(q.id, "pilot-" + set.id + "-" + String(i + 1).padStart(2, "0"));
+      const prior = "select-" + set.id + "-" + String(i + 1).padStart(2, "0");
+      assert.equal(q.id, retired.has(prior) ? prior + "-v2" : prior);
+      assert.ok(!retired.has(q.id));
       assert.equal(focusFor(q.id), set);
-      assert.ok(q.source.startsWith("原创专项") && !recallOf(q.id));
+      assert.ok(
+        (q.source === "讲义模型改编题" || q.source.startsWith("教材配套题 · ")) && !patternFor(q.id),
+      );
       assert.ok(q.explanation.includes("易错点") && q.explanation.split("\n\n").length >= 3);
       for (const topicId of q.topicIds) {
         assert.ok(
@@ -65,7 +71,7 @@ test("三个原创专项按难度排序，题面唯一，可按知识点查找�
 
 test("专题图件与题号、尺寸和白名单一致，题图与解答图分离", () => {
   const keys = new Set<string>();
-  for (const q of focusedQuestions) {
+  for (const q of [...foundations, ...focusedQuestions]) {
     const image = questionDrawing(q);
     assert.ok(image);
     assert.equal(image.src, "/mechanics/" + q.id + ".svg");

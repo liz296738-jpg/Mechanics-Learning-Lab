@@ -1,83 +1,90 @@
-"""在公开版本检查知识点、原题、自评和专项练习。"""
-from playwright.sync_api import expect, sync_playwright
-from browser import BASE_URL, check_width
+"""Check course → shared exercises, filters, attempts and retired public routes."""
+from playwright.sync_api import sync_playwright,expect
+import re, os
+from pathlib import Path
+from browser import BASE_URL,check_width
 
-
-def verify(browser, width):
-    page = browser.new_page(viewport={"width": width, "height": 860},
-                            is_mobile=width < 650, has_touch=width < 650)
-    page.set_default_timeout(16000)
-    main = page.locator("main")
-    dialog = page.get_by_role("dialog", name="真题与详解", exact=True)
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-    page.goto(BASE_URL + "/course", wait_until="networkidle")
-    expect(main.locator(".lesson-line")).to_have_count(64)
-    main.get_by_role("searchbox", name="查找知识点").fill("压杆稳定")
-    main.get_by_role("link", name="稳定安全系数与结构许可外载").click()
-    expect(main).to_contain_text("讲义第 55 页")
-    main.get_by_role("button", name="真题自练").click()
-    expect(dialog).to_contain_text("计算题 · 七")
-    expect(dialog.locator("img").first).to_be_visible()
-    expect(dialog.get_by_text("解题思路")).to_have_count(0)
-    dialog.get_by_role("textbox").fill("临时思路不保存")
-    dialog.get_by_role("button", name="查看参考解答").click()
-    expect(dialog).to_contain_text("解题思路")
-    expect(dialog).to_contain_text("§11.5")
-    expect(dialog.locator(".katex-error")).to_have_count(0)
-    dialog.get_by_role("button", name="再练一次").click()
-    assert "临时思路不保存" not in page.evaluate("JSON.stringify(localStorage)")
-    dialog.get_by_role("button", name="下一题").click()
-    expect(dialog.get_by_role("textbox")).to_have_value("")
-    expect(dialog.get_by_text("解题思路")).to_have_count(0)
-    dialog.get_by_role("button", name="上一题").click()
-    expect(dialog).to_contain_text("本机自评 · 再练一次")
-    assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth+1")
-    page.keyboard.press("Escape")
+def exercise(browser,width):
+    page=browser.new_page(viewport={"width":width,"height":880},is_mobile=width<600,has_touch=width<600,locale="zh-CN",reduced_motion="reduce")
+    page.set_default_timeout(9000)
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.on("response",lambda r:errors.append(r.url) if r.status>=400 or "/exam-papers/" in r.url or "/recall/" in r.url else None)
+    main=page.locator("main")
+    def go(dest):
+        page.goto(BASE_URL.rstrip("/") + dest,wait_until="networkidle")
+        assert not re.search("回忆重构|查看原卷|真题自练|历年真题",page.locator("body").inner_text())
+        check_width(page)
+    def screen(tag):
+        if os.environ.get("TYPE_SHOTS"):
+            page.screenshot(path=str(Path(os.environ['TYPE_SHOTS'])/f'{tag}-{width}.png'))
+    def pick(label,v):
+        main.get_by_role('combobox',name=label,exact=True).select_option(v)
+    go("/papers/")
+    expect(main).to_contain_text("304 道原创训练题")
+    screen("library")
+    pick("练习组","g1")
+    expect(main).to_contain_text("18 题")
+    main.get_by_role("button",name="重置筛选").click()
+    pick("题型","作图")
+    expect(main).to_contain_text("24 题")
+    main.locator('summary').first.click()
+    expect(main.locator("details[open] img").first).to_be_visible()
+    main.locator("[data-pattern]").first.click()
+    expect(main.locator(".run-progress")).to_contain_text("1 / 1")
+    main.locator(".submit").click()
+    expect(main.locator("[data-drawing='解答图'] img")).to_be_visible()
+    main.get_by_role("button",name="自评正确").click()
     check_width(page)
-    page.goto(BASE_URL + "/practice", wait_until="networkidle")
-    main.get_by_role("button", name="历年真题自练").click()
-    expect(main).to_contain_text("开始真题自练（292 题）")
-    main.get_by_label("自评状态").select_option("再练一次")
-    main.get_by_label("章节").select_option("stability")
-    expect(main).to_contain_text("开始真题自练（1 题）")
-    main.get_by_role("button", name="开始真题自练").click()
-    expect(dialog).to_contain_text("计算题 · 七")
-    page.keyboard.press("Escape")
-    page.goto(BASE_URL + "/analysis?paper=swust-819-2022", wait_until="networkidle")
-    main.get_by_role("button", name="计算 六").click()
-    dialog.get_by_role("button", name="查看参考解答").click()
-    expect(dialog.get_by_role("img", name="解答配图")).to_be_attached()
-    assert dialog.evaluate("d=>Array.from(d.querySelectorAll('img')).every(i=>i.naturalWidth>0)")
-    page.keyboard.press("Escape")
-    expect(page.get_by_role("dialog", name="年度考点明细")).to_be_visible()
-    page.keyboard.press("Escape")
-    page.goto(BASE_URL + "/papers", wait_until="networkidle")
-    main.get_by_label("包含题型").select_option("选择")
-    main.get_by_role("button", name="选择题自练").first.click()
-    dialog.get_by_role("group", name="选择作答").get_by_role("button").first.click()
-    dialog.get_by_role("button", name="查看参考解答").click()
-    expect(dialog).to_contain_text("选项辨析")
-    page.keyboard.press("Escape")
-    page.goto(BASE_URL + "/topics/fillet-weld", wait_until="networkidle")
-    expect(main).to_contain_text("暂未找到直接对应的真题")
-    main.get_by_role("button", name="开始练习").click()
-    main.get_by_role("button", name="提交并查看解析").click()
-    expect(main.get_by_role("heading", name="答案解析")).to_be_visible()
+    go("/topics/combined-torsion-strength/")
+    block=main.get_by_role("region",name="必做题")
+    expect(block).to_be_visible()
+    first=block.locator("[data-pattern]").first
+    key=first.get_attribute("data-pattern")
+    first.click()
+    expect(main.locator(".run-progress")).to_contain_text("1 / 1")
+    question=main.locator(".stem").inner_text()
+    picture=main.locator("[data-drawing='练习图'] img")
+    expect(picture).to_be_visible()
+    picture.evaluate("img=>img.decode()")
+    screen("practice")
+    main.get_by_role("button",name="收藏",exact=True).click()
+    if main.locator(".option").count():main.locator(".option").first.click()
+    main.locator(".submit").click()
+    expect(main).to_contain_text("易错点")
+    page.reload(wait_until="networkidle")
+    expect(main).to_contain_text("易错点")
     expect(main.locator(".katex-error")).to_have_count(0)
     check_width(page)
-    assert not errors, errors
+    go("/papers/?lesson=combined-torsion-strength")
+    expect(main.locator("[data-pattern]").first).to_have_attribute("data-pattern",key)
+    pick("练习状态","favorite")
+    expect(main.locator("[data-pattern]")).to_have_count(1)
+    main.locator("[data-pattern]").first.click()
+    expect(main.get_by_role("button",name="已收藏")).to_be_visible()
+    assert main.locator(".stem").inner_text()==question
+    go("/analysis/")
+    main.get_by_role("button",name="查看压杆稳定考查明细").click()
+    dialog=page.get_by_role("dialog")
+    expect(dialog).to_contain_text("题量")
+    dialog.locator('tbody a').first.click()
+    expect(main.get_by_role("combobox",name="主考点")).to_have_value("压杆稳定")
+    expect(main.locator("[data-pattern]").first).to_be_visible()
+    go("/practice/?mode=exams")
+    expect(main).to_contain_text("304 道原创训练题")
+    screen("filters")
+    pick("主考点","圆轴扭转")
+    pick("题型","计算")
+    main.get_by_role("button",name=re.compile("^开始练习")).first.click()
+    expect(main.locator(".run-progress")).to_contain_text("1 / 15")
+    check_width(page)
+    assert not errors,errors[:5]
+    print(width,'课程、总库、跨入口收藏、作图解答、自评、考情与分组训练通过',flush=True)
     page.close()
-    print(width, "知识点、真题练习与解答、自评筛选、复习和原创题通过", flush=True)
 
-
-if __name__ == "__main__":
-    expect.set_options(timeout=16000)
-    with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome")
+if __name__=="__main__":
+    with sync_playwright() as driver:
+        browser=driver.chromium.launch(channel='msedge',headless=True)
         try:
-            for width in (390, 820, 1440):
-                verify(browser, width)
-        finally:
-            browser.close()
+            for w in [390,320,1440]:exercise(browser,w)
+        finally:browser.close()

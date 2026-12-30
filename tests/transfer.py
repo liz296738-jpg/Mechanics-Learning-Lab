@@ -41,8 +41,10 @@ def exercise(browser):
 
     page.on("request", check_network)
     try:
-        goto(BASE_URL, "/")
-        main.get_by_role("group", name="选择答案").get_by_role("button", name="竖直向上").click()
+        # 每日一练会根据学习记录轮换。使用课程内固定的错题样本验证迁移。
+        goto(BASE_URL, "/topics/normal-force/")
+        main.get_by_role("button", name="开始练习").click()
+        main.get_by_role("group", name="选择答案").get_by_role("button").first.click()
         button("提交答案").click()
         expect(main.get_by_text("已加入错题本")).to_be_visible()
         button("收藏").click()
@@ -58,6 +60,11 @@ def exercise(browser):
             button("导出学习记录").click()
         payload = result.value.path().read_bytes()
         assert "imports" not in json.loads(payload)
+        # A completed single-question run has no queue to resume on the other device.
+        run = original[0]["run"]
+        assert len(run["ids"]) == len(run["submitted"]) == 1
+        assert json.loads(payload)["run"] is None
+        original[0]["run"] = None
         goto(target, "/records/")
         assert snapshot() == [None, None]
         main.locator("summary").filter(has_text="迁移学习记录").click()
@@ -73,10 +80,10 @@ def exercise(browser):
         file.set_input_files(data)
         button("确认合并").click()
         expect(main.locator(".record")).to_have_count(1)
-        assert snapshot() == original
+        assert snapshot() == original, (list(original[0]), [k for k in original[0] if snapshot()[0].get(k) != original[0][k]])
         check_width(page)
         page.reload(wait_until="networkidle")
-        assert snapshot() == original
+        assert snapshot() == original, (list(original[0]), [k for k in original[0] if snapshot()[0].get(k) != original[0][k]])
         main.locator(".record").first.click()
         expect(main.get_by_role("heading", name="答案解析")).to_be_visible()
         expect(button("已收藏")).to_be_visible()

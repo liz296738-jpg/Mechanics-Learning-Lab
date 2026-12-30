@@ -1,12 +1,13 @@
 "use client";
 
+import { patternName } from "@/modules/content/practice-labels";
 import Link from "next/link";
-import { recallPath } from "../content/recall2027";
 import { Fragment, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CalendarRange, CircleHelp, Info } from "lucide-react";
 import { LinkLabel } from "@/components/ui";
 import { catalog } from "../content";
+import { countItems } from "./model";
 import { archive } from "./archive";
 import { groupPapers, yearsOf, windowYears, type Basis, type Occurrence } from "./model";
 import { Composition } from "./composition";
@@ -99,7 +100,7 @@ function Report({ initial }: { initial?: string }) {
           <CalendarRange size={17} />
           <strong>{period} 年</strong>
           <span>{sample.papers.length} 份试卷</span>
-          <span>{sample.items.length} 道题</span>
+          <span>{countItems(sample.items)} 道题</span>
           <span>{sample.total} 分</span>
         </div>
         <button className="text-link" onClick={() => setMethod(true)}>
@@ -109,10 +110,10 @@ function Report({ initial }: { initial?: string }) {
       </div>
       {code === catalog.subject.code && (
         <div className="text-sm muted">
-          <Link className="text-link" href={recallPath}>
-            <LinkLabel>2027 年回忆重构卷</LinkLabel>
+          <Link className="text-link" href="/papers">
+            <LinkLabel>{patternName}</LinkLabel>
           </Link>
-          {"　"}填空 3 题、选择 4 题、计算 5 题，单独练习，不计入考情统计。
+          {"　"}按考点练习原创题，练习数据不计入历史统计。
         </div>
       )}
       {!!inferred.length && (
@@ -124,7 +125,7 @@ function Report({ initial }: { initial?: string }) {
           </span>
         </label>
       )}
-      {sample.items.length ? (
+      {countItems(sample.items) ? (
         <Fragment key={[code, range, omit].join("-")}>
           <Composition
             sample={sample}
@@ -137,9 +138,7 @@ function Report({ initial }: { initial?: string }) {
       ) : (
         <p className="panel item">当前范围内没有可统计的试卷。</p>
       )}
-      <p className={styles.source}>
-        数据来自《历年真题逐题详解》的题目索引与详解索引，仅统计已收录的试卷。
-      </p>
+      <p className={styles.source}>统计范围为已收录的 2011–2022 年历史样本，频率仅供复习参考。</p>
       {method && <Method close={() => setMethod(false)} />}
       {detail && <Breakdown sample={sample} detail={detail} close={() => setDetail(null)} />}
     </div>

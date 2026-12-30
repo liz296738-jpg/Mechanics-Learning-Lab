@@ -1,5 +1,7 @@
+import { retired } from "@/modules/content/retired";
 import { z } from "zod";
 import { catalog, questionSchema, type Question } from "@/modules/content";
+import { questionAtVersion } from "@/modules/content/patterns";
 import { emptyLearning, learningSchema } from "@/modules/learning";
 
 const item = z.strictObject({
@@ -27,7 +29,7 @@ export function initialSnapshot(): Snapshot {
 
 export function decodeSnapshot(raw: string) {
   const snapshot = snapshotSchema.parse(JSON.parse(raw));
-  const ids = new Set(catalog.questions.map((q) => q.id));
+  const ids = new Set([...retired.keys(), ...catalog.questions.map((q) => q.id)]);
   const reserved = new Set([...catalog.topics, ...catalog.papers].map((item) => item.id));
   for (const { question } of snapshot.imports) {
     if (
@@ -39,6 +41,8 @@ export function decodeSnapshot(raw: string) {
     }
     ids.add(question.id);
   }
+  // A withdrawn activity must not block the rest of the local learning record.
+  if (snapshot.run?.ids.some((id) => retired.has(id) || /^recall-2027-/.test(id))) snapshot.run = null;
   if (snapshot.run) {
     const { ids: queue, submitted } = snapshot.run;
     const questions = new Map(availableQuestions(snapshot.imports).map((q) => [q.id, q]));
@@ -49,7 +53,11 @@ export function decodeSnapshot(raw: string) {
       submitted.length > queue.length ||
       submitted.some((id, i) => {
         const a = attempts.get(id);
-        return !a || a.questionId !== queue[i] || a.questionVersion !== questions.get(queue[i])?.version;
+        return (
+          !a ||
+          a.questionId !== queue[i] ||
+          !questionAtVersion(questions.get(queue[i]), a.questionVersion)
+        );
       })
     )
       throw new Error("练习会话与作答记录不符");

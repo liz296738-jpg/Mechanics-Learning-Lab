@@ -2,15 +2,9 @@ import type { Paper } from "../content";
 
 export type IndexedQuestion = {
   kind: string;
-  number: string;
-  points: number;
   topic: string;
-  detail: string;
-  page: string;
-  figurePage: string;
-  reference: string;
-  note: string;
-  ordinal: number;
+  points: number;
+  count: number;
 };
 
 export type ExamPaper = Paper & { items: IndexedQuestion[] };
@@ -31,6 +25,9 @@ export const kinds = Object.keys(palette);
 export function percent(value: number, total: number) {
   return total ? ((value * 100) / total).toFixed(1).replace(/\.0$/, "") + "%" : "—";
 }
+export function countItems(items: IndexedQuestion[]) {
+  return items.reduce((sum, row) => sum + row.count, 0);
+}
 export function points(items: Pick<IndexedQuestion, "points">[]) {
   return items.reduce((sum, q) => sum + q.points, 0);
 }
@@ -48,11 +45,11 @@ export function groupPapers(papers: ExamPaper[]) {
 export type Sample = ReturnType<typeof groupPapers>;
 
 export function distribution(items: IndexedQuestion[], basis: Basis) {
-  const total = basis === "score" ? points(items) : items.length;
+  const total = basis === "score" ? points(items) : countItems(items);
   const shares = kinds
     .map((kind) => {
       const rows = items.filter((q) => q.kind === kind);
-      const value = basis === "score" ? points(rows) : rows.length;
+      const value = basis === "score" ? points(rows) : countItems(rows);
       return { kind, value, ratio: total ? value / total : 0, label: percent(value, total) };
     })
     .filter((s) => s.value > 0);
@@ -72,7 +69,7 @@ export function topicRows(sample: Sample, kind: string, basis: FrequencyBasis) {
   return Array.from(groups, ([topic, rows]) => {
     const annual = sample.years.map((year) => {
       const matches = rows.filter((q) => q.paper.year === year);
-      return { year, score: points(matches), count: matches.length };
+      return { year, score: points(matches), count: countItems(matches) };
     });
     const hits =
       basis === "year"
@@ -83,7 +80,7 @@ export function topicRows(sample: Sample, kind: string, basis: FrequencyBasis) {
     (a, b) =>
       b.hits - a.hits ||
       b.score - a.score ||
-      b.rows.length - a.rows.length ||
+      countItems(b.rows) - countItems(a.rows) ||
       a.topic.localeCompare(b.topic, "zh"),
   );
 }

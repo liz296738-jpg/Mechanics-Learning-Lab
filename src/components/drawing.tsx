@@ -4,21 +4,26 @@ import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { ZoomIn, ZoomOut, X } from "lucide-react";
 import type { Question } from "@/modules/content";
-import { questionDrawing, type DrawingData } from "@/modules/content/diagrams";
+import { useOriginal } from "./use-original";
+import { questionDrawing, solutionDrawing, type DrawingData } from "@/modules/content/diagrams";
 import { Figure } from "./figure";
 import { useModal } from "./use-modal";
 
 function Enlarged({
   children,
   label,
+  largeScan,
   close,
 }: {
   children: ReactNode;
   label: string;
+  largeScan: boolean;
   close: () => void;
 }) {
   const dialog = useModal();
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(() =>
+    largeScan && window.matchMedia("(max-width: 650px)").matches ? 2 : 1,
+  );
   return (
     <dialog
       className="drawing-dialog"
@@ -49,20 +54,25 @@ function Enlarged({
   );
 }
 
-type Props = { label: "概念图" | "例题图" | "练习图" | "解答图" } & (
+type Props = { original?: boolean; label: "概念图" | "例题图" | "练习图" | "解答图" } & (
   { image: DrawingData; children?: never } | { image?: never; children: ReactNode }
 );
 
-export function Drawing({ label, image, children }: Props) {
+export function Drawing({ label, image, children, original }: Props) {
   const [open, setOpen] = useState(false);
   const art = image ? (
     <Image src={image.src} alt={image.alt} width={image.width} height={image.height} unoptimized />
   ) : (
     children
   );
-  const maxWidth = image ? Math.min(610, image.width * 1.78, (330 * image.width) / image.height) : 450;
+  const maxWidth =
+    original && image
+      ? Math.min(image.width, label === "解答图" ? 820 : 620)
+      : image
+        ? Math.min(610, image.width * 1.78, (330 * image.width) / image.height)
+        : 450;
   return (
-    <figure className="drawing" data-drawing={label}>
+    <figure className={original ? "drawing original" : "drawing"} data-drawing={label}>
       <button
         className="diagram drawing-sheet"
         aria-label={"放大查看" + label}
@@ -73,7 +83,11 @@ export function Drawing({ label, image, children }: Props) {
         <ZoomIn className="drawing-zoom" size={17} aria-hidden="true" />
       </button>
       {open && (
-        <Enlarged label={label} close={() => setOpen(false)}>
+        <Enlarged
+          label={label}
+          largeScan={!!original && label === "解答图"}
+          close={() => setOpen(false)}
+        >
           {art}
         </Enlarged>
       )}
@@ -82,6 +96,12 @@ export function Drawing({ label, image, children }: Props) {
 }
 
 export function QuestionDiagram({ question }: { question: Question }) {
+  const original = useOriginal(question.id);
+  if (original) {
+    return original.figures.map((image) => (
+      <Drawing key={image.src} label="练习图" image={image} original />
+    ));
+  }
   const drawing = questionDrawing(question);
   if (drawing) return <Drawing label="练习图" image={drawing} />;
   if (question.figure)
@@ -91,4 +111,9 @@ export function QuestionDiagram({ question }: { question: Question }) {
       </Drawing>
     );
   return null;
+}
+
+export function SolutionDiagram({ id }: { id: string }) {
+  const image = solutionDrawing(id);
+  return image ? <Drawing label="解答图" image={image} /> : null;
 }

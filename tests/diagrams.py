@@ -46,13 +46,15 @@ def check(browser, width):
     page.keyboard.press("Escape")
     expect(dialog).to_have_count(0)
     page.get_by_role("button", name="开始练习").click()
+    # Wait until navigation completes. Course cards now also contain exercise images.
+    expect(page.locator("main .run-progress")).to_be_visible()
     item = page.locator("[data-drawing='练习图'] img")
-    expect(item).to_have_attribute("src","/mechanics/40-drill.svg")
+    expect(item).to_have_attribute("src","/mechanics/select-beam-02-v2.svg")
     click("放大查看练习图")
     click("关闭大图")
     click("提交并查看解析")
     expect(page.locator(".solution")).to_be_visible()
-    expect(item).to_have_attribute("src","/mechanics/40-drill.svg")
+    expect(item).to_have_attribute("src","/mechanics/select-beam-02-v2.svg")
     assert not errors, errors[:3]
     page.close()
     print("diagrams OK", width, flush=True)

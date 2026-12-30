@@ -1,11 +1,15 @@
 "use client";
 
+import { retired } from "../content/retired";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, BookMarked, Check, RefreshCcw, X } from "lucide-react";
 import { Back, Empty, LinkLabel, Loading } from "@/components/ui";
-import { SolutionDiagram } from "@/modules/exams/solution-diagram";
-import { recallOf, recallPath, recallPDF } from "@/modules/content/recall2027";
+import { Drawing } from "@/components/drawing";
+import { solutionDrawing } from "../content/diagrams";
+import { patternFor, patternUrl, questionAtVersion } from "../content/patterns";
+import { OriginalAnswer } from "@/components/original-answer";
+import { useOriginal } from "@/components/use-original";
 import { Rich } from "@/components/markdown";
 import { useStudy } from "@/modules/study/provider";
 import { addMistake, isObjective, rate } from "@/modules/learning";
@@ -19,11 +23,16 @@ export function ReviewById() {
 
 function Review({ id }: { id: string }) {
   const { learning, questions, catalog, imports, run, learn, ready, start } = useStudy();
-  if (!ready) return <Loading />;
   const a = learning.attempts.find((row) => row.id === id);
+  const original = useOriginal(a?.questionId);
+  if (!ready) return <Loading />;
   const active = questions.find((item) => item.id === a?.questionId);
-  const q = active ?? imports.find((i) => i.question.id === a?.questionId)?.question;
-  if (!a || !q || a.questionVersion !== q.version)
+  const current =
+    active ??
+    retired.get(a?.questionId ?? "") ??
+    imports.find((i) => i.question.id === a?.questionId)?.question;
+  const q = a && questionAtVersion(current, a.questionVersion);
+  if (!a || !q)
     return (
       <Empty
         title="找不到这次作答或对应版本"
@@ -37,7 +46,8 @@ function Review({ id }: { id: string }) {
   const inRun = run && run.submitted.at(-1) === id;
   const next = inRun && run.submitted.length < run.ids.length;
   const objective = isObjective(q);
-  const recall = recallOf(q.id);
+  const pattern = patternFor(q.id);
+  const solution = solutionDrawing(q.id);
   const focus = focusFor(q.id);
   const group = inRun && focusRun(run.ids);
   return (
@@ -45,6 +55,9 @@ function Review({ id }: { id: string }) {
       <Back href="/records">学习记录</Back>
       <section className="panel article">
         <QuestionHeading question={q} />
+        {active && q.version !== active.version && (
+          <p className="muted mb-3 text-sm">这里保留了作答时的选项。重新练习时会使用更新后的选项。</p>
+        )}
         <QuestionBody question={q} />
         {objective && (
           <div className="review-options">
@@ -90,13 +103,21 @@ function Review({ id }: { id: string }) {
             <strong>我的答案</strong>
             <p className="whitespace-pre-wrap">{a.answer.join("、") || "纸上作答"}</p>
           </div>
-          <div>
-            <strong>参考答案</strong>
-            <Rich>{q.answer.join("、")}</Rich>
-          </div>
+          {(!original || objective) && (
+            <div>
+              <strong>{original ? "正确选项" : "参考答案"}</strong>
+              <Rich>{q.answer.join("、")}</Rich>
+            </div>
+          )}
         </div>
-        <SolutionDiagram id={q.id} />
-        <Rich>{q.explanation}</Rich>
+        {original ? (
+          <OriginalAnswer original={original} />
+        ) : (
+          <>
+            {solution && <Drawing label="解答图" image={solution} />}
+            <Rich>{q.explanation}</Rich>
+          </>
+        )}
         {!objective && result === null && (
           <div className="actions mt-4">
             <button className="btn secondary" onClick={() => learn((s) => rate(s, id, true))}>
@@ -110,6 +131,11 @@ function Review({ id }: { id: string }) {
           </div>
         )}
         <div className="flex items-center flex-wrap gap-3 mt-5">
+          {pattern && (
+            <Link className="text-link" href={patternUrl(pattern.area)}>
+              <LinkLabel>同类题型</LinkLabel>
+            </Link>
+          )}
           {focus && (
             <Link className="text-link" href={focusUrl(focus)}>
               <LinkLabel>返回专题</LinkLabel>
@@ -130,21 +156,7 @@ function Review({ id }: { id: string }) {
         </div>
         <p className="muted text-xs mt-4">
           {q.source}
-          {recall && (
-            <>
-              {" "}
-              · 本站参考解析　
-              <a
-                className="text-link"
-                href={recallPDF + "#page=" + recall.page}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <LinkLabel external>查看题目 PDF</LinkLabel>
-              </a>
-            </>
-          )}
-          {!active && " · 已撤回，仅保留历史解析"}
+          {!active && (retired.has(q.id) ? " · 旧版练习，仅供回看" : " · 已撤回，仅保留历史解析")}
         </p>
         <div className="rule" />
         <div className="actions">
@@ -157,8 +169,8 @@ function Review({ id }: { id: string }) {
             <Link
               className="btn"
               href={
-                recall && inRun && run.ids.every((id) => recallOf(id))
-                  ? recallPath
+                pattern && inRun && run.ids.every((id) => patternFor(id))
+                  ? patternUrl(pattern.area)
                   : group
                     ? focusUrl(group)
                     : inRun

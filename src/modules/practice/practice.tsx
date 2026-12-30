@@ -4,14 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, ListOrdered, Shuffle } from "lucide-react";
-import { Back, Empty, LinkLabel, Loading, PageHeading, Progress, Select } from "@/components/ui";
+import { Back, Empty, Loading, PageHeading, Progress, Select } from "@/components/ui";
 import { useStudy } from "@/modules/study/provider";
 import { difficultyLabels, questionTypeLabels } from "@/modules/content";
 import { filterQuestions, shuffle, type PracticeFilter } from "@/modules/learning";
 import { AnswerForm, QuestionHeading } from "./answers";
-import { recallOf, recallPath } from "@/modules/content/recall2027";
-import { ExamSetup } from "../exams/setup";
 import { focusFor, focusRun, focusSets, focusUrl } from "../content/pilot";
+import { PatternLibrary } from "./pattern-library";
+import { patternName, extraName } from "../content/practice-labels";
+import { patternFor, patternUrl } from "../content/patterns";
 import { FocusPractice } from "./focus-practice";
 import styles from "./focus.module.css";
 
@@ -50,9 +51,11 @@ function Setup() {
           .filter((q) =>
             source === "focus"
               ? focusFor(q.id)
-              : source === "recall"
-                ? recallOf(q.id)
-                : !recallOf(q.id) && !focusFor(q.id),
+              : source === "patterns"
+                ? patternFor(q.id)
+                : source === "extra"
+                  ? !patternFor(q.id)
+                  : !patternFor(q.id) && !focusFor(q.id),
           )
           .map((q) => q.id)
       : undefined,
@@ -62,7 +65,7 @@ function Setup() {
       <PageHeading title="专项练习" subtitle="选择练习范围和顺序，按自己的节奏作答。" />
       <div className={styles.modes} role="group" aria-label="练习模式">
         <button className="btn secondary" aria-pressed={!exam && !focus} onClick={() => selectMode("")}>
-          巩固练习
+          自主选题
         </button>
         <button
           className="btn secondary"
@@ -74,7 +77,7 @@ function Setup() {
           专题强化
         </button>
         <button className="btn secondary" aria-pressed={exam} onClick={() => selectMode("?mode=exams")}>
-          历年真题自练
+          {patternName}
         </button>
       </div>
       {run && run.ids.length > run.submitted.length && (
@@ -85,7 +88,7 @@ function Setup() {
       {focus ? (
         <FocusPractice set={focus} />
       ) : exam ? (
-        <ExamSetup />
+        <PatternLibrary embedded />
       ) : (
         <section className="panel article">
           <h2 className="first-title">练习范围</h2>
@@ -136,17 +139,13 @@ function Setup() {
               onChange={setSource}
               options={{
                 "": "全部来源",
-                practice: "巩固练习",
-                focus: "原创专题强化",
-                recall: "2027 年回忆重构卷",
+                patterns: patternName,
+                extra: extraName,
+                practice: "仅基础练习",
+                focus: "仅专题强化",
               }}
             />
           </div>
-          {source === "recall" && (
-            <Link className="text-link mt-3" href={recallPath}>
-              <LinkLabel>查看 2027 年回忆重构卷与配套解析</LinkLabel>
-            </Link>
-          )}
           <h2>练习顺序</h2>
           <div className="actions">
             <button className="btn secondary" aria-pressed={!random} onClick={() => setRandom(false)}>
@@ -207,7 +206,13 @@ export function Practice() {
   if (!q) return <Empty title="题目已撤回" href="/practice" action="重新选题" />;
   return (
     <div className="reading">
-      <Back href={focus ? focusUrl(focus) : "/practice"}>{focus ? focus.title : "返回选题"}</Back>
+      <Back
+        href={
+          focus ? focusUrl(focus) : patternFor(q.id) ? patternUrl(patternFor(q.id)!.area) : "/practice"
+        }
+      >
+        {focus ? focus.title : "返回选题"}
+      </Back>
       <div className="run-progress">
         <strong>
           第 {step + 1} / {run.ids.length} 题

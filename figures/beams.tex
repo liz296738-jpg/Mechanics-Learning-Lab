@@ -557,9 +557,10 @@
   \draw[solidpart] (245:8.3) arc[start angle=245,end angle=295,radius=8.3]--(295:9.7) arc[start angle=295,end angle=245,radius=9.7]--cycle;
   \foreach \a in {250,255,...,290}{\draw[ink!42] (\a:8.3)--(\a:9.7);}
   \draw[teal,dashed,very thick] (245:9) arc[start angle=245,end angle=295,radius=9];
+  % Equal and opposite end couples about the neutral-axis endpoints.
+  \draw[force] (245:9) ++(240:1.25) arc[start angle=240,end angle=120,radius=1.25];
+  \draw[force] (295:9) ++(-60:1.25) arc[start angle=-60,end angle=60,radius=1.25];
 \end{scope}
-\draw[force] (-4.32,1.65) arc[start angle=90,end angle=270,radius=.79];
-\draw[force] (4.32,.07) arc[start angle=-90,end angle=90,radius=.79];
 \node[left,text=warm] at (-5.17,.86) {$M$};
 \node[right,text=warm] at (5.17,.86) {$M$};
 \draw[mute] (-1.43,.83)--(-1.85,1.8) node[above] {上层缩短};

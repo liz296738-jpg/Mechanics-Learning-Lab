@@ -82,7 +82,7 @@
 % @diagram 42-example | 三支点连续梁由两个 4 m 跨组成，均布载荷 4 kN/m 作用于全梁
 \draw[beam](0,0)--(9.6,0);
 \udl{0}{9.6}{0}{$4\,\mathrm{kN/m}$}
-\pin{0}{0}\roller{4.8}{0}\roller{9.6}{0}
+\pin{0}{0}\underroller{4.8}{0}\roller{9.6}{0}
 \foreach \x/\labelname in {0/A,4.8/B,9.6/C}{
   \node[left]at({\x-.36},-.29){$\labelname$};
   \draw[mute,thin](\x,-.82)--(\x,-1.72);}
@@ -92,7 +92,7 @@
 % @diagram 42-drill | 同一支承点的位移示意，解除中间支座会向下移动 6 mm，实际支座下沉 1 mm
 \draw[guide](0,0)--(10,0)node[left,pos=0]{$0$};
 \draw[beam](2,-.54)--(6,-.54);
-\roller{4}{-.54}
+\underroller{4}{-.54}
 \draw[guide](1,-3.24)--(10,-3.24);
 \draw[dim](1.6,0)--(1.6,-.54);
 \node[anchor=east]at(1.52,-.6){$1\,\mathrm{mm}$};

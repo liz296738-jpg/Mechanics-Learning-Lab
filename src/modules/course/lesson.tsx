@@ -8,13 +8,13 @@ import { Rich } from "@/components/markdown";
 import { Figure } from "@/components/figure";
 import { Drawing } from "@/components/drawing";
 import { lessonDrawing } from "@/modules/content/diagrams";
+import { noteActivity, useDaily } from "@/modules/study/daily-browser";
 import { useStudy } from "@/modules/study/provider";
 import { completeTopic, visitTopic } from "@/modules/learning";
-import { TopicRecall } from "../exams/recall";
-import { recallOf } from "../content/recall2027";
 import { focusSets, focusUrl } from "../content/pilot";
-import { LessonExams } from "../exams/lesson-exams";
-import { relatedExams } from "../exams/related";
+import { LessonPatterns } from "../practice/pattern-library";
+import { practiceGroups } from "../content/patterns";
+import { extraName } from "../content/practice-labels";
 import { Workbook } from "./workbook";
 import { ExtraDiagram } from "./extra-diagram";
 import { ShaftModel } from "./shaft";
@@ -29,18 +29,22 @@ export function Lesson({ id }: { id: string }) {
     start,
     questions,
   } = useStudy();
+  const daily = useDaily();
   const index = topics.findIndex((t) => t.id === id);
   const t = topics[index];
   useEffect(() => {
-    if (ready && t) learn((s) => visitTopic(s, t.id));
+    if (ready && t) {
+      learn((s) => visitTopic(s, t.id));
+      noteActivity("recent", t.id);
+    }
   }, [ready, t, learn]);
   if (!t) return <Empty title="未找到知识点" />;
   const chapter = chapters.find((c) => c.id === t.chapterId)!;
-  const ids = questions.filter((q) => !recallOf(q.id) && q.topicIds.includes(id)).map((q) => q.id);
-  const sets = focusSets.filter((set) => set.questions.some((q) => q.topicIds[0] === id));
+  const { key, extra: ids, total } = practiceGroups(questions, id);
+  const sets = focusSets.filter((set) => set.questions.some((q) => q.topicIds.includes(id)));
   const done = learning.completed.includes(id);
+  const review = done && !!daily.day && !daily.topics.includes(id);
   const next = topics[index + 1];
-  const count = relatedExams(t.page).length;
   const concept = lessonDrawing(t.page, "concept");
   const example = lessonDrawing(t.page, "example");
   return (
@@ -50,7 +54,7 @@ export function Lesson({ id }: { id: string }) {
         <div className="actions justify-between">
           <span className="tag">讲义第 {t.page} 页</span>
           <a className="text-link" href="#topic-practice">
-            {count ? count + " 道关联真题" : "配套练习"} <ArrowRight size={16} />
+            本节练习 · {total} 题 <ArrowRight size={16} />
           </a>
         </div>
         <h1>{t.title}</h1>
@@ -104,11 +108,12 @@ export function Lesson({ id }: { id: string }) {
         <p className="muted text-sm mt-6">{t.source}</p>
       </article>
       <section id="topic-practice" className="panel article mt-5 scroll-mt-5">
-        <h2 className="first-title mb-4!">配套练习</h2>
-        <LessonExams key={t.id} page={t.page} />
-        <TopicRecall topic={t.id} />
-        <h3>巩固练习</h3>
-        <p className="muted text-sm">围绕本节知识点练习，提交后查看详解与作答记录。</p>
+        <h2 className="first-title mb-4!">本节练习 · 共 {total} 题</h2>
+        <LessonPatterns key={id} lesson={id} rows={key} />
+        <h3>
+          {extraName} · {ids.length} 题
+        </h3>
+        <p className="muted text-sm">围绕本节知识点巩固解题方法，提交后查看详解。</p>
         {sets.map((set) => (
           <Link key={set.id} href={focusUrl(set)} className="text-link mt-3">
             <LinkLabel>
@@ -122,15 +127,18 @@ export function Lesson({ id }: { id: string }) {
             <ArrowRight size={17} />
           </button>
           <button
-            disabled={done || !ready}
+            disabled={(done && !review) || !ready}
             className="btn secondary"
-            onClick={() => learn((s) => completeTopic(s, id))}
+            onClick={() => {
+              learn((s) => completeTopic(s, id));
+              noteActivity("topics", id);
+            }}
           >
             <Check size={17} />
-            {done ? "已学完" : "标记学完"}
+            {review ? "完成今日复习" : done ? "已学完" : "标记学完"}
           </button>
         </div>
-        <p className="muted text-xs mt-3">开始巩固练习也会将本知识点标记为已学。</p>
+        <p className="muted text-xs mt-3">开始拓展练习也会将本知识点标记为已学。</p>
         {t.page && <Workbook page={t.page} />}
       </section>
       {next && (

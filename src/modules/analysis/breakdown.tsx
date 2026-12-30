@@ -1,7 +1,8 @@
+import { countItems } from "./model";
 import { useState, type ReactNode } from "react";
 import { LinkLabel } from "@/components/ui";
 import { useModal } from "@/components/use-modal";
-import { ExamReader } from "../exams/reader";
+import { patternUrl } from "../content/patterns";
 import { X, FileText } from "lucide-react";
 import Link from "next/link";
 import { revisionTerms } from "./revision";
@@ -41,7 +42,7 @@ export function Method({ close }: { close: () => void }) {
       <div className={styles.method}>
         <h3>哪些题目参与统计？</h3>
         <p>
-          数据来自《历年真题逐题详解》的题目索引和详解索引，按卷次与原题号匹配题面和解析，逐卷对照试卷清单核对题数和总分。页码指汇编扫描页，题图跨页时另列。历史频率仅供复习参考，不能用于预测下一次考试。
+          按年份、科目、题型、主考点和分值汇总已有资料。练习题独立编写，未计入历史统计。历史频率仅供复习参考，不能用于预测下一次考试。
         </p>
         <h3>如何理解“近 5 年”？</h3>
         <p>
@@ -54,7 +55,7 @@ export function Method({ close }: { close: () => void }) {
         </p>
         <h3>考点频率</h3>
         <p>
-          每题只计一个主考点。详解未拆分主次的五题沿用原考法表的主分类，细分考法展示详解原文。按年份时用出现过该考点的年份数除以所选年份数。按试卷时用出现过该考点的卷数除以所选卷数。
+          每题只计一个主考点。按年份时用出现过该考点的年份数除以所选年份数。按试卷时用出现过该考点的卷数除以所选卷数。
         </p>
         <p>
           选择某一题型时，分母仍是所选范围内的全部年份或试卷。保留索引原有标签，例如“弯曲强度”和“弯曲应力”分开统计。同卷可考多个知识点，频率之和不必等于
@@ -81,7 +82,7 @@ export function Breakdown({
   const [year, setYear] = useState(annual ? detail.year : 0);
   const [paperId, setPaper] = useState(annual ? (detail.paperId ?? "") : "");
   const [kind, setKind] = useState("");
-  const [reader, setReader] = useState<number | null>(null);
+
   const options = sample.papers.filter((p) => p.year === year);
   const rows = annual
     ? sample.items.filter((q) => q.paper.year === year && (!paperId || q.paper.id === paperId))
@@ -128,9 +129,9 @@ export function Breakdown({
         </div>
       )}
       <p className={styles.lead}>
-        {papers.length} 份试卷 · {rows.length} 道题 · 合计 {summary.total} 分
+        {papers.length} 份试卷 · {countItems(rows)} 道题 · 合计 {summary.total} 分
       </p>
-      <p className={styles.note}>点击题号练习真题、查看题图和参考解答。</p>
+      <p className={styles.note}>点选主考点，练习同类型的原创题。</p>
       {!annual && revisionTerms[detail.topic] && (
         <Link
           className="text-link mt-2"
@@ -156,54 +157,37 @@ export function Breakdown({
       </div>
       {papers.map((p) => {
         const matches = visible.filter((q) => q.paper === p);
-        if (!matches.length) return null;
+        if (!countItems(matches)) return null;
         return (
           <section key={p.id} className={styles.paper}>
             <h3>
               <FileText size={16} />
               {paperLabel(p)} · {p.code}
               <span>
-                {matches.length} 题 / {points(matches)} 分
+                {countItems(matches)} 题 / {points(matches)} 分
               </span>
             </h3>
             {p.inferred && <p className="notice">{p.note}</p>}
             <table>
               <thead>
                 <tr>
-                  <th>卷面题号</th>
                   <th>主考点</th>
-                  <th>细分考法</th>
+                  <th>题型</th>
+                  <th>题量</th>
                   <th>分值</th>
-                  <th>扫描页</th>
                 </tr>
               </thead>
               <tbody>
                 {matches.map((q) => (
-                  <tr key={q.kind + q.number}>
+                  <tr key={q.topic + q.kind}>
                     <td>
-                      <button className={styles.openItem} onClick={() => setReader(visible.indexOf(q))}>
-                        <LinkLabel>
-                          {q.kind} {q.number}
-                        </LinkLabel>
-                      </button>
+                      <Link className="text-link" href={patternUrl(q.topic, q.kind)}>
+                        <LinkLabel>{q.topic}</LinkLabel>
+                      </Link>
                     </td>
-                    <td>{q.topic}</td>
-                    <td>
-                      {q.detail}
-                      {q.note && (
-                        <details className={styles.correction}>
-                          <summary>原卷说明</summary>
-                          {q.note}
-                        </details>
-                      )}
-                    </td>
+                    <td>{q.kind}</td>
+                    <td>{q.count}</td>
                     <td>{q.points}</td>
-                    <td>
-                      {q.page}
-                      {q.figurePage && q.figurePage !== q.page && (
-                        <small className="block">图 {q.figurePage}</small>
-                      )}
-                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -211,8 +195,6 @@ export function Breakdown({
           </section>
         );
       })}
-      <p className={styles.note}>扫描页为题干起始页。题图在另一页时，单独标注图页。</p>
-      {reader !== null && <ExamReader rows={visible} start={reader} close={() => setReader(null)} />}
     </Popup>
   );
 }

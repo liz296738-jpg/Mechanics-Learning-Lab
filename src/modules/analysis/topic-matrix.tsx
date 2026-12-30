@@ -1,3 +1,4 @@
+import { countItems } from "./model";
 import { useState } from "react";
 import { ChevronDown, ChevronRight, Grid2X2, Search } from "lucide-react";
 import { kinds, topicRows, type FrequencyBasis, type Occurrence, type Sample } from "./model";
@@ -19,7 +20,7 @@ export function TopicMatrix({
   const topics = topicRows(sample, kind, basis);
   const matches = topics.filter((t) => t.topic.includes(query.trim()));
   if (sort === "score") matches.sort((a, b) => b.score - a.score);
-  if (sort === "count") matches.sort((a, b) => b.rows.length - a.rows.length);
+  if (sort === "count") matches.sort((a, b) => countItems(b.rows) - countItems(a.rows));
   const unit = basis === "year" ? "年" : "卷";
   const selected = showAll ? matches : matches.slice(0, 8);
   return (
@@ -92,7 +93,7 @@ export function TopicMatrix({
                   <button aria-label={"查看" + t.topic + "考查明细"}>
                     {t.topic}
                     <small className={styles.mobileTotal}>
-                      {t.rows.length} 题 · {t.score} 分
+                      {countItems(t.rows)} 题 · {t.score} 分
                     </small>
                   </button>
                 </td>
@@ -108,7 +109,7 @@ export function TopicMatrix({
                     </span>
                   </td>
                 ))}
-                <td>{t.rows.length}</td>
+                <td>{countItems(t.rows)}</td>
                 <td>{t.score}</td>
                 <td>
                   <div className={styles.rate}>

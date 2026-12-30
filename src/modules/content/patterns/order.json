@@ -1,0 +1,584 @@
+{
+  "conventions": [
+    "type-070",
+    "type-198",
+    "type-149",
+    "type-214",
+    "type-258",
+    "type-060"
+  ],
+  "strength-rigidity": [
+    "type-124",
+    "type-288",
+    "type-037",
+    "type-173",
+    "type-234",
+    "type-219"
+  ],
+  "model-units": [
+    "type-050",
+    "type-137",
+    "type-177",
+    "type-114",
+    "type-075"
+  ],
+  "force-system": [
+    "type-058",
+    "type-066",
+    "type-010",
+    "type-158",
+    "type-083",
+    "type-120"
+  ],
+  "normal-force": [
+    "type-116",
+    "type-056",
+    "type-043",
+    "type-051",
+    "type-253"
+  ],
+  "isolation": [
+    "type-188",
+    "type-277",
+    "type-076",
+    "type-148",
+    "type-129",
+    "type-023",
+    "type-283",
+    "type-156",
+    "type-253",
+    "type-276",
+    "type-147"
+  ],
+  "projection": [
+    "type-102",
+    "type-297",
+    "type-237",
+    "type-231",
+    "type-304",
+    "type-263",
+    "type-097",
+    "type-077",
+    "type-274",
+    "type-031"
+  ],
+  "moment": [
+    "type-259",
+    "type-220",
+    "type-128",
+    "type-286",
+    "type-117",
+    "type-244",
+    "type-015",
+    "type-178",
+    "type-119",
+    "type-240",
+    "type-192",
+    "type-301",
+    "type-064"
+  ],
+  "reduction": [
+    "type-259",
+    "type-220",
+    "type-212",
+    "type-143",
+    "type-015",
+    "type-300",
+    "type-205",
+    "type-078",
+    "type-064"
+  ],
+  "reactions": [
+    "type-188",
+    "type-020",
+    "type-052",
+    "type-076",
+    "type-148",
+    "type-258",
+    "type-222",
+    "type-280",
+    "type-056",
+    "type-192",
+    "type-276",
+    "type-298"
+  ],
+  "internal-hinge": [
+    "type-188",
+    "type-076",
+    "type-129",
+    "type-154",
+    "type-046",
+    "type-283",
+    "type-208",
+    "type-245",
+    "type-056",
+    "type-156",
+    "type-036",
+    "type-276"
+  ],
+  "axial-force": [
+    "type-070",
+    "type-055",
+    "type-174",
+    "type-185",
+    "type-179",
+    "type-213",
+    "type-193",
+    "type-060"
+  ],
+  "stress": [
+    "type-031",
+    "type-033",
+    "type-251",
+    "type-040",
+    "type-242",
+    "type-045",
+    "type-155",
+    "type-182",
+    "type-093"
+  ],
+  "tension-test": [
+    "type-255",
+    "type-243",
+    "type-103",
+    "type-067",
+    "type-004",
+    "type-139",
+    "type-267",
+    "type-101",
+    "type-183"
+  ],
+  "allowable": [
+    "type-085",
+    "type-033",
+    "type-040",
+    "type-288",
+    "type-019",
+    "type-093",
+    "type-092",
+    "type-147",
+    "type-272"
+  ],
+  "elongation": [
+    "type-291",
+    "type-074",
+    "type-289",
+    "type-197",
+    "type-047",
+    "type-282",
+    "type-167",
+    "type-099",
+    "type-008",
+    "type-106",
+    "type-206",
+    "type-262",
+    "type-241",
+    "type-260",
+    "type-147"
+  ],
+  "joint-shift": [
+    "type-268",
+    "type-203",
+    "type-296",
+    "type-062",
+    "type-147"
+  ],
+  "axial-compatibility": [
+    "type-163",
+    "type-261",
+    "type-194",
+    "type-216",
+    "type-292"
+  ],
+  "pin-shear": [
+    "type-162",
+    "type-166",
+    "type-227",
+    "type-030",
+    "type-014",
+    "type-113",
+    "type-151",
+    "type-024",
+    "type-053"
+  ],
+  "bearing": [
+    "type-162",
+    "type-227",
+    "type-030",
+    "type-113",
+    "type-239",
+    "type-053"
+  ],
+  "fillet-weld": [],
+  "transmission-torque": [
+    "type-198",
+    "type-285",
+    "type-136",
+    "type-294",
+    "type-089",
+    "type-303",
+    "type-090",
+    "type-168",
+    "type-214",
+    "type-287",
+    "type-161",
+    "type-223",
+    "type-044",
+    "type-142",
+    "type-279"
+  ],
+  "circular-shaft-shear": [
+    "type-003",
+    "type-063",
+    "type-115",
+    "type-025",
+    "type-159",
+    "type-018",
+    "type-209",
+    "type-256",
+    "type-072",
+    "type-017",
+    "type-279"
+  ],
+  "shaft-diameter": [
+    "type-204",
+    "type-110",
+    "type-191",
+    "type-009",
+    "type-175",
+    "type-022",
+    "type-123",
+    "type-080",
+    "type-189",
+    "type-290",
+    "type-038",
+    "type-048",
+    "type-095",
+    "type-279"
+  ],
+  "relative-twist": [
+    "type-125",
+    "type-123",
+    "type-189",
+    "type-199",
+    "type-013",
+    "type-180",
+    "type-022",
+    "type-223",
+    "type-044",
+    "type-279"
+  ],
+  "fixed-shaft-reactions": [
+    "type-209"
+  ],
+  "section": [
+    "type-149",
+    "type-238",
+    "type-201",
+    "type-222",
+    "type-233",
+    "type-226",
+    "type-187",
+    "type-195"
+  ],
+  "point-load-segments": [
+    "type-020",
+    "type-249",
+    "type-091",
+    "type-138",
+    "type-190",
+    "type-171",
+    "type-187"
+  ],
+  "beam-critical-cuts": [
+    "type-149",
+    "type-091",
+    "type-118",
+    "type-233",
+    "type-153",
+    "type-005",
+    "type-181",
+    "type-298"
+  ],
+  "beam-load-derivatives": [
+    "type-020",
+    "type-149",
+    "type-091",
+    "type-201",
+    "type-011",
+    "type-153",
+    "type-226",
+    "type-181"
+  ],
+  "beam-uniform-extrema": [
+    "type-020",
+    "type-249",
+    "type-005",
+    "type-298"
+  ],
+  "neutral-axis-curvature": [
+    "type-221",
+    "type-217",
+    "type-211",
+    "type-141",
+    "type-035",
+    "type-140",
+    "type-049",
+    "type-195",
+    "type-275"
+  ],
+  "bending-section-modulus": [
+    "type-020",
+    "type-111",
+    "type-002",
+    "type-138",
+    "type-032",
+    "type-169",
+    "type-171",
+    "type-087",
+    "type-272"
+  ],
+  "unequal-edge-stresses": [
+    "type-130",
+    "type-172",
+    "type-184",
+    "type-302",
+    "type-298"
+  ],
+  "shear-first-moment": [
+    "type-020",
+    "type-111",
+    "type-221",
+    "type-131",
+    "type-195"
+  ],
+  "shear-section-choice": [
+    "type-073",
+    "type-020",
+    "type-107",
+    "type-131",
+    "type-299"
+  ],
+  "beam-deflection-curve": [
+    "type-264",
+    "type-133",
+    "type-034",
+    "type-127",
+    "type-011",
+    "type-135",
+    "type-176",
+    "type-232",
+    "type-105",
+    "type-108",
+    "type-017",
+    "type-275"
+  ],
+  "deflection-integration": [
+    "type-041",
+    "type-207",
+    "type-236",
+    "type-210",
+    "type-145",
+    "type-029"
+  ],
+  "deflection-superposition": [
+    "type-098",
+    "type-026",
+    "type-082",
+    "type-144",
+    "type-065"
+  ],
+  "beam-redundant-support": [
+    "type-029",
+    "type-194",
+    "type-264"
+  ],
+  "stress-element": [
+    "type-071",
+    "type-086",
+    "type-007",
+    "type-215",
+    "type-195"
+  ],
+  "inclined-plane-stress": [
+    "type-215",
+    "type-115",
+    "type-295",
+    "type-256"
+  ],
+  "mohr-circle-extremes": [
+    "type-112",
+    "type-027",
+    "type-218",
+    "type-235",
+    "type-247",
+    "type-273",
+    "type-254",
+    "type-250",
+    "type-079",
+    "type-057",
+    "type-134",
+    "type-200",
+    "type-160",
+    "type-295",
+    "type-281",
+    "type-246",
+    "type-069"
+  ],
+  "three-dimensional-hooke-law": [
+    "type-071",
+    "type-086",
+    "type-007",
+    "type-114",
+    "type-075",
+    "type-115",
+    "type-230"
+  ],
+  "failure-criteria": [
+    "type-071",
+    "type-186",
+    "type-265",
+    "type-068",
+    "type-152",
+    "type-061",
+    "type-094",
+    "type-230"
+  ],
+  "biaxial-bending": [
+    "type-150",
+    "type-225",
+    "type-269",
+    "type-121",
+    "type-043",
+    "type-059"
+  ],
+  "axial-force-and-bending": [
+    "type-278",
+    "type-270",
+    "type-043",
+    "type-269",
+    "type-132",
+    "type-121",
+    "type-229",
+    "type-039",
+    "type-126",
+    "type-096",
+    "type-272"
+  ],
+  "no-tension-core": [
+    "type-248",
+    "type-270",
+    "type-039",
+    "type-012"
+  ],
+  "combined-torsion-strength": [
+    "type-293",
+    "type-001",
+    "type-059",
+    "type-006"
+  ],
+  "pinned-column-buckling": [
+    "type-266",
+    "type-164",
+    "type-054",
+    "type-224",
+    "type-219",
+    "type-021"
+  ],
+  "effective-length-slenderness": [
+    "type-052",
+    "type-028",
+    "type-252",
+    "type-081",
+    "type-165",
+    "type-122",
+    "type-100",
+    "type-284",
+    "type-146",
+    "type-021"
+  ],
+  "buckling-regimes": [
+    "type-052",
+    "type-157",
+    "type-109",
+    "type-266"
+  ],
+  "buckling-safety-factor": [
+    "type-052",
+    "type-196",
+    "type-170",
+    "type-028",
+    "type-257",
+    "type-252",
+    "type-157",
+    "type-228",
+    "type-084",
+    "type-126",
+    "type-284",
+    "type-202",
+    "type-096"
+  ],
+  "first-moment-centroid": [
+    "type-172"
+  ],
+  "section-inertia-radius": [
+    "type-104",
+    "type-042",
+    "type-016",
+    "type-088",
+    "type-271",
+    "type-299",
+    "type-017",
+    "type-021"
+  ],
+  "parallel-axis-tee": [
+    "type-172",
+    "type-284",
+    "type-146",
+    "type-298"
+  ],
+  "steel-section-tables": [],
+  "solution-path": [
+    "type-020",
+    "type-125",
+    "type-076",
+    "type-268"
+  ],
+  "validity-checks": [
+    "type-098",
+    "type-026",
+    "type-063",
+    "type-255",
+    "type-144",
+    "type-159"
+  ],
+  "diagram-checklist": [
+    "type-070",
+    "type-198",
+    "type-020",
+    "type-149",
+    "type-091",
+    "type-174",
+    "type-136"
+  ],
+  "joint-projection": [],
+  "integrated-checks": [
+    "type-188",
+    "type-020",
+    "type-125",
+    "type-033",
+    "type-268"
+  ],
+  "boundary-strategies": [
+    "type-041",
+    "type-207",
+    "type-029",
+    "type-145"
+  ],
+  "edge-envelope": [
+    "type-130",
+    "type-172",
+    "type-184",
+    "type-302"
+  ]
+}

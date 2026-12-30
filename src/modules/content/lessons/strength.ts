@@ -328,9 +328,10 @@ export const strength = [
 若稳定余量不足，可在控制平面内加侧向支撑，或增大相应弯曲轴的惯性矩。改变截面后应重新计算柔度和临界力，同时检查另一个平面是否转为控制方向。`,
     formula: tex`\begin{gathered}n=\frac{P_{\rm cr}}{N}\ge n_s\\ N=kP\quad\Longrightarrow\quad P\le\frac{P_{\rm cr}}{k n_s}\end{gathered}`,
     condition: tex`$P$ 表示外载，$N$ 为压杆内力的正大小，$n_s$ 为规定稳定安全系数。第二行以 $k>0$ 且无其他恒定载荷为前提。`,
-    example: tex`水平刚杆在左端铰接，距铰点 $2\,\mathrm m$ 处由下方竖直压杆支承，距铰点 $3\,\mathrm m$ 处受竖直向下载荷 $P$。忽略自重，压杆临界力为 $90\,\mathrm{kN}$，$n_s=2.5$。仅按稳定性求许可外载。`,
+    example: tex`水平刚杆 $AD$ 的左端 $A$ 为固定铰支座。竖直压杆 $BC$ 的上端在 $B$ 处与刚杆铰接，下端在 $C$ 处与地基铰接。已知 $AB=2\,\mathrm m$、$AD=3\,\mathrm m$，右端 $D$ 受竖直向下载荷 $P$。忽略自重，压杆临界力为 $90\,\mathrm{kN}$，$n_s=2.5$。仅按稳定性求许可外载。`,
     steps: [
-      tex`绕左铰点列矩平衡 $2N=3P$，故 $N=1.5P$。`,
+      tex`压杆 $BC$ 两端铰接，忽略自重时是二力杆。铰接允许相对转动，不传递弯矩。图中 $N$ 表示压杆对刚杆的作用力，沿 $BC$ 竖直向上。`,
+      tex`隔离刚杆 $AD$，绕 $A$ 点取矩得 $N\cdot AB=P\cdot AD$，即 $2N=3P$，故 $N=1.5P$。`,
       tex`压杆允许承受 $90/2.5=36\,\mathrm{kN}$，换算为外载得到 $[P]=36/1.5=24\,\mathrm{kN}$。`,
     ],
     mistake: tex`用外载直接除临界力，既忽略了结构传力关系，也把安全系数的分子和分母颠倒了。`,

@@ -27,8 +27,51 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.lesson-line small {
+.lesson-line > svg {
   flex: none;
+}
+.lesson-copy {
+  min-width: 0;
+  flex: 1;
+}
+.lesson-title {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.lesson-title small {
+  white-space: nowrap;
+}
+.lesson-counts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.lesson-counts > span {
+  white-space: nowrap;
+}
+.lesson-counts > span + span {
+  display: inline-flex;
+  align-items: center;
+}
+.lesson-counts > span + span::before {
+  content: "";
+  height: 11px;
+  width: 1px;
+  margin: 0 10px;
+  background: var(--line);
+}
+.lesson-key,
+.lesson-state,
+.lesson-counts:not(small) > span:first-child {
+  color: var(--teal);
+  font-weight: 550;
 }
 .chapter-card:target {
   border-color: #4fb5a4;
@@ -413,6 +456,12 @@ details[open] summary {
   }
   .lesson-line {
     gap: 7px;
+  }
+  .lesson-counts {
+    font-size: 12px;
+  }
+  .lesson-counts > span + span::before {
+    margin: 0 7px;
   }
   .diagram {
     padding: 6px;

@@ -1,0 +1,187 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f8f7;
+  color: #19383f;
+  font:
+    16px/1.85 "Microsoft YaHei",
+    "PingFang SC",
+    sans-serif;
+}
+main {
+  max-width: 970px;
+  margin: auto;
+  padding: 18px 22px;
+}
+header {
+  color: #57736f;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+strong {
+  font-size: 21px;
+  color: #076e60;
+}
+header span {
+  margin-left: auto;
+}
+nav {
+  display: flex;
+  position: sticky;
+  top: 0;
+  background: #f3f8f7;
+  gap: 8px;
+  padding: 16px 0;
+  z-index: 1;
+}
+button,
+select,
+summary {
+  font: inherit;
+  cursor: pointer;
+  color: #086054;
+  border-radius: 11px;
+}
+button,
+select {
+  border: 1px solid #cce1dc;
+  background: white;
+  min-height: 44px;
+  padding: 5px 14px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+select {
+  flex: 1;
+  min-width: 0;
+  color: #163b36;
+}
+#next,
+#back {
+  background: #087565;
+  color: white;
+  border-color: #087565;
+}
+article {
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #dbe8e5;
+  padding: clamp(18px, 4vw, 44px);
+}
+.meta {
+  font-size: 14px;
+  color: #087565;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(21px, 3vw, 28px);
+  line-height: 1.4;
+  margin: 8px 0 18px;
+}
+.stem {
+  font-size: 17px;
+}
+.scan {
+  display: block;
+  padding: 0;
+  border: none;
+  max-width: 100%;
+  margin: 20px auto;
+  cursor: zoom-in;
+}
+.scan img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.figures .scan {
+  max-width: min(100%, 560px);
+}
+summary {
+  padding: 10px 16px;
+  background: #e8f6f1;
+  font-weight: 600;
+}
+details {
+  margin-top: 22px;
+}
+.text {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.text b {
+  color: #086054;
+}
+math {
+  font-family: "Cambria Math", math;
+  font-size: 1.11em;
+}
+.katex {
+  max-width: 100%;
+  overflow: auto;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+.katex-display,
+.katex-display .katex {
+  display: block;
+  margin: 12px 0;
+}
+footer {
+  font-size: 13px;
+  text-align: center;
+  color: #57736f;
+  padding: 16px;
+}
+dialog {
+  border: none;
+  border-radius: 12px;
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 8px;
+}
+dialog::backdrop {
+  background: #12373f99;
+}
+dialog div {
+  overflow: auto;
+  max-height: calc(96dvh - 72px);
+  max-width: 92vw;
+}
+dialog img {
+  display: block;
+  max-width: 2100px;
+}
+#back {
+  display: block;
+  margin: 0 0 8px auto;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 12px 9px;
+  }
+  nav {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  select {
+    flex-basis: 100%;
+  }
+  nav button {
+    flex: 1;
+  }
+  article {
+    padding: 18px 12px;
+  }
+  .stem {
+    font-size: 16px;
+  }
+}

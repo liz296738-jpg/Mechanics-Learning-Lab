@@ -1,0 +1,960 @@
+[
+  {
+    "id": "base",
+    "label": "基础辨析",
+    "title": "模型与条件辨析",
+    "items": [
+      {
+        "title": "双光滑面夹持圆盘",
+        "question": {
+          "id": "select-base-01",
+          "topicIds": [
+            "normal-force",
+            "isolation",
+            "projection"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "single",
+          "difficulty": "easy",
+          "score": 5,
+          "stem": "重 $6\\,\\mathrm{kN}$ 的圆盘静止在光滑竖墙与向右上升的 $30^\\circ$ 光滑斜面之间。斜面反力与墙面反力大小依次为多少（单位 $\\mathrm{kN}$）？",
+          "options": [
+            "$6,\\ 3$",
+            "$4\\sqrt3,\\ 2\\sqrt3$",
+            "$2\\sqrt3,\\ 4\\sqrt3$",
+            "$12,\\ 6\\sqrt3$"
+          ],
+          "answer": [
+            "B"
+          ],
+          "explanation": "**1.** 两接触反力沿各自法线并通过圆心。设斜面反力为 $N$，它向左上，与竖直夹角 $30^\\circ$。\n\n**2.** 竖向有 $N\\cos30^\\circ=6$，横向有 $H=N\\sin30^\\circ$。所以 $N=4\\sqrt3$，$H=2\\sqrt3$。\n\n斜面承担全部竖向力，墙面承担其水平分量。\n\n**易错点**　墙面反力水平向右，不能参与竖向分担。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "三角分布力与等效力偶",
+        "question": {
+          "id": "select-base-02",
+          "topicIds": [
+            "conventions",
+            "model-units",
+            "force-system",
+            "moment",
+            "reduction"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "single",
+          "difficulty": "easy",
+          "score": 5,
+          "stem": "长 $3\\,\\mathrm m$ 的水平杆从左端 O 起受到由零线性增至 $9\\,\\mathrm{kN/m}$ 的竖直向下载荷。把它向 O 简化，逆时针为正，主矢的竖向分量和主矩是哪一组？向上为正，单位分别为 $\\mathrm{kN}$ 和 $\\mathrm{kN\\cdot m}$。",
+          "options": [
+            "$-13.5,-13.5$",
+            "$-27,-40.5$",
+            "$-13.5,-27$",
+            "$13.5,27$"
+          ],
+          "answer": [
+            "C"
+          ],
+          "explanation": "**1.** 载荷图的面积给出 $R_y=-9\\times3/2=-13.5$。\n\n**2.** 形心距小端 $2L/3=2\\,\\mathrm m$，故 $M_O=R_y(2)=-27$。也可由 $-\\int_0^3 3x^2\\,dx$ 校核。\n\n合力向下，关于 O 顺时针。\n\n**易错点**　三角形的三分之一长度应从载荷较大端量起。",
+          "source": "基础辨析题"
+        }
+      },
+      {
+        "title": "卸载残余应变",
+        "question": {
+          "id": "select-base-03",
+          "topicIds": [
+            "tension-test",
+            "elongation",
+            "validity-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "single",
+          "difficulty": "easy",
+          "score": 5,
+          "stem": "标距 $100\\,\\mathrm{mm}$ 的试样在塑性阶段 P 点工程应力为 $300\\,\\mathrm{MPa}$，总应变为 $0.006$。按初始弹性模量 $200\\,\\mathrm{GPa}$ 直线卸载到零，应保留多少伸长？",
+          "options": [
+            "$0.15$ mm",
+            "$0.45$ mm",
+            "$0.60$ mm",
+            "$0.75$ mm"
+          ],
+          "answer": [
+            "B"
+          ],
+          "explanation": "**1.** 先统一为 MPa，卸载恢复量 $\\Delta\\varepsilon=300/200000=0.0015$。\n\n**2.** 残余应变为 $0.006-0.0015=0.0045$。用初始标距乘残余应变，得 $0.45\\,\\mathrm{mm}$。\n\n完全卸载后试件仍有 $0.45\\,\\mathrm{mm}$ 永久伸长。\n\n**易错点**　塑性阶段不能用总应变直接乘初始模量求应力。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "零弯矩段的端点位移",
+        "question": {
+          "id": "select-base-04",
+          "topicIds": [
+            "beam-deflection-curve",
+            "deflection-superposition",
+            "validity-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "multiple",
+          "difficulty": "easy",
+          "score": 5,
+          "stem": "简支梁右端无载外伸 $BC=0.75\\,\\mathrm m$，支座 B 不沉降。已知 B 处截面逆时针转过 $0.004\\,\\mathrm{rad}$，忽略剪切变形。下列判断哪些成立？",
+          "options": [
+            "BC 段曲率为零",
+            "向下 3 mm",
+            "向上 3 mm",
+            "BC 段转角为零"
+          ],
+          "answer": [
+            "A",
+            "C"
+          ],
+          "explanation": "**1.** 从自由端取段，BC 上 $V=M=0$，故 $w''=0$。\n\n**2.** 取向上为正，$w_B=0$，$\\theta_B=+0.004$。梁在 B 处连续，$w_C=w_B+\\theta_B L=+0.003\\,\\mathrm m$。\n\nC 向上移动 $3\\,\\mathrm{mm}$。\n\n**易错点**　曲率为零只表明这一段是直线，直线可以倾斜。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "静矩与惯性半径",
+        "question": {
+          "id": "select-base-05",
+          "topicIds": [
+            "first-moment-centroid",
+            "section-inertia-radius"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "single",
+          "difficulty": "easy",
+          "score": 5,
+          "stem": "宽 $80\\,\\mathrm{mm}$、高 $120\\,\\mathrm{mm}$ 的实心矩形，$z$ 为水平形心轴。整个截面对 $z$ 的静矩与惯性半径分别为多少？",
+          "options": [
+            "$0,\\ 0$",
+            "$0,\\ 20\\sqrt3\\,\\mathrm{mm}$",
+            "$0,\\ 40\\sqrt3\\,\\mathrm{mm}$",
+            "$576000\\,\\mathrm{mm^3},\\ 60\\,\\mathrm{mm}$"
+          ],
+          "answer": [
+            "B"
+          ],
+          "explanation": "**1.** 因为 $z$ 穿过形心，$S_z=A\\bar y=0$。\n\n**2.** 由 $I_z=bh^3/12$ 及 $A=bh$ 得 $i_z=\\sqrt{I_z/A}=h/\\sqrt{12}$。代入高度 $120$ mm。\n\n静矩为零，惯性半径为 $20\\sqrt3\\,\\mathrm{mm}$。\n\n**易错点**　静矩的上下两部分正负抵消，二次矩中的距离平方不会抵消。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "横向约束与厚度应力",
+        "question": {
+          "id": "select-base-06",
+          "topicIds": [
+            "three-dimensional-hooke-law",
+            "validity-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "single",
+          "difficulty": "easy",
+          "score": 5,
+          "stem": "板材承受 $\\sigma_x=100\\,\\mathrm{MPa}$ 的均匀拉应力，$\\sigma_y=0$。两刚板保持间距，法向连接可传拉力、切向可滑动。若 $\\nu=0.3$，要使 $\\varepsilon_z=0$，需要怎样的 $\\sigma_z$？",
+          "options": [
+            "压 30 MPa",
+            "零",
+            "拉 30 MPa",
+            "拉 100 MPa"
+          ],
+          "answer": [
+            "C"
+          ],
+          "explanation": "**1.** 各向同性线弹性材料有 $E\\varepsilon_z=\\sigma_z-\\nu(\\sigma_x+\\sigma_y)$。\n\n**2.** 置零得 $\\sigma_z=0.3(100+0)=30\\,\\mathrm{MPa}$。自由受拉时板会变薄，因此约束必须沿厚度向外拉。\n\n需要 $30\\,\\mathrm{MPa}$ 的拉应力。\n\n**易错点**　只有光滑接触而无法传拉力时，板会脱离接触，不能强设零应变。",
+          "source": "讲义模型改编题"
+        }
+      }
+    ]
+  },
+  {
+    "id": "statics",
+    "label": "平面平衡",
+    "title": "多构件平衡与连接设计",
+    "items": [
+      {
+        "title": "平面力系向原点简化",
+        "question": {
+          "id": "select-statics-01-v2",
+          "topicIds": [
+            "force-system",
+            "moment",
+            "reduction",
+            "solution-path"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "如图，坐标单位 mm。$F_1=40\\sqrt2$ N，与 $x$ 轴正向成 $45^\\circ$ 斜向右上。$F_2=80$ N、$F_4=110$ N 均向左，$F_3=40$ N 向下。顺时针力偶 $M=2000$ N·mm。求向 O 简化的结果、合力大小、方向及作用线方程。",
+          "options": [],
+          "answer": [
+            "$F'_{Rx}=-150$ N，$F'_{Ry}=0$，$M_O=-900$ N·mm。合力 $150$ N，水平向左，作用线 $y=-6$ mm。"
+          ],
+          "explanation": "**1.** $F'_{Rx}=40-80-110=-150$ N，$F'_{Ry}=40-40=0$。\n\n**2.** $M_O=80\\times30+40\\times50-110\\times30-2000=-900$ N·mm。\n\n**3.** 合力水平向左，$|y|=900/150=6$ mm，位于 O 下方。\n\n**易错点**　$F_1$ 的作用线过 O，对 O 的矩为零。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》2.12"
+        }
+      },
+      {
+        "title": "盖板连接的焊缝长度",
+        "question": {
+          "id": "select-statics-02-v2",
+          "topicIds": [
+            "fillet-weld",
+            "allowable",
+            "model-units"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "图示焊接接头受轴向力 $F=300$ kN。上下盖板厚度 $t=5$ mm，焊脚 $h_f=5$ mm，焊缝许用切应力 $110$ MPa。上下共四条焊缝，求焊缝长度 $l$。",
+          "options": [],
+          "answer": [
+            "$l\\ge395.7$ mm，取 $l=400$ mm。"
+          ],
+          "explanation": "**1.** 每条焊缝的剪力 $F_s=F/4=75$ kN。\n\n**2.** 剪切面积 $A_h=h_f(l/2-h_f)\\cos45^\\circ$。\n\n**3.** $\\tau=75000/[5(l/2-5)\\cos45^\\circ]\\le110$ MPa，解得 $l\\ge395.7$ mm。\n\n**易错点**　接头单侧用于传力的有效长度为 $l/2-h_f$。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》4.20"
+        }
+      },
+      {
+        "title": "二力杆支承的外伸梁",
+        "question": {
+          "id": "select-statics-03-v2",
+          "topicIds": [
+            "isolation",
+            "projection",
+            "reactions",
+            "internal-hinge"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "水平梁在 C 处铰接于墙，全长 $3.2$ m，承受向下的均布载荷 $q$。二力杆 AB 在距 C 为 $2.4$ m 的 B 点铰接，与梁夹角为 $30^\\circ$。求 AB 杆中的力和 C 处支座反力。",
+          "options": [],
+          "answer": [
+            "AB 受压 $64q/15$，C 处水平向左 $32\\sqrt3 q/15$、竖直向上 $16q/15$。长度以 m 代入。"
+          ],
+          "explanation": "**1.** 对 C 取矩，$F_{AB}\\sin30^\\circ\\times2.4=3.2q\\times1.6$。\n\n**2.** $F_{Cx}=F_{AB}\\cos30^\\circ$（向左），$F_{Cy}=3.2q-F_{AB}\\sin30^\\circ$（向上）。\n\n**易错点**　外伸段也有均布载荷。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "带内铰的组合梁",
+        "question": {
+          "id": "select-statics-04-v2",
+          "topicIds": [
+            "reactions",
+            "internal-hinge",
+            "section",
+            "beam-critical-cuts"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "组合梁受全长均布载荷 $q$，$AC=CD=DB=l$。A 为固定铰支座，C 为水平面上的活动铰支座，D 为内铰，B 支座反力斜向左上，与竖直方向夹角 $45^\\circ$。求各支座反力。",
+          "options": [],
+          "answer": [
+            "$F_{RB}=\\sqrt2 ql/2$，$F_{Ax}=ql/2$ 向右，$F_{Ay}=ql/2$ 向下，$F_{Cy}=3ql$ 向上。"
+          ],
+          "explanation": "**1.** 取 DB 段对 D 取矩，$F_{RB}\\cos45^\\circ\\cdot l=ql^2/2$。\n\n**2.** 整体水平平衡给出 $F_{Ax}=F_{RB}\\sin45^\\circ$。\n\n**3.** 对 A 取矩，$F_{Cy}l+3l F_{RB}\\cos45^\\circ=3ql\\cdot1.5l$。再由竖向平衡得 $F_{Ay}=-ql/2$（向上为正）。\n\n**易错点**　A 的竖向反力为负，实际方向向下。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "水平梁端部螺栓强度",
+        "question": {
+          "id": "select-statics-05-v2",
+          "topicIds": [
+            "isolation",
+            "reactions",
+            "pin-shear",
+            "bearing",
+            "integrated-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "水平梁 AB 的 A 端用螺栓连接，B、C 铰接。$F=50$ kN 作用于跨中，$l=4$ m，BC 与梁成 $30^\\circ$。A 处螺栓直径 $20$ mm，中板厚 $8$ cm，两侧各厚 $4$ cm。许用切应力 $80$ MPa，许用挤压应力 $200$ MPa。校核螺栓强度。",
+          "options": [],
+          "answer": [
+            "$F_A=50$ kN，$\\tau=79.6$ MPa，$\\sigma_{\\rm bs,max}=31.25$ MPa。螺栓强度满足要求。"
+          ],
+          "explanation": "**1.** 取 AB 梁，$F_{By}=F/2$，$F_B=F_{By}/\\sin30^\\circ=F$。$F_{Ay}=F/2$，$F_{Ax}=\\sqrt3 F/2$，故 $F_A=F$。\n\n**2.** 双剪，$\\tau=50000/(2\\times\\pi 20^2/4)=79.6$ MPa，小于 $80$ MPa。\n\n**3.** 挤压应力 $50000/(20\\times80)=31.25$ MPa，小于 $200$ MPa。\n\n**易错点**　中板承受全部挤压力，每块侧板承受一半。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》4.18"
+        }
+      }
+    ]
+  },
+  {
+    "id": "axial",
+    "label": "轴向变形",
+    "title": "轴力、位移与变形协调",
+    "items": [
+      {
+        "title": "等截面竖柱的自重变形",
+        "question": {
+          "id": "select-axial-01-v2",
+          "topicIds": [
+            "axial-force",
+            "stress",
+            "elongation",
+            "model-units"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "等截面竖柱高 $l$，横截面面积 $A$，材料容重 $\\gamma$，总重 $G$，弹性模量 $E$。求自重引起的轴力、应力和变形。",
+          "options": [],
+          "answer": [
+            "$N(x)=-\\gamma Ax$，$\\sigma(x)=-\\gamma x$，$\\Delta l=-\\gamma l^2/(2E)$。"
+          ],
+          "explanation": "**1.** 自柱顶向下取坐标 $x$。截取上段，$N(x)+\\gamma Ax=0$。\n\n**2.** $\\sigma=N/A=-\\gamma x$。沿杆长积分，$\\Delta l=\\int_0^l N(x)/(EA)\\,\\mathrm dx=-\\gamma l^2/(2E)$。\n\n**易错点**　自重引起的轴力随高度变化。负号表示压缩。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "阶梯杆的总变形与位移",
+        "question": {
+          "id": "select-axial-02-v2",
+          "topicIds": [
+            "axial-force",
+            "stress",
+            "elongation",
+            "diagram-checklist"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "drawing",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "阶梯杆 O 端固定，OB、BC、CD 各长 $l=50$ cm。$A_{CD}=10$ cm²，$A_{OC}=20$ cm²，$P=10$ kN，$E=2\\times10^5$ MPa。B、C、D 处分别受向右 $4P$、向左 $3P$、向右 $2P$。求 OD 总变形、C 和 D 的位移及最大线应变。",
+          "options": [],
+          "answer": [
+            "$\\Delta_{OD}=0.075$ mm，C 向右 $0.025$ mm，D 向右 $0.075$ mm。$\\varepsilon_{\\max}=10^{-4}$。"
+          ],
+          "explanation": "**1.** $N_{OB}=3P,\\ N_{BC}=-P,\\ N_{CD}=2P$。\n\n**2.** 令 $A=A_{CD}$，$\\Delta_{OC}=3Pl/(2EA)-Pl/(2EA)=Pl/(EA)$，$\\Delta_{OD}=\\Delta_{OC}+2Pl/(EA)=3Pl/(EA)$。\n\n**3.** $\\varepsilon_{\\max}=\\varepsilon_{CD}=2P/(EA)=10^{-4}$。\n\n**易错点**　D 的位移为三段变形的代数和。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "两杆节点的水平与竖向位移",
+        "question": {
+          "id": "select-axial-03-v2",
+          "topicIds": [
+            "isolation",
+            "joint-shift",
+            "joint-projection",
+            "elongation"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "图示两杆 AB、BC 的截面面积均为 $A$，弹性模量均为 $E$。BC 水平，长 $l$，AB 与 BC 夹角为 $30^\\circ$。节点 B 受竖直向下的力 $P$。求 B 点水平位移和竖向位移。",
+          "options": [],
+          "answer": [
+            "B 点向左 $\\dfrac{\\sqrt3 Pl}{EA}$，向下 $\\left(\\dfrac{8\\sqrt3}{3}+3\\right)\\dfrac{Pl}{EA}$。"
+          ],
+          "explanation": "**1.** 由 B 点平衡，$N_{AB}=2P$（拉），$N_{BC}=-\\sqrt3 P$（压）。\n\n**2.** $\\Delta_1=2P\\cdot(2l/\\sqrt3)/(EA)=4Pl/(\\sqrt3 EA)$，$\\Delta_2=-\\sqrt3 Pl/(EA)$。\n\n**3.** 水平位移大小为 $|\\Delta_2|$。由位移图，$\\Delta_{By}=\\Delta_1/\\sin30^\\circ+|\\Delta_2|\\tan60^\\circ=(8\\sqrt3/3+3)Pl/(EA)$，方向向下。\n\n**易错点**　水平杆缩短，B 点向左移动。竖向位移还要计入水平位移的投影。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "对称三杆的轴力分配",
+        "question": {
+          "id": "select-axial-04-v2",
+          "topicIds": [
+            "joint-shift",
+            "axial-compatibility",
+            "elongation",
+            "solution-path"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "三根铰接杆 BA、DA、CA 的拉压刚度均为 $EA$。AD 竖直，长 $l$，两侧杆与 AD 的夹角均为 $\\alpha$。A 端受竖直向下的力 $F$。求各杆轴力。",
+          "options": [],
+          "answer": [
+            "$N_{AD}=F/(1+2\\cos^3\\alpha)$，$N_{AB}=N_{AC}=N_{AD}\\cos^2\\alpha$，三杆均受拉。"
+          ],
+          "explanation": "**1.** 由对称性 $N_{AB}=N_{AC}$，$2N_{AB}\\cos\\alpha+N_{AD}=F$。\n\n**2.** 节点 A 竖直下移，$\\Delta l_{AB}=\\Delta l_{AD}\\cos\\alpha$。\n\n**3.** $\\dfrac{N_{AB}l}{EA\\cos\\alpha}=\\dfrac{N_{AD}l}{EA}\\cos\\alpha$，与平衡条件联立。\n\n**易错点**　斜杆原长为 $l/\\cos\\alpha$。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "钢管与铜杆的温度应力",
+        "question": {
+          "id": "select-axial-05-v2",
+          "topicIds": [
+            "axial-compatibility",
+            "stress",
+            "elongation",
+            "validity-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "外径 $45$ mm、壁厚 $3$ mm 的钢管与直径 $30$ mm 的铜杆同心装配，两端固定在刚性平板上，长 $300$ mm。钢、铜的弹性模量分别为 $210,110$ GPa，线膨胀系数分别为 $12,18$（单位 $10^{-6}/{}^\\circ\\mathrm C$）。温度从 $20^\\circ\\mathrm C$ 升至 $170^\\circ\\mathrm C$，求两者应力和组合件伸长。",
+          "options": [],
+          "answer": [
+            "钢管拉应力 $91.34$ MPa，铜杆压应力 $51.15$ MPa，伸长 $0.67$ mm。"
+          ],
+          "explanation": "**1.** 由平衡得两内力大小相等，记为 $F$。$A_s=\\pi(45^2-39^2)/4$，$A_c=\\pi30^2/4$。\n\n**2.** $\\alpha_s\\Delta t+F/(E_sA_s)=\\alpha_c\\Delta t-F/(E_cA_c)$，解得 $F=36157.85$ N。\n\n**3.** 应力大小分别为 $F/A_s$、$F/A_c$，$\\Delta l=(\\alpha_s\\Delta t+F/(E_sA_s))l=0.67$ mm。\n\n**易错点**　两端平板保证伸长相等，组合件可以整体伸长。",
+          "source": "讲义模型改编题"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shaft",
+    "label": "圆轴组合",
+    "title": "圆轴拉扭与弯扭组合",
+    "items": [
+      {
+        "title": "多齿轮传动轴的强度",
+        "question": {
+          "id": "select-shaft-01-v2",
+          "topicIds": [
+            "transmission-torque",
+            "circular-shaft-shear",
+            "diagram-checklist"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "single",
+          "difficulty": "medium",
+          "score": 5,
+          "stem": "直径 $50$ mm 的等截面钢轴由 $20$ kW 的电动机在 C 处带动，转速 $180$ r/min。齿轮 B、D、E 分别输出 $3,10,7$ kW，许用切应力 $40$ MPa。不考虑弯曲，校核强度。选择最大切应力和校核结论。",
+          "options": [
+            "$6.49$ MPa，满足",
+            "$36.75$ MPa，满足",
+            "$43.23$ MPa，不满足",
+            "$21.62$ MPa，满足"
+          ],
+          "answer": [
+            "B"
+          ],
+          "explanation": "**1.** 由 $T=9550P/n$，最大扭矩出现在 CD 段，$T_{\\max}=9550(10+7)/180\\approx901.95$ N·m。\n\n**2.** $\\tau_{\\max}=T_{\\max}/W_p=901.95\\times10^3/(\\pi50^3/16)\\approx36.75$ MPa。\n\n$\\tau_{\\max}=36.75$ MPa，小于 $40$ MPa，满足强度条件。\n\n**易错点**　C 两侧传递的功率不同。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "八齿花键轴的挤压强度",
+        "question": {
+          "id": "select-shaft-02-v2",
+          "topicIds": [
+            "bearing",
+            "transmission-torque",
+            "circular-shaft-shear",
+            "integrated-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "矩形花键轴有 $8$ 个齿，大、小径分别为 $52$ mm 和 $47$ mm，齿宽 $9$ mm。轴与轮配合长度 $60$ mm，外力偶矩 $4$ kN·m，许用挤压应力 $140$ MPa。校核花键轴的挤压强度。",
+          "options": [],
+          "answer": [
+            "每齿挤压力 $20.2$ kN，挤压应力 $135$ MPa，小于 $140$ MPa，满足要求。"
+          ],
+          "explanation": "**1.** 各齿对称分担扭矩，$R=(52+47)/4=24.75$ mm，$F_{\\rm bs}=4\\times10^6/(8R)\\approx20.2$ kN。\n\n**2.** $A_{\\rm bs}=(52-47)\\times60/2$，$\\sigma_{\\rm bs}=20200/A_{\\rm bs}\\approx135$ MPa。\n\n**易错点**　挤压面高度取两直径之差的一半。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》4.6"
+        }
+      },
+      {
+        "title": "两端固定阶梯轴的反力偶",
+        "question": {
+          "id": "select-shaft-03-v2",
+          "topicIds": [
+            "fixed-shaft-reactions",
+            "relative-twist",
+            "circular-shaft-shear",
+            "axial-compatibility"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "两端固定的实心圆杆 AB，AC、CB 段的直径为 $d_1,d_2$，长度为 $l_1,l_2$，材料相同。在 C 处作用扭转外力偶 $M_e$。求两端的支反力偶。",
+          "options": [],
+          "answer": [
+            "两端反力偶均与 $M_e$ 反向。大小 $T_A=\\dfrac{I_{p1}/l_1}{I_{p1}/l_1+I_{p2}/l_2}M_e$，$T_B=\\dfrac{I_{p2}/l_2}{I_{p1}/l_1+I_{p2}/l_2}M_e$。"
+          ],
+          "explanation": "**1.** 平衡方程 $T_A+T_B=M_e$。\n\n**2.** 两端相对转角为零，$T_A l_1/(GI_{p1})=T_B l_2/(GI_{p2})$。\n\n**3.** $T_A/T_B=(I_{p1}/l_1)/(I_{p2}/l_2)$，联立求解。\n\n**易错点**　实心圆轴 $I_p=\\pi d^4/32$。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "空心轴与实心轴的设计",
+        "question": {
+          "id": "select-shaft-04-v2",
+          "topicIds": [
+            "transmission-torque",
+            "shaft-diameter",
+            "relative-twist",
+            "strength-rigidity",
+            "solution-path"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "AB 为空心轴，长 $0.5$ m，内外径比 $0.8$，外径 $D$。BC 为实心轴，长 $1$ m，直径 $d$，忽略过渡段。转速 $50$ r/min，B 输入 $10$ kW，A、C 分别输出 $6,4$ kW。$[\\tau]=80$ MPa，$[\\theta]=1^\\circ/\\mathrm m$，$G=80$ GPa。设计两段直径，求 $\\varphi_{AB}$ 和 $\\varphi_{AC}$。",
+          "options": [],
+          "answer": [
+            "$D=62$ mm，$d=49$ mm，$\\varphi_{AB}=-0.48^\\circ$，$\\varphi_{AC}=0.49^\\circ$。"
+          ],
+          "explanation": "**1.** 按图中传动方向取 $T_{AB}=-1146$ N·m，$T_{BC}=764$ N·m。\n\n**2.** 按 $|T|/W_p\\le[\\tau]$ 及 $|T|/(GI_p)\\le[\\theta]$ 分别计算，单位扭转角换为弧度。由刚度得 $D\\ge61.34$ mm，$d\\ge48.59$ mm，取 $62,49$ mm。\n\n**3.** 由 $\\varphi=Tl/(GI_p)$，$\\varphi_{AB}=-0.48^\\circ$，$\\varphi_{BC}=0.97^\\circ$，故 $\\varphi_{AC}=-0.48^\\circ+0.97^\\circ=0.49^\\circ$。\n\n**易错点**　空心轴的极惯性矩要乘 $1-0.8^4$。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "手摇卷扬机的许可载荷",
+        "question": {
+          "id": "select-shaft-05-v2",
+          "topicIds": [
+            "combined-torsion-strength",
+            "failure-criteria",
+            "bending-section-modulus",
+            "stress-element",
+            "integrated-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "手摇卷扬机的实心圆轴直径 $d=30$ mm，两支承间距 $0.8$ m，卷筒在跨中，半径 $0.18$ m，绳端悬挂载荷 $F_2$。许用应力 $160$ MPa。根据第三强度理论确定最大容许载荷。",
+          "options": [],
+          "answer": [
+            "$F_2\\le1.576$ kN。"
+          ],
+          "explanation": "**1.** 以 kN、m 计，$|T|_{\\max}=0.18F_2$，$|M|_{\\max}=0.2F_2$。\n\n**2.** 在危险截面，$\\sqrt{M^2+T^2}/W\\le[\\sigma]$，$W=\\pi d^3/32$。\n\n**3.** $F_2\\le W[\\sigma]/\\sqrt{0.2^2+0.18^2}=1.576$ kN。\n\n**易错点**　危险截面取卷筒靠手柄的一侧。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》10.18"
+        }
+      }
+    ]
+  },
+  {
+    "id": "beam",
+    "label": "梁与变形",
+    "title": "剪力图、弯矩图与变形",
+    "items": [
+      {
+        "title": "简支梁的剪力图和弯矩图",
+        "question": {
+          "id": "select-beam-01-v2",
+          "topicIds": [
+            "section",
+            "point-load-segments",
+            "beam-critical-cuts",
+            "beam-load-derivatives",
+            "diagram-checklist"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "drawing",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "简支梁 AB 上 $AC=CD=DB=a$，C 处受逆时针力偶 $Fa$，D 处受竖直向下的集中力 $2F$。作剪力图和弯矩图。",
+          "options": [],
+          "answer": [
+            "AD 段剪力 $F$，DB 段剪力 $-F$。$M_A=M_B=0$，$M_{C^-}=Fa$，$M_{C^+}=0$，$M_D=Fa$。"
+          ],
+          "explanation": "**1.** 两端竖向反力各为 $F$。\n\n**2.** 剪力在 D 处下跳 $2F$。弯矩在 AC 段线性升至 $Fa$，在 C 处下跳 $Fa$，再从零线性升至 D 处的 $Fa$，最后降为零。\n\n**易错点**　集中力偶使弯矩图突跳，剪力图在此连续。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》6.3（f）"
+        }
+      },
+      {
+        "title": "悬臂梁的最大挠度与转角",
+        "question": {
+          "id": "select-beam-02-v2",
+          "topicIds": [
+            "beam-deflection-curve",
+            "deflection-integration",
+            "neutral-axis-curvature",
+            "boundary-strategies",
+            "steel-section-tables"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "悬臂梁 AB 的自由端受集中力 $P$，抗弯刚度 $EI$ 为常数。求最大挠度和最大转角。若 $P=50$ kN，$l=3$ m，$E=2\\times10^5$ MPa，截面为 36a 工字钢，$I=15760$ cm⁴，求 B 端斜率和挠度。",
+          "options": [],
+          "answer": [
+            "最大值均在 B 端。$\\theta_{\\max}=Pl^2/(2EI)\\approx7.138\\times10^{-3}$ rad，$y_{\\max}=Pl^3/(3EI)\\approx14.28$ mm，向下。"
+          ],
+          "explanation": "**1.** 原点在 A，$y$ 向下为正，$EIy''=-M(x)=P(l-x)$。\n\n**2.** 由 $y(0)=y'(0)=0$，积分得 $EIy'=Plx-Px^2/2$，$EIy=Plx^2/2-Px^3/6$。\n\n**3.** 在 $x=l$ 处取最大值，代入 $I=15760\\times10^4$ mm⁴。\n\n**易错点**　挠度以向下为正，转角为顺时针。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "均布载荷下简支梁的极值",
+        "question": {
+          "id": "select-beam-03-v2",
+          "topicIds": [
+            "beam-load-derivatives",
+            "beam-uniform-extrema",
+            "beam-deflection-curve",
+            "deflection-integration"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "简支梁 AB 跨长 $l$，全跨受均布载荷 $q$，弯曲刚度 $EI$ 为常数。求梁的最大挠度和最大转角及其所在位置。",
+          "options": [],
+          "answer": [
+            "跨中 $x=l/2$ 处 $y_{\\max}=5ql^4/(384EI)$。两端转角绝对值最大，$|\\theta|_{\\max}=ql^3/(24EI)$。"
+          ],
+          "explanation": "**1.** 取 A 为原点，向下为正，$EIy''=-qlx/2+qx^2/2$。\n\n**2.** 由两端挠度为零，$EIy'=-qlx^2/4+qx^3/6+ql^3/24$。\n\n**3.** $EIy=-qlx^3/12+qx^4/24+ql^3x/24$。分别代入跨中和两端。\n\n**易错点**　两端斜率等大反向，跨中转角为零。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "铸铁梁的合理截面",
+        "question": {
+          "id": "select-beam-04-v2",
+          "topicIds": [
+            "first-moment-centroid",
+            "section-inertia-radius",
+            "parallel-axis-tee",
+            "unequal-edge-stresses",
+            "bending-section-modulus",
+            "edge-envelope"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "跨长 $2$ m 的简支铸铁梁跨中受向下 $80$ kN 集中力。倒 T 形截面高 $280$ mm，底翼缘宽 $220$ mm、厚 $60$ mm。拉、压许用应力分别为 $30,90$ MPa。按合理截面要求确定腹板厚度 $\\delta$，并校核强度。",
+          "options": [],
+          "answer": [
+            "$\\delta=24$ mm，$I_z\\approx99.2\\times10^6$ mm⁴，最大压应力 $84.7$ MPa，满足强度要求。"
+          ],
+          "explanation": "**1.** 最大拉、压应力之比为 $1/3$，$y_1+y_2=280$ mm，得形心距顶面 $y_2=210$ mm。\n\n**2.** $(220\\delta\\times110+60\\times220\\times250)/(220\\delta+60\\times220)=210$，解得 $\\delta=24$ mm。\n\n**3.** 平行轴定理得 $I_z=24\\times220^3/12+24\\times220\\times100^2+220\\times60^3/12+220\\times60\\times40^2$。\n\n**4.** $M_{\\max}=Fl/4=40$ kN·m，$\\sigma_{c,\\max}=M_{\\max}y_2/I_z=84.7$ MPa，小于 $90$ MPa。\n\n**易错点**　翼缘在下，拉应力所在边距中性轴较近。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "端部加支座悬臂梁的弯矩图",
+        "question": {
+          "id": "select-beam-05-v2",
+          "topicIds": [
+            "beam-uniform-extrema",
+            "deflection-superposition",
+            "beam-redundant-support",
+            "boundary-strategies",
+            "axial-compatibility"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "drawing",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "梁 AB 长 $l$，弯曲刚度 $EI$ 为常数。A 端固定，B 端为活动铰支座，全长受向下均布载荷 $q$。作梁的弯矩图。",
+          "options": [],
+          "answer": [
+            "$F_{By}=3ql/8$，$M_A=-ql^2/8$，距 B 端 $3l/8$ 处正弯矩最大，$M_C=9ql^2/128$，$M_B=0$。"
+          ],
+          "explanation": "**1.** 撤去 B 支座，以 $F_{By}$ 代替。\n\n**2.** 由 B 处位移协调 $ql^4/(8EI)=F_{By}l^3/(3EI)$，得 $F_{By}=3ql/8$。\n\n**3.** 自 B 向左取距离 $s$，$M=F_{By}s-qs^2/2$。剪力为零处 $s=3l/8$，代入得最大正弯矩。\n\n**易错点**　固定端截面弯矩取负号。",
+          "source": "讲义模型改编题"
+        }
+      }
+    ]
+  },
+  {
+    "id": "stress",
+    "label": "应力分析",
+    "title": "应力状态与截面校核",
+    "items": [
+      {
+        "title": "斜截面传力与双重限值",
+        "question": {
+          "id": "select-stress-01",
+          "topicIds": [
+            "stress",
+            "inclined-plane-stress",
+            "allowable"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "拉杆横截面面积 $600\\,\\mathrm{mm^2}$，接缝法线与轴线夹角 $30^\\circ$。接缝许用正应力 $60$ MPa、许用切应力 $30$ MPa。求许可拉力，并列出该载荷下两种应力的大小。",
+          "options": [],
+          "answer": [
+            "许可拉力 $24\\sqrt3\\approx41.57$ kN，正应力 $30\\sqrt3\\approx51.96$ MPa，切应力 $30$ MPa。"
+          ],
+          "explanation": "**1.** 设 $\\sigma=P/A$。斜面实际面积 $A/\\cos30^\\circ$，分解轴力后得 $\\sigma_n=0.75\\sigma$，$\\lvert\\tau\\rvert=\\sqrt3\\sigma/4$。\n\n**2.** 分别解出 $\\sigma\\le80$ 和 $\\sigma\\le40\\sqrt3$ MPa，后者更严。\n\n**3.** 乘原截面面积得 $P$，代回两个分量。若按正应力单独设计，切应力将超限。\n\n**易错点**　题给的是法线夹角。分解轴力后还要除以斜面的实际面积。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "斜截面应力与主平面",
+        "question": {
+          "id": "select-stress-02-v2",
+          "topicIds": [
+            "stress-element",
+            "inclined-plane-stress",
+            "mohr-circle-extremes",
+            "failure-criteria"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "如图，水平拉应力 $40$ MPa，竖向压应力 $48$ MPa，切应力大小 $33$ MPa，右面向上。斜截面法线从水平正向逆时针转 $120^\\circ$。求斜截面的正应力和切应力、面内主应力、主切应力及其方位。按切应力对单元体中心顺时针为正。",
+          "options": [],
+          "answer": [
+            "$\\sigma_{120^\\circ}=-54.58$ MPa，$\\tau_{120^\\circ}\\approx-21.6$ MPa。面内主应力 $51,-59$ MPa，法线方位 $18.43^\\circ,108.43^\\circ$。主切应力 $\\pm55$ MPa，方位 $63.43^\\circ,-26.57^\\circ$。"
+          ],
+          "explanation": "**1.** $\\sigma_x=40,\\ \\sigma_y=-48,\\ \\tau_x=-33$ MPa。代入 $\\sigma_\\alpha=-4+44\\cos2\\alpha+33\\sin2\\alpha$，$\\tau_\\alpha=44\\sin2\\alpha-33\\cos2\\alpha$。\n\n**2.** $\\alpha_0=\\tfrac12\\arctan(66/88)=18.43^\\circ$，另一主平面与其正交。\n\n**3.** 应力圆半径 $R=\\sqrt{44^2+33^2}=55$ MPa，主应力为 $-4\\pm55$ MPa。主切应力面与主平面成 $45^\\circ$。\n\n**易错点**　图中 $60^\\circ$ 是斜截面与竖边的夹角。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "工字钢梁的交界处强度",
+        "question": {
+          "id": "select-stress-03-v2",
+          "topicIds": [
+            "shear-first-moment",
+            "shear-section-choice",
+            "steel-section-tables",
+            "bending-section-modulus",
+            "stress-element",
+            "integrated-checks",
+            "failure-criteria"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "Q235 工字钢简支梁跨度 $2.50$ m。C、D 两处各受 $200$ kN 集中力，$AC=DB=0.42$ m。截面高 $280$ mm，翼缘宽 $122$ mm、厚 $13.7$ mm，腹板厚 $8.5$ mm。$[\\sigma]=170$ MPa，$[\\tau]=100$ MPa。校核梁的强度。",
+          "options": [],
+          "answer": [
+            "$\\sigma_{\\max}\\approx166.27$ MPa，$\\tau_{\\max}\\approx96.59$ MPa。翼缘与腹板交界处 $\\sigma_{r3}\\approx210.76$ MPa，大于 $170$ MPa，强度不满足。"
+          ],
+          "explanation": "**1.** $V_{\\max}=200$ kN，$M_{\\max}=84$ kN·m。截面 $I_z\\approx70.73\\times10^6$ mm⁴。\n\n**2.** $\\sigma_{\\max}=M_{\\max}\\times140/I_z$，中性轴处 $S_z^*=8.5\\times126.3^2/2+122\\times13.7\\times133.15$，$\\tau_{\\max}=V_{\\max}S_z^*/(8.5I_z)$。\n\n**3.** 靠支座一侧的交界点，$\\sigma=84\\times10^6\\times126.3/I_z\\approx150$ MPa，$\\tau=200000\\times122\\times13.7\\times133.15/(8.5I_z)\\approx74.03$ MPa。\n\n**4.** $\\sigma_{r3}=\\sqrt{\\sigma^2+4\\tau^2}\\approx210.76$ MPa。\n\n**易错点**　单独校核最大正应力和最大切应力后，还需校核交界处的组合应力。",
+          "source": "讲义模型改编题"
+        }
+      },
+      {
+        "title": "屋架檩条的斜弯曲",
+        "question": {
+          "id": "select-stress-04-v2",
+          "topicIds": [
+            "biaxial-bending",
+            "bending-section-modulus",
+            "edge-envelope",
+            "integrated-checks",
+            "beam-deflection-curve"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "简支木檩条跨度 $l=4$ m，均布荷载 $q=2$ kN/m，与截面高度方向成 $30^\\circ$。$b=120$ mm，$h=160$ mm，$E=10$ GPa。$[\\sigma]=12$ MPa，$[w]=l/150$。校核强度和刚度。",
+          "options": [],
+          "answer": [
+            "$\\sigma_{\\max}=11.97$ MPa，$w_{\\max}=20.2$ mm，强度和刚度均满足要求。"
+          ],
+          "explanation": "**1.** $M_z=ql^2\\cos30^\\circ/8$，$M_y=ql^2\\sin30^\\circ/8$。\n\n**2.** $W_z=bh^2/6$，$W_y=hb^2/6$，$\\sigma_{\\max}=M_z/W_z+M_y/W_y=11.97$ MPa。\n\n**3.** $w_y=5ql^4\\cos30^\\circ/(384EI_z)$，$w_z=5ql^4\\sin30^\\circ/(384EI_y)$。$w_{\\max}=\\sqrt{w_y^2+w_z^2}=20.2$ mm，小于 $l/150$。\n\n**易错点**　两个方向的挠度按矢量合成。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》10.5"
+        }
+      },
+      {
+        "title": "矩形柱固定端的四角应力",
+        "question": {
+          "id": "select-stress-05-v2",
+          "topicIds": [
+            "axial-force-and-bending",
+            "no-tension-core",
+            "unequal-edge-stresses",
+            "edge-envelope",
+            "solution-path"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "矩形柱高 $600$ mm，底面沿 $y,z$ 分别长 $150,100$ mm。顶面 $y=0,z=-25$ mm 处有竖直向下的 $F_1=25$ kN，另有沿负 $y$ 方向的水平力 $F_2=5$ kN 通过顶面中心。求固定端 A、B、C、D 各点的正应力。右图为截面坐标。",
+          "options": [],
+          "answer": [
+            "$\\sigma_A=8.83$ MPa，$\\sigma_B=3.83$ MPa，$\\sigma_C=-12.17$ MPa，$\\sigma_D=-7.17$ MPa。"
+          ],
+          "explanation": "**1.** $\\sigma=-F_1/A+25F_1z/I_y+600F_2y/I_z$。\n\n**2.** $I_y=150\\times100^3/12$，$I_z=100\\times150^3/12$，中性轴方程为 $15z+32y=500$。\n\n**3.** 按 $(y,z)$ 代入 $A(75,50),B(75,-50),C(-75,-50),D(-75,50)$，得 $\\sigma=-1.67\\pm2.5\\pm8$ MPa。\n\n**易错点**　坐标以截面形心为原点。中性轴通过截面内部，截面出现拉应力。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》10.15"
+        }
+      }
+    ]
+  },
+  {
+    "id": "column",
+    "label": "压杆稳定",
+    "title": "压杆稳定与结构许可载荷",
+    "items": [
+      {
+        "title": "蒸汽机活塞杆的稳定性",
+        "question": {
+          "id": "select-column-01-v2",
+          "topicIds": [
+            "pinned-column-buckling",
+            "effective-length-slenderness",
+            "buckling-regimes",
+            "buckling-safety-factor",
+            "validity-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "蒸汽机活塞杆 AB 承受压力 $F=120$ kN，$l=1800$ mm，圆截面直径 $75$ mm。按两端铰支计算，材料为 Q235 钢，$E=210$ GPa，$\\sigma_p=240$ MPa，规定稳定安全系数为 $8$。校核稳定性。",
+          "options": [],
+          "answer": [
+            "$\\lambda=96$，$F_{\\rm cr}=993.55$ kN，$n=8.28>8$，满足稳定性要求。"
+          ],
+          "explanation": "**1.** $\\mu=1$，$\\lambda=4l/d=96$。\n\n**2.** $\\lambda_p=\\pi\\sqrt{E/\\sigma_p}=92.9$，$\\lambda>\\lambda_p$，为大柔度压杆。\n\n**3.** 欧拉公式 $F_{\\rm cr}=\\pi^2 E(\\pi d^4/64)/l^2=993.55$ kN，$n=993.55/120=8.28$。\n\n**易错点**　柔度与比例极限对应的临界柔度比较后再选公式。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》11.13"
+        }
+      },
+      {
+        "title": "连杆在两个平面内的稳定性",
+        "question": {
+          "id": "select-column-02-v2",
+          "topicIds": [
+            "effective-length-slenderness",
+            "buckling-regimes",
+            "buckling-safety-factor",
+            "validity-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "medium",
+          "score": 12,
+          "stem": "矩形截面钢质连杆长 $0.6$ m，沿 $y,z$ 方向的尺寸分别为 $30,12$ mm。连杆在 $xy$ 平面内可视为两端铰支，在 $xz$ 平面内可视为两端固定。材料为 Q235 钢。分别用直线和抛物线经验公式求临界载荷。",
+          "options": [],
+          "answer": [
+            "直线公式得 $74.52$ kN，抛物线公式得 $66.24$ kN。"
+          ],
+          "explanation": "**1.** 两平面柔度分别为 $600\\sqrt{12}/30=69.3$ 和 $0.5\\times600\\sqrt{12}/12=86.6$。取较大值 $86.6$。\n\n**2.** 直线公式 $\\sigma_{\\rm cr}=304-1.12\\times86.6\\approx207$ MPa，$F_{\\rm cr}=207\\times360=74520$ N。\n\n**3.** 抛物线公式 $\\sigma_{\\rm cr}=235-0.0068\\times86.6^2\\approx184$ MPa，$F_{\\rm cr}=184\\times360=66240$ N。\n\n**易错点**　两个方向的计算长度不同。原解将临界应力取整后再计算载荷。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》11.9"
+        }
+      },
+      {
+        "title": "三种截面的欧拉临界力",
+        "question": {
+          "id": "select-column-03-v2",
+          "topicIds": [
+            "pinned-column-buckling",
+            "effective-length-slenderness",
+            "section-inertia-radius",
+            "steel-section-tables"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "三根细长压杆均为两端铰支，$E=200$ GPa。① 圆截面 $d=25$ mm，$l=2$ m。② 矩形截面 $h=2b=40$ mm，$l=1$ m。③ 18 号工字钢，$l=2$ m，$I_{\\min}=122$ cm⁴。用欧拉公式计算临界压力。",
+          "options": [],
+          "answer": [
+            "依次为 $9.46$ kN、$52.64$ kN、$602.05$ kN。"
+          ],
+          "explanation": "**1.** 两端铰支 $\\mu=1$，$F_{\\rm cr}=\\pi^2 EI_{\\min}/l^2$。\n\n**2.** 圆截面 $I=\\pi d^4/64$，代入得 $9.46$ kN。\n\n**3.** 矩形 $I_{\\min}=hb^3/12$，代入得 $52.64$ kN。\n\n**4.** 工字钢 $I_{\\min}=122\\times10^4$ mm⁴，代入得 $602.05$ kN。\n\n**易错点**　矩形与工字钢均取弱轴惯性矩。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》11.2"
+        }
+      },
+      {
+        "title": "两端固定工字钢的失稳温度",
+        "question": {
+          "id": "select-column-04-v2",
+          "topicIds": [
+            "axial-compatibility",
+            "pinned-column-buckling",
+            "buckling-regimes",
+            "validity-checks",
+            "boundary-strategies"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "20a 工字钢两端固定，在 $20^\\circ\\mathrm C$ 时安装且不受力。$l=6$ m，材料 Q235 钢，$E=200$ GPa，$\\alpha=12.5\\times10^{-6}/{}^\\circ\\mathrm C$。$A=35.578$ cm²，$I_{\\min}=158$ cm⁴，$i_{\\min}=2.12$ cm。温度升至多少时失稳？",
+          "options": [],
+          "answer": [
+            "临界温升 $38.96^\\circ\\mathrm C$，失稳温度 $58.96^\\circ\\mathrm C$。"
+          ],
+          "explanation": "**1.** 热伸长与压力引起的缩短相等，$\\alpha l\\Delta t=F_Nl/(EA)$，故 $F_N=EA\\alpha\\Delta t$。\n\n**2.** 两端固定，$\\mu=0.5$，$\\lambda=0.5l/i_{\\min}=141.5>100$。\n\n**3.** 令 $F_N=\\pi^2EI_{\\min}/(\\mu l)^2$，得 $\\Delta t=\\pi^2 I_{\\min}/[(\\mu l)^2A\\alpha]=38.96^\\circ\\mathrm C$。$t_2=20+38.96=58.96^\\circ\\mathrm C$。\n\n**易错点**　温升与最终温度相差安装时的初温。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》11.11"
+        }
+      },
+      {
+        "title": "斜杆托架的临界载荷和许可载荷",
+        "question": {
+          "id": "select-column-05-v2",
+          "topicIds": [
+            "strength-rigidity",
+            "isolation",
+            "reactions",
+            "pinned-column-buckling",
+            "buckling-regimes",
+            "buckling-safety-factor",
+            "integrated-checks"
+          ],
+          "version": 1,
+          "aiAssisted": true,
+          "type": "calculation",
+          "difficulty": "hard",
+          "score": 16,
+          "stem": "托架横梁 CD 铰接于 C，铰接斜杆 AB 的直径 $40$ mm，长 $800$ mm，材料 Q235 钢。$CB=600$ mm，$BD=300$ mm，D 端受向下力 $F$。求托架临界载荷。若 $F=70$ kN、规定稳定安全系数为 $2$，校核安全性。若横梁为 18 号普通热轧工字钢，$W=185$ cm³，$A=30.756$ cm²，$[\\sigma]=160$ MPa，按同一安全系数求最大载荷。",
+          "options": [],
+          "answer": [
+            "托架临界载荷 $118.8$ kN。$F=70$ kN 时 $n=1.70<2$，不安全。最大许可载荷 $59.40$ kN。"
+          ],
+          "explanation": "**1.** $\\lambda=4l/d=80$，$F_{\\rm cr}=(304-1.12\\times80)\\pi40^2/4=269.42$ kN（右式按 N 计算后换算）。\n\n**2.** 对 C 取矩，$0.9F=0.6F_{AB}\\sin\\theta$，$\\sin\\theta=\\sqrt7/4$，故 $F=\\sqrt7 F_{AB}/6$，托架临界载荷 $118.8$ kN。\n\n**3.** $F=70$ kN 时，$F_{AB}=158.74$ kN，$n=269.42/158.74=1.70$。\n\n**4.** 梁按 $M_{\\max}/W+N/A\\le[\\sigma]$，$M_{\\max}=0.3F$，$N=9\\sqrt7 F/14$，得 $F\\le73.58$ kN。压杆稳定要求 $F\\le269.42\\sqrt7/12=59.40$ kN。\n\n**易错点**　托架的临界外载不同于 AB 杆的临界压力，许可外载受压杆稳定控制。",
+          "source": "教材配套题 · 《精编工程力学习题同步解答》11.4"
+        }
+      }
+    ]
+  }
+]

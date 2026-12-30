@@ -431,20 +431,25 @@
 \node at (8.08,.91) {$\lambda=70$};
 \node[text=mute] at (8.08,.07) {区间示意};
 
-% @diagram 55-example | 水平刚杆左端铰接，下方压杆作用点距铰2米，竖直向下载荷距铰3米。
+% @diagram 55-example | 水平刚杆 AD 在 A 处铰支。竖直压杆 BC 上端与刚杆在 B 处铰接，下端在 C 处铰支。AB 为 2 米，AD 为 3 米，N 为压杆对刚杆的向上作用力，D 处外载 P 向下。
+\draw[solidpart] (5.43,-2.28) rectangle (5.77,0);
 \draw[beam] (0,0)--(8.4,0);
 \pin{0}{0}
-\node[above] at (0,.11) {$A$};
-\draw[solidpart] (5.43,-1.82) rectangle (5.77,-.06);
-\draw[reaction] (5.6,0)--(5.6,1.32) node[above] {$N$};
+\pin{5.6}{-2.28}
+\hinge{5.6}{0}
+\node[above] at (0,.1) {$A$};
+\node[above left] at (8.34,.04) {$D$};
+\draw[reaction] (5.6,.12)--(5.6,1.47) node[above] {$N$};
 \draw[force] (8.4,1.49)--(8.4,.08) node[midway,right] {$P$};
-\node at (2.75,.39) {刚杆};
-\node[left] at (5.32,-1.23) {压杆};
-\node[right] at (6,-.71) {$P_{\rm cr}=90\,\mathrm{kN}$};
-\node[right] at (6,-1.43) {$n_s=2.5$};
-\draw[guide] (0,-.94)--(0,-3.31) (5.6,-1.89)--(5.6,-2.54) (8.4,-.12)--(8.4,-3.31);
-\dimension{0}{5.6}{-2.35}{$2\,\mathrm m$}
-\dimension{0}{8.4}{-3.14}{$3\,\mathrm m$}
+\node at (2.3,.38) {刚杆};
+\draw[mute] (5.46,.14)--(4.77,.93)--(4.44,.93) node[left,text=ink] {$B$ 铰接};
+\node[left] at (5.28,-1.16) {压杆};
+\node[left] at (5.18,-2.35) {$C$ 固定铰支座};
+\node[right] at (6,-.89) {$P_{\rm cr}=90\,\mathrm{kN}$};
+\node[right] at (6,-1.65) {$n_s=2.5$};
+\draw[guide] (0,-.81)--(0,-4.23) (5.6,-3.05)--(5.6,-3.49) (8.4,-.12)--(8.4,-4.23);
+\dimension{0}{5.6}{-3.37}{$2\,\mathrm m$}
+\dimension{0}{8.4}{-4.07}{$3\,\mathrm m$}
 
 % @diagram 55-drill | 两根压杆各自受压0.8P和1.2P，临界压力80和60千牛，另给连接件外载限制。
 \foreach \h/\stNum/\stLoad/\stCrit in {1.32/1/0.8/80,-1.32/2/1.2/60}{
@@ -744,7 +749,7 @@
 }
 \draw[rod,teal,domain=.1:7.14,samples=48] plot (\x,{1.45+.61*sin(180*\x/7.24)});
 \draw[rod,teal,domain=.1:7.14,samples=64] plot (\x,{-1.21+.51*sin(360*\x/7.24)});
-\roller{3.62}{-1.21}
+\underroller{3.62}{-1.21}
 \draw[guide] (0,-2.08)--(0,-2.98) (3.62,-2.08)--(3.62,-2.98) (7.24,-2.08)--(7.24,-2.98);
 \dimension{0}{3.62}{-2.79}{$L/2$}
 \dimension{3.62}{7.24}{-2.79}{$L/2$}

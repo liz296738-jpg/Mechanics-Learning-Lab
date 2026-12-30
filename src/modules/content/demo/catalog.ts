@@ -1,8 +1,7 @@
 import type { Catalog, Paper } from "../schema";
-import { questions } from "./questions";
-import { chapters, topics, exercises } from "../lessons";
-import { recallQuestions } from "../recall2027";
-import { focusedQuestions } from "../pilot";
+import { chapters, topics } from "../lessons";
+import { patterns } from "../patterns";
+import { foundations, focusedQuestions } from "../pilot";
 import volumes from "./volumes.json";
 
 const course = { id: "engineering-mechanics", name: "工程力学" };
@@ -15,11 +14,11 @@ export const catalog: Catalog = {
   course,
   chapters,
   topics,
-  questions: [...questions, ...exercises, ...recallQuestions, ...focusedQuestions],
+  questions: [...foundations, ...focusedQuestions, ...patterns.map((r) => r.question)],
   papers: Object.values(volumes)
     .sort((a, b) => b.year - a.year)
     .map((volume): Paper => {
-      const { year, code, pages, total, counts, score, inferred } = volume;
+      const { year, code, total, counts, score, inferred } = volume;
       const section = volume.section === "A" || volume.section === "B" ? volume.section : null;
       return {
         id: [school.id, code, year + (section?.toLowerCase() ?? "")].join("-"),
@@ -31,7 +30,7 @@ export const catalog: Catalog = {
         score,
         inferred,
         title: section ? course.name + " " + section + " 卷" : course.name,
-        source: "《01卷次与去重》索引 · D 卷册第 " + pages + " 页",
+        source: "历史考情汇总",
         note: inferred
           ? "卷首年份裁缺，年份据索引推定。"
           : code !== subject.code

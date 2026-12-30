@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { OriginalAnswer } from "@/components/original-answer";
+import { useOriginal } from "@/components/use-original";
 import { Rich } from "@/components/markdown";
 import { QuestionDiagram } from "@/components/drawing";
 import { useStudy } from "@/modules/study/provider";
@@ -16,6 +18,7 @@ const labels = {
 
 export function ItemReview({ item }: { item: LocalItem | { question: Question; status: "builtIn" } }) {
   const { question: q, status } = item;
+  const original = useOriginal(status === "builtIn" ? q.id : undefined);
   const { change, catalog } = useStudy();
   const [checked, setChecked] = useState(false);
   const [input, setInput] = useState("");
@@ -57,7 +60,7 @@ export function ItemReview({ item }: { item: LocalItem | { question: Question; s
           .join("、")}
       </p>
       <div className="item-title">
-        <Rich>{q.stem}</Rich>
+        <Rich>{original?.stem ?? q.stem}</Rich>
       </div>
       <QuestionDiagram question={q} />
       {q.options.map((text, i) => (
@@ -66,16 +69,20 @@ export function ItemReview({ item }: { item: LocalItem | { question: Question; s
           <Rich>{text}</Rich>
         </div>
       ))}
-      <div className="solution">
-        <div>
-          <strong>参考答案</strong>
-          <Rich>{q.answer.join("、")}</Rich>
+      {original ? (
+        <OriginalAnswer original={original} />
+      ) : (
+        <div className="solution">
+          <div>
+            <strong>参考答案</strong>
+            <Rich>{q.answer.join("、")}</Rich>
+          </div>
+          <div>
+            <strong>解析</strong>
+            <Rich>{q.explanation}</Rich>
+          </div>
         </div>
-        <div>
-          <strong>解析</strong>
-          <Rich>{q.explanation}</Rich>
-        </div>
-      </div>
+      )}
       {status === "pending" && input !== "" ? (
         <div>
           <label className="field">

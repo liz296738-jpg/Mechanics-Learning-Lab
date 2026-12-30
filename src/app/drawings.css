@@ -94,3 +94,50 @@ dialog.drawing-dialog {
     padding: 6px;
   }
 }
+
+.original .diagram.drawing-sheet,
+.original .drawing-scroll.diagram {
+  background: white;
+}
+.original-answer {
+  min-width: 0;
+  margin: 18px 0;
+}
+.original-answer header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  color: var(--teal);
+}
+.original-answer header small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.original-answer .drawing {
+  margin: 0 0 8px;
+}
+.original-answer .drawing-sheet {
+  padding: 24px 10px 12px;
+}
+.original-answer .transcript {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--pale);
+}
+.original-answer .transcript summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 600;
+}
+.original-answer .transcript .rich {
+  margin-top: 12px;
+}
+@media (max-width: 650px) {
+  .original-answer .drawing-sheet {
+    padding: 24px 3px 8px;
+  }
+}

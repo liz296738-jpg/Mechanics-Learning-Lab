@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Shuffle,
 } from "lucide-react";
+import { noteActivity } from "../study/daily-browser";
 import { Rich } from "@/components/markdown";
 import type { FormulaCard } from "./catalog";
 import { assess, currentIndex, navigate, type Move, type Recall } from "./deck";
@@ -73,6 +74,10 @@ export function Flashcard({
     setRevealed(false);
     save(state);
   }
+  function rateCard(value: "review" | "known") {
+    advance(assess(cards, recall, value));
+    noteActivity("cards", card.id);
+  }
   function move(direction: Move) {
     advance({ ...recall, current: navigate(cards, card.id, direction, Math.random()) });
   }
@@ -121,11 +126,11 @@ export function Flashcard({
         <div className={styles.controls}>
           {revealed ? (
             <>
-              <button className="btn secondary" onClick={() => advance(assess(cards, recall, "review"))}>
+              <button className="btn secondary" onClick={() => rateCard("review")}>
                 <RotateCcw size={17} />
                 再复习
               </button>
-              <button className="btn" onClick={() => advance(assess(cards, recall, "known"))}>
+              <button className="btn" onClick={() => rateCard("known")}>
                 <Check size={18} />
                 记住了
               </button>

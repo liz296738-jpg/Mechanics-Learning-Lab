@@ -158,7 +158,7 @@ export function Composition({
             );
           })}
         </div>
-        <p className={styles.note}>选择题型可对比各年占比，点击年份查看每道题考了什么。</p>
+        <p className={styles.note}>选择题型可对比各年占比，点击年份查看考点分布。</p>
       </section>
     </div>
   );

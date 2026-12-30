@@ -1,6 +1,6 @@
 {
   "name": "mechanics-platform",
-  "version": "0.4.3",
+  "version": "0.4.10",
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "engines": {
@@ -12,13 +12,14 @@
     "build:static": "node scripts/build-static.mjs && pnpm verify:static",
     "verify:static": "node scripts/verify-static.mjs",
     "preview:static": "node scripts/preview-static.mjs",
+    "preview:originals": "node scripts/preview-static.mjs 4176 --originals",
     "start": "next start",
     "lint": "eslint src tests",
     "format": "prettier --write src tests/*.ts next.config.ts eslint.config.mjs postcss.config.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "test:db": "node supabase/tests/verify.mjs",
-    "test:exams": "tsx tests/exam-render.ts",
+    "test:exams": "tsx --test tests/patterns.test.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:db && pnpm build"
   },
   "dependencies": {

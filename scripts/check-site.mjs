@@ -13,11 +13,10 @@ console.log(new Date().toISOString(), base.origin);
 const routes = [
   ["/", "力学研习室"],
   ["/topics/normal-force/", "光滑面的约束反力"],
-  ["/papers/2027/", "回忆重构卷"],
+  ["/papers/", "必做题"],
   ["/analysis/", "考情分析"],
   ["/review/?id=missing", "答案解析"],
   ["/course/__next.course.__PAGE__.txt", null],
-  ["/recall/2027/819_2027.pdf", null],
 ];
 for (const [path, title] of routes) {
   const start = performance.now();

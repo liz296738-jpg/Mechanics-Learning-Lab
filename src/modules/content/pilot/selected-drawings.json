@@ -1,0 +1,197 @@
+{
+  "select-base-01": {
+    "width": 480,
+    "height": 220,
+    "alt": "双光滑面夹持圆盘示意图"
+  },
+  "select-base-02": {
+    "width": 480,
+    "height": 220,
+    "alt": "三角分布力与等效力偶示意图"
+  },
+  "select-base-03": {
+    "width": 480,
+    "height": 220,
+    "alt": "卸载残余应变示意图"
+  },
+  "select-base-04": {
+    "width": 480,
+    "height": 220,
+    "alt": "零弯矩段的端点位移示意图"
+  },
+  "select-base-05": {
+    "width": 480,
+    "height": 220,
+    "alt": "静矩与惯性半径示意图"
+  },
+  "select-base-06": {
+    "width": 480,
+    "height": 220,
+    "alt": "横向约束与厚度应力示意图"
+  },
+  "select-statics-01-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "平面力系向原点简化示意图"
+  },
+  "select-statics-02-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "盖板连接的焊缝长度示意图"
+  },
+  "select-statics-03-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "二力杆支承的外伸梁示意图"
+  },
+  "select-statics-04-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "带内铰的组合梁示意图"
+  },
+  "select-statics-05-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "水平梁端部螺栓强度示意图"
+  },
+  "select-axial-01-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "等截面竖柱的自重变形示意图"
+  },
+  "select-axial-02-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "阶梯杆的总变形与位移示意图"
+  },
+  "select-axial-02-v2-solution": {
+    "width": 480,
+    "height": 220,
+    "alt": "阶梯杆的总变形与位移解答图"
+  },
+  "select-axial-03-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "两杆节点的水平与竖向位移示意图"
+  },
+  "select-axial-04-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "对称三杆的轴力分配示意图"
+  },
+  "select-axial-05-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "钢管与铜杆的温度应力示意图"
+  },
+  "select-shaft-01-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "多齿轮传动轴的强度示意图"
+  },
+  "select-shaft-02-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "八齿花键轴的挤压强度示意图"
+  },
+  "select-shaft-03-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "两端固定阶梯轴的反力偶示意图"
+  },
+  "select-shaft-04-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "空心轴与实心轴的设计示意图"
+  },
+  "select-shaft-05-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "手摇卷扬机的许可载荷示意图"
+  },
+  "select-beam-01-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "简支梁的剪力图和弯矩图示意图"
+  },
+  "select-beam-01-v2-solution": {
+    "width": 480,
+    "height": 220,
+    "alt": "简支梁的剪力图和弯矩图解答图"
+  },
+  "select-beam-02-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "悬臂梁的最大挠度与转角示意图"
+  },
+  "select-beam-03-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "均布载荷下简支梁的极值示意图"
+  },
+  "select-beam-04-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "铸铁梁的合理截面示意图"
+  },
+  "select-beam-05-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "端部加支座悬臂梁的弯矩图示意图"
+  },
+  "select-beam-05-v2-solution": {
+    "width": 480,
+    "height": 220,
+    "alt": "端部加支座悬臂梁的弯矩图解答图"
+  },
+  "select-stress-01": {
+    "width": 480,
+    "height": 220,
+    "alt": "斜截面传力与双重限值示意图"
+  },
+  "select-stress-02-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "斜截面应力与主平面示意图"
+  },
+  "select-stress-03-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "工字钢梁的交界处强度示意图"
+  },
+  "select-stress-04-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "屋架檩条的斜弯曲示意图"
+  },
+  "select-stress-05-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "矩形柱固定端的四角应力示意图"
+  },
+  "select-column-01-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "蒸汽机活塞杆的稳定性示意图"
+  },
+  "select-column-02-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "连杆在两个平面内的稳定性示意图"
+  },
+  "select-column-03-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "三种截面的欧拉临界力示意图"
+  },
+  "select-column-04-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "两端固定工字钢的失稳温度示意图"
+  },
+  "select-column-05-v2": {
+    "width": 480,
+    "height": 220,
+    "alt": "斜杆托架的临界载荷和许可载荷示意图"
+  }
+}

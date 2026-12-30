@@ -62,7 +62,7 @@ def learning(page: Page, other_attempt: str | None) -> str:
         return main.get_by_role("button", name=label, exact=True)
 
     def answer(option, result):
-        main.get_by_role("group", name="选择答案").get_by_role("button", name=option).click()
+        main.get_by_role("group", name="选择答案").get_by_role("button").nth(option).click()
         button("提交答案").click()
         expect(main.get_by_role("heading", name="答案解析")).to_be_visible()
         url = urlsplit(page.url)
@@ -84,7 +84,7 @@ def learning(page: Page, other_attempt: str | None) -> str:
     expect(main.get_by_role("group", name="选择答案")).to_be_visible()
     assert parse_qs(urlsplit(page.url).query).get("run")
     visit(page)
-    first = answer("竖直向上", "回答错误")
+    first = answer(0, "回答错误")
     button("收藏").click()
     expect(button("已收藏")).to_have_attribute("aria-pressed", "true")
 
@@ -102,7 +102,7 @@ def learning(page: Page, other_attempt: str | None) -> str:
     visit(page)
     expect(main.get_by_role("link", name="上次解析")).to_have_attribute("href", first)
     button("重新练习").click()
-    second = answer("垂直斜面向外", "回答正确")
+    second = answer(1, "回答正确")
     assert second != first
     expect(main.get_by_text("已掌握", exact=True)).to_be_visible()
 
@@ -133,8 +133,10 @@ def check_tools(page: Page) -> None:
 
     # 测试没有尾斜杠的旧书签，静态文件服务器可重定向到目录。
     visit(page, "/papers")
-    main.get_by_role("combobox", name="年份").select_option("y2014")
-    main.get_by_role("link", name="查看逐题考点").first.click()
+    expect(main).to_contain_text("304 道原创训练题")
+    main.get_by_role("combobox",name="主考点").select_option("压杆稳定")
+    expect(main).to_contain_text("25 题")
+    visit(page, "/analysis/?paper=swust-819-2014a")
     dialog = page.get_by_role("dialog", name="年度考点明细")
     expect(dialog).to_be_visible()
     visit(page)

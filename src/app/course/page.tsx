@@ -5,7 +5,8 @@ import { CheckCircle2, ChevronRight, Circle, GraduationCap } from "lucide-react"
 import { PageHeading } from "@/components/ui";
 import { useState } from "react";
 import { ChapterIcon } from "@/modules/course/chapter-icon";
-import { relatedExams, collectExams } from "@/modules/exams/related";
+import { practiceGroups } from "@/modules/content/patterns";
+import { patternName, extraName } from "@/modules/content/practice-labels";
 import { useStudy } from "@/modules/study/provider";
 
 export default function Course() {
@@ -16,8 +17,7 @@ export default function Course() {
   } = useStudy();
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("");
-  const exams = collectExams(topics.map((t) => t.page));
-  const primary = exams.filter((q) => q.paper.code === subject.code).length;
+  const all = practiceGroups(questions);
   const filtered = topics.filter(
     (t) =>
       (!group || t.chapterId === group) &&
@@ -44,11 +44,22 @@ export default function Course() {
               {subject.code} {course.name}
             </h2>
             <p className="mt-1 muted text-sm">
-              {topics.length} 个知识点 · {questions.length} 道练习 · {exams.length} 道关联真题 （本专业课{" "}
-              {primary} 道，历史对照 {exams.length - primary} 道）
+              {topics.length} 个知识点 · {all.total} 道练习
+            </p>
+            <p className="lesson-counts">
+              <span>
+                {patternName} {all.key.length} 题
+              </span>
+              <span>
+                {extraName} {all.extra.length} 题
+              </span>
             </p>
           </div>
         </div>
+        <p className="muted text-sm mt-4">
+          {patternName}围绕历年考点编写，{extraName}
+          用于巩固和强化。同一题关联多个知识点时，全课只计一次。
+        </p>
         <div className="course-filters">
           <input
             type="search"
@@ -98,6 +109,8 @@ export default function Course() {
               </div>
               {lessons.map((t) => {
                 const done = learning.completed.includes(t.id);
+                const { key, extra, total } = practiceGroups(questions, t.id);
+                const status = done ? "已学" : learning.lastTopicId === t.id ? "继续学习" : "";
                 return (
                   <Link href={"/topics/" + t.id} className="lesson-line" key={t.id} prefetch={false}>
                     {done ? (
@@ -105,16 +118,23 @@ export default function Course() {
                     ) : (
                       <Circle size={18} className="muted" />
                     )}
-                    <span className="mr-auto">{t.title}</span>
-                    <small>
-                      {done
-                        ? "已学"
-                        : learning.lastTopicId === t.id
-                          ? "继续学习"
-                          : relatedExams(t.page).length
-                            ? relatedExams(t.page).length + " 道真题"
-                            : "原创练习"}
-                    </small>
+                    <div className="lesson-copy">
+                      <div className="lesson-title">
+                        <span>{t.title}</span>
+                        <small>共 {total} 题</small>
+                      </div>
+                      <small className="lesson-counts">
+                        {key.length > 0 && (
+                          <span className="lesson-key">
+                            {patternName} {key.length} 题
+                          </span>
+                        )}
+                        <span>
+                          {extraName} {extra.length} 题
+                        </span>
+                        {status && <span className="lesson-state">{status}</span>}
+                      </small>
+                    </div>
                     <ChevronRight size={16} />
                   </Link>
                 );

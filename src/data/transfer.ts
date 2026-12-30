@@ -1,5 +1,7 @@
+import { retired } from "@/modules/content/retired";
 import { z } from "zod";
 import { catalog } from "@/modules/content";
+import { questionAtVersion } from "@/modules/content/patterns";
 import { formulaCards } from "@/modules/formulas/catalog";
 import { recallSchema, type Recall } from "@/modules/formulas/deck";
 import { recallKey } from "@/modules/formulas/storage";
@@ -9,7 +11,7 @@ import { decodeSnapshot, initialSnapshot, type Snapshot } from "./snapshot";
 
 export const transferLimit = 5 * 1024 * 1024;
 type StoragePort = Pick<Storage, "getItem" | "setItem" | "removeItem">;
-const questions = new Map(catalog.questions.map((q) => [q.id, q]));
+const questions = new Map([...catalog.questions, ...retired.values()].map((q) => [q.id, q]));
 const topics = new Set(catalog.topics.map((t) => t.id));
 const cards = new Set(formulaCards.map((c) => c.id));
 const attemptId = z.uuid();
@@ -54,8 +56,8 @@ function validate(raw: string) {
     throw new Error("课程或公式编号不匹配");
   for (const a of learning.attempts) {
     attemptId.parse(a.id);
-    const q = questions.get(a.questionId);
-    if (!q || a.questionVersion !== q.version) throw new Error("题目版本不匹配");
+    const q = questionAtVersion(questions.get(a.questionId), a.questionVersion);
+    if (!q) throw new Error("题目版本不匹配");
     // 不导入自由文本。客观题按题库重算，不能仅信任文件中的正误标记。
     if (!isObjective(q) && a.answer.length) throw new Error("不支持迁移主观题原文");
     const graded = submit(emptyLearning(), q, a.answer, a.id, a.at).attempts[0];

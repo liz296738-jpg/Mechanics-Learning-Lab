@@ -1,5 +1,6 @@
 "use client";
 
+import { retired } from "../content/retired";
 import { reviewHref } from "@/modules/practice/review-link";
 import Link from "next/link";
 import { useState } from "react";
@@ -17,7 +18,11 @@ export function Library({ mode }: { mode: "mistakes" | "favorites" }) {
   const [mastered, setTab] = useState(false);
   if (!ready) return <Loading />;
   const errors = mode === "mistakes";
-  const all = [...questions, ...imports.filter((i) => i.status === "withdrawn").map((i) => i.question)];
+  const all = [
+    ...questions,
+    ...retired.values(),
+    ...imports.filter((i) => i.status === "withdrawn").map((i) => i.question),
+  ];
   const ids = errors
     ? Object.keys(learning.mistakes).sort((a, b) =>
         learning.mistakes[b].at.localeCompare(learning.mistakes[a].at),
@@ -91,7 +96,7 @@ export function Library({ mode }: { mode: "mistakes" | "favorites" }) {
                       重新练习
                     </button>
                   ) : (
-                    <small className="muted">已撤回</small>
+                    <small className="muted">{retired.has(id) ? "旧版练习 · 仅供回看" : "已撤回"}</small>
                   )}
                   {errors && (
                     <button

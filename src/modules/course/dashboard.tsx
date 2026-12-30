@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,7 +8,11 @@ import {
   Check,
   ChevronRight,
   CircleCheckBig,
-  ChartNoAxesCombined,
+  Bookmark,
+  ListChecks,
+  CalendarCheck2,
+  History,
+  Circle,
   Layers3,
   ClipboardPenLine,
   Crosshair,
@@ -26,7 +30,12 @@ import { stats } from "@/modules/learning";
 import { ChapterIcon } from "./chapter-icon";
 import { Progress } from "@/components/ui";
 import { AnswerForm } from "@/modules/practice/answers";
-import { recallOf } from "../content/recall2027";
+import { patterns, patternFor } from "../content/patterns";
+import { patternName } from "../content/practice-labels";
+import { useDaily } from "../study/daily-browser";
+import { targets } from "../study/daily";
+import { studyPlan } from "./home-plan";
+import { useRouter } from "next/navigation";
 import { questionTypeLabels } from "@/modules/content";
 
 function Metric({
@@ -60,19 +69,22 @@ function Metric({
   );
 }
 
-function QuickQuestion() {
-  const { catalog } = useStudy();
+type Plan = ReturnType<typeof studyPlan>;
+
+function QuickQuestion({ plan }: { plan: Plan }) {
   const [index, setIndex] = useState(0);
-  const choices = catalog.questions.filter((q) => q.options.length && !q.figure && !recallOf(q.id));
-  const q = choices[index];
+  const { row, rank } = plan.quick[index % plan.quick.length];
+  const q = row.question;
+  const reason =
+    rank === 0 ? "本节巩固" : rank === 1 ? "错题重练" : rank === 2 ? "必做题 · 未作答" : "温习";
   return (
     <section className="panel quick">
       <div className="panel-heading">
         <h2>
           <SquarePen />
-          随堂一练
+          每日一练
         </h2>
-        <button className="text-link" onClick={() => setIndex((index + 1) % choices.length)}>
+        <button className="text-link" onClick={() => setIndex((i) => i + 1)}>
           <RefreshCw size={15} />
           换一题
         </button>
@@ -80,10 +92,104 @@ function QuickQuestion() {
       <div className="flex gap-2 items-center mb-3 text-xs">
         <span className="tag">{questionTypeLabels[q.type]}</span>
         <span className="muted">
-          {catalog.topics.find((t) => t.id === q.topicIds[0])?.title} · 原创练习
+          {row.area} · {reason}
         </span>
       </div>
       <AnswerForm question={q} key={q.id} small />
+    </section>
+  );
+}
+
+function Tasks({ plan, daily }: { plan: Plan; daily: ReturnType<typeof useDaily> }) {
+  const { start, run, ready } = useStudy();
+  const router = useRouter();
+  const [choose, setChoose] = useState(false);
+  const pending = run && run.submitted.length < run.ids.length ? run : null;
+  const resume = pending && pending.ids.slice(pending.submitted.length).every((id) => !!patternFor(id));
+  function practice() {
+    if (!plan.batch.length) return router.push("/papers/");
+    if (pending) {
+      if (resume) return router.push("/practice?run=" + pending.id);
+      return setChoose(true);
+    }
+    start(plan.batch);
+  }
+  const items = [
+    {
+      title: "学习知识点",
+      count: daily.topics.length,
+      goal: targets.topics,
+      unit: "个",
+      action: () => router.push("/topics/" + plan.toLearn.id),
+    },
+    { title: "完成必做题", count: plan.today, goal: targets.questions, unit: "道", action: practice },
+    {
+      title: "复习公式卡",
+      count: daily.cards.length,
+      goal: targets.cards,
+      unit: "张",
+      action: () => router.push("/formulas"),
+    },
+  ];
+  const completed = items.filter((item) => item.count >= item.goal).length;
+  const next = items.find((item) => item.count < item.goal);
+  const started = items.some((item) => item.count > 0);
+  const fraction =
+    items.reduce((sum, item) => sum + Math.min(1, item.count / item.goal), 0) / items.length;
+  return (
+    <section className="panel tasks" aria-label="今日学习任务">
+      <div className="panel-heading">
+        <h2>
+          <CalendarCheck2 />
+          今日学习任务
+        </h2>
+        <span className="task-total" role="status">
+          已完成 {completed} / {items.length} 项
+        </span>
+      </div>
+      <Progress value={fraction * 100} label="今日学习进度" />
+      <div className="task-items">
+        {items.map(({ title, count, goal, unit, action }) => {
+          const finished = count >= goal;
+          return (
+            <button key={title} className="task-line" disabled={!ready} onClick={action}>
+              {finished ? <CircleCheckBig size={18} className="accent" /> : <Circle size={17} />}
+              <span>{title}</span>
+              <small>
+                <b>{Math.min(count, goal)}</b> / {goal} {unit}
+              </small>
+              <ChevronRight size={16} />
+            </button>
+          );
+        })}
+      </div>
+      {choose && pending && !resume && plan.batch.length ? (
+        <div className="grid gap-2" role="status">
+          <p className="muted text-sm">还有练习没做完。开始新一组会替换原练习，已提交的记录会保留。</p>
+          <div className="flex flex-wrap gap-2">
+            <Link className="btn secondary" href={"/practice?run=" + pending.id}>
+              继续上次练习
+            </Link>
+            <button className="btn" onClick={() => start(plan.batch)}>
+              开始必做题
+            </button>
+            <button className="text-link" onClick={() => setChoose(false)}>
+              取消
+            </button>
+          </div>
+        </div>
+      ) : next ? (
+        <button className="btn task-action" disabled={!ready} onClick={next.action}>
+          {started ? "继续今日任务" : "开始今日任务"}
+          <ArrowRight size={16} />
+        </button>
+      ) : (
+        <div className="tasks-done">
+          <Check size={17} />
+          今日任务已完成
+        </div>
+      )}
+      {daily.temporary && <small role="alert">浏览器存储不可用，今日进度仅在本次访问中保留。</small>}
     </section>
   );
 }
@@ -94,14 +200,12 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
     learning,
     questions,
   } = useStudy();
-  const { total, accuracy, pending } = stats(learning);
+  const daily = useDaily();
+  const plan = useMemo(() => studyPlan(learning, daily), [learning, daily]);
+  const { accuracy, pending } = stats(learning);
   const done = topics.filter((t) => learning.completed.includes(t.id)).length;
-  const recent = topics.find((t) => t.id === learning.lastTopicId);
-  const next =
-    recent && !learning.completed.includes(recent.id)
-      ? recent
-      : topics.find((t) => !learning.completed.includes(t.id)) || recent || topics[0];
-  const section = chapters.find((c) => c.id === next.chapterId)!;
+  const hero = plan.last ?? plan.next;
+  const section = chapters.find((c) => c.id === hero.chapterId)!;
   return (
     <div className="home">
       <section className="hero">
@@ -118,14 +222,14 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
           </h1>
           <p>
             <span>
-              {done === topics.length ? "温习" : recent ? "接着学" : "开始学习"} · {section.title}
+              {plan.last ? "上次学习" : section.label} · {section.title}
             </span>
             <ChevronRight size={14} />
-            <span>{next.title}</span>
+            <span>{hero.title}</span>
           </p>
           <div className="flex gap-3 hero-actions">
-            <Link className="btn" href={"/topics/" + next.id}>
-              {recent ? "继续学习" : "开始学习"}
+            <Link className="btn" href={"/topics/" + hero.id}>
+              {plan.last ? "继续学习" : "开始学习"}
               <ArrowRight size={18} />
             </Link>
             <Link className="btn secondary" href="/course">
@@ -136,10 +240,11 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
         </div>
       </section>
       <nav className="study-tools" aria-label="备考工具">
-        <Link href="/analysis">
-          <ChartNoAxesCombined />
+        <Link href="/papers">
+          <ListChecks />
           <span>
-            考情分析<small>历年题型与高频考点</small>
+            {patternName}
+            <small>按考点逐题练习</small>
           </span>
           <ChevronRight />
         </Link>
@@ -147,6 +252,13 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
           <Layers3 />
           <span>
             公式背诵<small>按章翻卡与速查</small>
+          </span>
+          <ChevronRight />
+        </Link>
+        <Link href="/favorites">
+          <Bookmark />
+          <span>
+            我的收藏<small>重温已收藏的题目</small>
           </span>
           <ChevronRight />
         </Link>
@@ -170,10 +282,10 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
         <Metric
           icon={FilePenLine}
           tone="blue"
-          label="累计答题"
-          value={total}
-          unit="次"
-          href="/records"
+          label="必做题进度"
+          value={plan.answered}
+          unit={"/ " + patterns.length}
+          href="/papers"
         />
         <Metric
           icon={Crosshair}
@@ -193,52 +305,58 @@ export function Dashboard({ artwork }: { artwork: ReactNode }) {
         />
       </section>
       <div className="home-columns">
-        <section className="panel chapter-list">
-          <div className="panel-heading">
-            <h2>
-              <Shapes />
-              课程章节
-            </h2>
-            <Link className="text-link" href="/course">
-              全部章节
-              <ChevronRight size={16} />
-            </Link>
-          </div>
-          {chapters.slice(0, 6).map((c) => {
-            const lessons = topics.filter((t) => t.chapterId === c.id);
-            const n = lessons.filter((t) => learning.completed.includes(t.id)).length;
-            const count = questions.filter((q) => lessons.some((t) => q.topicIds.includes(t.id))).length;
-            return (
-              <Link className="chapter-preview" key={c.id} href={"/course#" + c.id}>
-                <ChapterIcon id={c.id} />
-                <div className="chapter-text">
-                  <h3>
-                    <span>{c.label}</span>
-                    {c.title}
-                  </h3>
-                  <p>
-                    {lessons.length} 个知识点<span>·</span>
-                    {count} 道练习
-                  </p>
-                </div>
-                <div className="chapter-progress">
-                  <span>
-                    {n === lessons.length ? (
-                      <>
-                        <Check size={14} /> 已学完
-                      </>
-                    ) : (
-                      n + "/" + lessons.length
-                    )}
-                  </span>
-                  <Progress value={(n * 100) / lessons.length} label={c.title} />
-                </div>
-                <ChevronRight className="muted" size={17} />
+        <div className="home-plan">
+          <Tasks plan={plan} daily={daily} />
+          <section className="panel chapter-list">
+            <div className="panel-heading">
+              <h2>
+                {plan.last ? <History /> : <Shapes />}
+                {plan.last ? "最近学习" : "学习路线"}
+              </h2>
+              <Link className="text-link" href="/course">
+                全部章节
+                <ChevronRight size={16} />
               </Link>
-            );
-          })}
-        </section>
-        <QuickQuestion />
+            </div>
+            {plan.preview.map(({ chapter: c, label, href }) => {
+              const lessons = topics.filter((t) => t.chapterId === c.id);
+              const n = lessons.filter((t) => learning.completed.includes(t.id)).length;
+              const count = questions.filter((q) =>
+                lessons.some((t) => q.topicIds.includes(t.id)),
+              ).length;
+              return (
+                <Link className="chapter-preview" key={c.id} href={href}>
+                  <ChapterIcon id={c.id} />
+                  <div className="chapter-text">
+                    <h3>
+                      <span>{c.label}</span>
+                      {c.title}
+                    </h3>
+                    <p>
+                      {plan.last ? label : lessons.length + " 个知识点"}
+                      <span>·</span>
+                      {count} 道练习
+                    </p>
+                  </div>
+                  <div className="chapter-progress">
+                    <span>
+                      {n === lessons.length ? (
+                        <>
+                          <Check size={14} /> 已学完
+                        </>
+                      ) : (
+                        n + "/" + lessons.length
+                      )}
+                    </span>
+                    <Progress value={(n * 100) / lessons.length} label={c.title} />
+                  </div>
+                  <ChevronRight className="muted" size={17} />
+                </Link>
+              );
+            })}
+          </section>
+        </div>
+        <QuickQuestion plan={plan} />
       </div>
       <div className="study-foot">
         <CircleCheckBig size={14} />

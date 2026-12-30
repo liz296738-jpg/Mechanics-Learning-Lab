@@ -30,7 +30,7 @@ def exercise(browser: Browser, width: int, height: int) -> None:
 
     def answer(option, result):
         expect(button("提交答案")).to_be_disabled()
-        main.get_by_role("group", name="选择答案").get_by_role("button", name=option).click()
+        main.get_by_role("group", name="选择答案").get_by_role("button").nth(option).click()
         check_width(page)
         button("提交答案").click()
         expect(main.get_by_role("heading", name="答案解析")).to_be_visible()
@@ -38,7 +38,7 @@ def exercise(browser: Browser, width: int, height: int) -> None:
         check_width(page)
 
     page.goto(BASE_URL + "/", wait_until="networkidle")
-    expect(metric("累计答题")).to_have_text("0次")
+    expect(metric("必做题进度")).to_have_text("0/ 304")
     check_width(page)
     main.get_by_role("link", name="课程目录", exact=True).click()
     main.get_by_role("link", name="光滑面的约束反力").click()
@@ -50,7 +50,7 @@ def exercise(browser: Browser, width: int, height: int) -> None:
     main.get_by_role("button", name="开始练习").click()
     if mobile:
         expect(nav).to_be_hidden()
-    answer("竖直向上", "回答错误")
+    answer(0, "回答错误")
     expect(main.locator(".solution")).to_contain_text("参考答案B")
     expect(main.get_by_text("已加入错题本")).to_be_visible()
     button("收藏").click()
@@ -58,7 +58,7 @@ def exercise(browser: Browser, width: int, height: int) -> None:
     main.get_by_role("link", name="查看错题本").click()
     expect(page).to_have_url(re.compile(re.escape(BASE_URL) + r"/mistakes/?$"))
     button("重新练习").click()
-    answer("垂直斜面向外", "回答正确")
+    answer(1, "回答正确")
     expect(main.get_by_text("已掌握", exact=True)).to_be_visible()
 
     main.get_by_role("link", name="完成练习").click()
@@ -80,7 +80,7 @@ def exercise(browser: Browser, width: int, height: int) -> None:
     expect(main.locator(".tag").filter(has_text="自评错误")).to_be_visible()
     check_width(page)
     nav.get_by_role("link", name="学习首页").click()
-    expect(metric("累计答题")).to_have_text("3次")
+    expect(metric("必做题进度")).to_have_text("0/ 304")
     expect(metric("客观题正确率")).to_have_text("50%")
     expect(metric("待复习错题")).to_have_text("1道")
     assert not errors, errors

@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://render.com/schema/render.yaml.json
-# Create a separate Static Site. Keep the existing Web Service intact.
+# Publish only clean exports. Retire old resources and deployments with owner authorization.
 services:
   - type: web
     name: mechanics-learning-lab-static

@@ -57,9 +57,8 @@ export const questionSchema = z
     explanation: text(8000),
     source: text(300),
   })
-  .superRefine(({ id, score, type, options, answer }, ctx) => {
-    // The supplied reconstruction omits scores. Preserve the numeric requirement for ordinary imports.
-    if (score === null && !/^recall-2027-(fill-[1-3]|choice-[1-4]|calc-[1-5])$/.test(id)) {
+  .superRefine(({ score, type, options, answer }, ctx) => {
+    if (score === null) {
       ctx.addIssue({ code: "custom", path: ["score"], message: "练习题分值不能为空" });
     }
     const error = (field: "options" | "answer", message: string) =>

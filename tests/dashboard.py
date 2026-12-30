@@ -17,8 +17,8 @@ def exercise(browser: Browser, width: int, height: int) -> None:
         heading = page.get_by_role("heading", name=title, exact=True)
         return main.locator("section").filter(has=heading)
 
-    chapters = panel("课程章节")
-    quiz = panel("随堂一练")
+    chapters = main.locator(".home-plan")
+    quiz = panel("每日一练")
     switch = quiz.get_by_role("button", name="换一题")
     submit = quiz.get_by_role("button", name="提交答案")
 
@@ -30,7 +30,7 @@ def exercise(browser: Browser, width: int, height: int) -> None:
         }""")
         check_width(page)
         left, right = chapters.bounding_box(), quiz.bounding_box()
-        info = f"{width}px {stage} 章节 {left}，随堂练习 {right}"
+        info = f"{width}px {stage} 章节 {left}，每日一练 {right}"
         assert left and right, info
         if mobile:
             assert left["y"] + left["height"] <= right["y"], info
@@ -47,6 +47,9 @@ def exercise(browser: Browser, width: int, height: int) -> None:
         page.goto(BASE_URL + "/", wait_until="networkidle")
         expect(chapters).to_be_visible()
         expect(quiz).to_be_visible()
+        expect(main.get_by_role("heading", name="今日学习任务")).to_be_visible()
+        expect(main.locator(".study-tools a")).to_have_count(4)
+        expect(main.locator(".study-tools")).not_to_contain_text("考情分析")
         quiz.scroll_into_view_if_needed()
         for mode in (["手机"] if mobile else ["展开侧栏", "收起侧栏"]):
             if mode == "收起侧栏":

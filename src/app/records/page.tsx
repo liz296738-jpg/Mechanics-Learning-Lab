@@ -1,5 +1,6 @@
 "use client";
 
+import { retired } from "@/modules/content/retired";
 import { reviewHref } from "@/modules/practice/review-link";
 
 import Link from "next/link";
@@ -15,7 +16,7 @@ export default function Records() {
   if (!ready) return <Loading />;
   const { total, objective, correct, accuracy, pending } = stats(learning);
   const questions = new Map(
-    [...catalog.questions, ...imports.map((i) => i.question)].map((q) => [q.id, q]),
+    [...catalog.questions, ...retired.values(), ...imports.map((i) => i.question)].map((q) => [q.id, q]),
   );
   const completed = catalog.topics.filter((t) => learning.completed.includes(t.id)).length;
   return (

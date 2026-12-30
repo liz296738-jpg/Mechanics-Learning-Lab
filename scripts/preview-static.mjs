@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative, sep } from "node:path";
 import headers from "../security-headers.json" with { type: "json" };
 
-// Serve only regular files already present under out/. No framework or SPA fallback.
+// The default preview serves only the public export. Local originals are opt-in.
 const files = new Map();
 for (const entry of readdirSync("out", { recursive: true, withFileTypes: true })) {
   if (!entry.isFile()) continue;
@@ -14,6 +14,11 @@ if (!files.has("/index.html") || !files.has("/404.html")) {
   throw new Error("请先运行 pnpm build:static");
 }
 
+const originals =
+  process.argv[3] === "--originals"
+    ? await (await import("./local-originals.mjs")).addOriginals(files)
+    : "";
+
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
@@ -21,6 +26,8 @@ const mime = {
   ".txt": "text/plain; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".json": "application/json",
   ".pdf": "application/pdf",
   ".woff2": "font/woff2",
@@ -33,6 +40,7 @@ const origin = "http://127.0.0.1:" + port;
 createServer((req, res) => {
   if (!["GET", "HEAD"].includes(req.method)) return res.writeHead(405).end();
   try {
+    if (originals && req.headers.host !== new URL(origin).host) return res.writeHead(403).end();
     const url = new URL(req.url, origin);
     const key = decodeURIComponent(url.pathname);
     if (!key.endsWith("/") && files.has(key + "/index.html")) {
@@ -41,7 +49,10 @@ createServer((req, res) => {
     }
     const path = files.get(key.endsWith("/") ? key + "index.html" : key);
     const file = path ?? files.get("/404.html");
-    const body = readFileSync(file);
+    let body = readFileSync(file);
+    if (originals && extname(file) === ".html") {
+      body = Buffer.from(body.toString("utf8").replace("</head>", () => originals + "</head>"));
+    }
     res.writeHead(path ? 200 : 404, {
       ...headers,
       "Content-Type": mime[extname(file)] ?? "application/octet-stream",

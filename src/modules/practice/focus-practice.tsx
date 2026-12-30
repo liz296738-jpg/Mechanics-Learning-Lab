@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, ChevronRight, RotateCcw, Check, CircleDashed, Bookmark } from "lucide-react";
+import { useOriginalIndex } from "@/components/use-original";
 import { useStudy } from "../study/provider";
 import { difficultyLabels, questionTypeLabels } from "../content";
 import { focusSets, focusUrl, type FocusSet } from "../content/pilot";
@@ -21,7 +22,22 @@ function Model({ section }: { section: FocusSet["id"] }) {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {section === "beam" ? (
+      {section === "statics" ? (
+        <path
+          d="M14 12v34h74zM13 10h4v4h-4zM13 44h4v4h-4zM86 44h4v4h-4zM57 9v17m-4-4 4 4 4-4"
+          fill="#cdf1e8"
+        />
+      ) : section === "axial" ? (
+        <path
+          d="M18 19h36v5h30v10H54v5H18zM54 19v20M18 29H3l5-4m-5 4 5 4M84 29h18l-5-4m5 4-5 4"
+          fill="#cdf1e8"
+        />
+      ) : section === "stress" ? (
+        <path
+          d="M37 12h32v32H37zM37 28H14l5-4m-5 4 5 4M69 28h23l-5-4m5 4-5 4M37 37l32-18"
+          fill="#cdf1e8"
+        />
+      ) : section === "beam" ? (
         <>
           <path d="M13 33h80v5H13zM13 38l-6 9h12z" fill="#a5dfd6" />
           <circle cx="93" cy="43" r="4" fill="#bfe9e2" />
@@ -57,8 +73,10 @@ function Model({ section }: { section: FocusSet["id"] }) {
 
 export function FocusPractice({ set }: { set: FocusSet }) {
   const { learning, start } = useStudy();
+  const originals = useOriginalIndex();
   const latest = new Map(learning.attempts.map((a) => [a.questionId, a]));
   const ids = set.questions.map((q) => q.id);
+  const originalCount = ids.filter((id) => originals[id]).length;
   const fresh = ids.filter((id) => !latest.has(id));
   const wrong = ids.filter((id) => learning.mistakes[id]?.mastered === false);
   const remaining = fresh.length || ids.length;
@@ -85,7 +103,9 @@ export function FocusPractice({ set }: { set: FocusSet }) {
         <header>
           <div>
             <h2>{set.title}</h2>
-            <p>原创 {ids.length} 题 · 每题配图与详解</p>
+            <p>
+              精选 {ids.length} 题 · {originalCount ? originalCount + " 题附原解" : "每题配图与详解"}
+            </p>
           </div>
           <div className={styles.start}>
             {wrong.length > 0 && (
@@ -117,6 +137,7 @@ export function FocusPractice({ set }: { set: FocusSet }) {
                     </b>
                     <small>
                       {difficultyLabels[q.difficulty]} · {questionTypeLabels[q.type]} · {q.score} 分
+                      {originals[q.id] && " · " + originals[q.id].source + "原解"}
                     </small>
                   </span>
                   {!attempt && <ChevronRight className="accent" size={17} aria-hidden="true" />}

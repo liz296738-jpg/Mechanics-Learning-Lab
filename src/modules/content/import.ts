@@ -1,3 +1,4 @@
+import { retired } from "./retired";
 import { catalog } from "./demo/catalog";
 import { importSchema, type Question } from "./schema";
 
@@ -21,6 +22,7 @@ export function parseQuestionImport(
   }
   // 知识点、题目与试卷共用 content_items.external_key 的唯一约束。
   const ids = new Set([
+    ...retired.keys(),
     ...catalog.questions.map(({ id }) => id),
     ...catalog.papers.map(({ id }) => id),
     ...topicIds,

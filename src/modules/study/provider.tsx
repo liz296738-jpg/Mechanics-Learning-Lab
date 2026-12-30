@@ -1,5 +1,6 @@
 "use client";
 
+import { useOriginalIndex } from "@/components/use-original";
 import { reviewHref } from "@/modules/practice/review-link";
 
 import {
@@ -21,6 +22,7 @@ import {
   type StudyRepository,
 } from "@/data/snapshot";
 import { catalog } from "@/modules/content";
+import { noteActivity } from "./daily-browser";
 import { beginRun, recordAnswer, updateLearning } from "./actions";
 
 // 局域网 HTTP 预览环境可能没有 randomUUID。仅用于本地记录主键。
@@ -89,12 +91,21 @@ function useStudyService(repository: StudyRepository) {
     (fn: Parameters<typeof updateLearning>[0]) => change(updateLearning(fn)),
     [change],
   );
-  const questions = useMemo(() => availableQuestions(state.imports), [state.imports]);
+  const originals = useOriginalIndex();
+  const questions = useMemo(() => {
+    const rows = availableQuestions(state.imports);
+    if (!Object.keys(originals).length) return rows;
+    return rows.map((q) => {
+      const stem = originals[q.id]?.stem;
+      return stem ? { ...q, stem } : q;
+    });
+  }, [state.imports, originals]);
   const router = useRouter();
 
   function start(ids: string[], topicId?: string) {
     const id = createId();
     change((s) => beginRun(s, id, ids, topicId));
+    if (topicId) noteActivity("topics", topicId);
     router.push("/practice?run=" + id);
   }
   function answer(questionId: string, values: string[], runId?: string) {

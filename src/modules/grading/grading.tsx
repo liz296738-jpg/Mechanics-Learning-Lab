@@ -6,11 +6,12 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Eye, ListChecks, ShieldCheck, Undo2 } from "lucide-react";
 import { Back, Empty, Loading, PageHeading, Select } from "@/components/ui";
+import { OriginalAnswer } from "@/components/original-answer";
+import { useOriginal } from "@/components/use-original";
 import { Rich } from "@/components/markdown";
 import { useStudy } from "@/modules/study/provider";
 import { questionTypeLabels, type Question } from "@/modules/content";
-import { SolutionDiagram } from "../exams/solution-diagram";
-import { recallOf } from "../content/recall2027";
+import { SolutionDiagram } from "@/components/drawing";
 import { QuestionBody } from "@/modules/practice/answers";
 import { questionDrawing } from "@/modules/content/diagrams";
 import { fromAttempt, looksSensitive, previewPayload } from "./preview";
@@ -71,7 +72,7 @@ export function Grading() {
                 ["", "自行输入题干"],
                 ...questions.map((q, i) => [
                   q.id,
-                  `${i + 1}. ${questionTypeLabels[q.type]} · ${recallOf(q.id) ? "2027 回忆卷 · " + recallOf(q.id)?.title : (catalog.topics.find((t) => t.id === q.topicIds[0])?.title ?? q.id)}`,
+                  `${i + 1}. ${questionTypeLabels[q.type]} · ${catalog.topics.find((t) => t.id === q.topicIds[0])?.title ?? q.id}`,
                 ]),
               ])}
             />
@@ -136,6 +137,7 @@ function Checklist() {
 }
 
 function Editor({ question, saved }: { question?: Question; saved?: string }) {
+  const original = useOriginal(question?.id);
   const [stem, setStem] = useState("");
   const [answer, setAnswer] = useState(saved && !looksSensitive(saved) ? saved : "");
   const [checking, setChecking] = useState(false);
@@ -167,9 +169,10 @@ function Editor({ question, saved }: { question?: Question; saved?: string }) {
           <h3 className="mt-4">我的作答</h3>
           <p>{draft.solution}</p>
         </div>
-        {question && (question.figure || questionDrawing(question)) && (
-          <p className="notice mt-3">请对照原图检查受力方向、支座条件和尺寸信息。</p>
-        )}
+        {question &&
+          (original ? original.figures.length > 0 : question.figure || questionDrawing(question)) && (
+            <p className="notice mt-3">请对照原图检查受力方向、支座条件和尺寸信息。</p>
+          )}
         <div className="actions mt-5">
           <button className="btn secondary" onClick={() => setChecking(false)}>
             <Undo2 size={16} />
@@ -240,13 +243,20 @@ function Editor({ question, saved }: { question?: Question; saved?: string }) {
 }
 
 function Reference({ question }: { question: Question }) {
+  const original = useOriginal(question.id);
   return (
     <details className={styles.reference}>
       <summary>查看参考解析</summary>
-      <strong>参考答案</strong>
-      <Rich>{question.answer.join("、")}</Rich>
-      <SolutionDiagram id={question.id} />
-      <Rich>{question.explanation}</Rich>
+      {original ? (
+        <OriginalAnswer original={original} />
+      ) : (
+        <>
+          <strong>参考答案</strong>
+          <Rich>{question.answer.join("、")}</Rich>
+          <SolutionDiagram id={question.id} />
+          <Rich>{question.explanation}</Rich>
+        </>
+      )}
       <p className="muted text-xs mt-3">{question.source} · 仅供对照</p>
     </details>
   );

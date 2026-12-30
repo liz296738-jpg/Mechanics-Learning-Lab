@@ -158,6 +158,22 @@ function Axial() {
   );
 }
 
+// 主图和缩略图共用切口中心，弯矩箭尖落在圆弧终点。
+function SectionMoment({ x, y, mini = false }: { x: number; y: number; mini?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(20) scale(${mini ? 0.44 : 1})`} stroke={teal}>
+      <path
+        d="M33.941 33.941A48 48 0 0 0 0 -48"
+        strokeWidth={mini ? 6 : 4}
+        pathLength="100"
+        strokeDasharray="92 10"
+        strokeLinecap="butt"
+      />
+      <path transform="translate(0 -48)" d="M21 4Q10 4 0 0Q10 -4 15 -11Z" fill={teal} stroke="none" />
+    </g>
+  );
+}
+
 function Bending() {
   return (
     <>
@@ -165,9 +181,8 @@ function Bending() {
       <rect x="85" y="87" width="241" height="24" fill={mint} />
       <path d="M326 70V125" strokeWidth="3" strokeDasharray="6 5" />
       <Arrow x={85} y={183} length={70} angle={180} />
-      <Arrow x={326} y={100} length={84} color={orange} />
-      <path d="M353 139A48 48 0 0 0 354 60" strokeWidth="4" stroke={teal} />
-      <path d="M340 53L360 55L355 61L354 68Z" fill={teal} stroke="none" />
+      <Arrow x={326} y={99} length={84} color={orange} />
+      <SectionMoment x={326} y={99} />
       <g stroke="none" fill={teal}>
         <text x="52" y="107" fill={ink}>
           A
@@ -227,9 +242,8 @@ function Thumbnail({ kind }: { kind: FigureKind }) {
         <>
           <rect x="17" y="22" width="61" height="11" fill={mint} />
           <Arrow small x={17} y={64} length={30} angle={180} />
-          <Arrow small x={78} y={28} length={36} color={orange} />
-          <path d="M90 48A21 21 0 0 0 94 12" stroke={teal} strokeWidth="3" />
-          <path d="M85 8L97 8L93 17Z" fill={teal} stroke="none" />
+          <Arrow small x={78} y={27.5} length={36} color={orange} />
+          <SectionMoment x={78} y={27.5} mini />
         </>
       );
   }

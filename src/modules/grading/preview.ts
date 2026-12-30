@@ -1,4 +1,5 @@
 import type { Question } from "@/modules/content";
+import { questionAtVersion } from "@/modules/content/patterns";
 import type { Attempt } from "@/modules/learning";
 
 // Only currently available questions can enter the preview.
@@ -11,9 +12,9 @@ export function fromAttempt(
   const attempt = attempts.find((a) => a.id === id);
   if (!attempt) return { error: "本机找不到这次作答" } as const;
   if (withdrawn.includes(attempt.questionId)) return { error: "该题已撤回" } as const;
-  const question = available.find((q) => q.id === attempt.questionId);
-  if (!question || question.version !== attempt.questionVersion)
-    return { error: "原题版本已不可用" } as const;
+  const current = available.find((q) => q.id === attempt.questionId);
+  const question = questionAtVersion(current, attempt.questionVersion);
+  if (!question) return { error: "原题版本已不可用" } as const;
   return { question, answer: attempt.answer.join("、") };
 }
 
